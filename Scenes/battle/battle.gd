@@ -19,6 +19,22 @@ const BOSS_MUSIC := {
 	&"captain_crackjack": "res://assets/audio/game/music/boss_captain_crackjack.mp3",
 }
 const BOSS_FONTS := "res://assets/ui/fonts/bosses/%s.ttf"
+## Enraged look (glow colour, shining eyes) and the thing each boss throws.
+## "aim" is the direction the projectile art points, "arc" lobs it instead of a straight line.
+const RAGE_LOOK := {
+	&"iron_jaws": {"color": Color(0.16, 0.85, 0.95), "shot": "key_bolt", "aim": PI, "arc": false},
+	&"kilnoxx": {"color": Color(1.0, 0.47, 0.08), "shot": "fire_feather", "aim": -0.7, "arc": false},
+	&"captain_crackjack": {"color": Color(0.95, 0.16, 0.2), "shot": "cannonball", "aim": 0.0, "arc": true},
+	&"zephyrion": {"color": Color(0.67, 0.27, 0.9), "shot": "clay_glob", "aim": 0.0, "arc": true},
+}
+const RAGE_SHADER: Shader = preload("res://resources/shaders/rage_glow.gdshader")
+const EYE_GLOW: Texture2D = preload("res://assets/effects/rage/eye_glow.png")
+## Eye spots for every boss frame, in frame pixels: {boss: {"r": eye size, anim: [[[x, y], ...], ...]}}.
+const EYES_PATH := "res://data/boss_eyes.json"
+const SHOT_PATH := "res://assets/effects/rage/%s.png"
+const SHOT_TIME := 0.35
+const SHOT_SIZE := 30.0
+const SHOT_ARC := 70.0
 const BOSS_RAGE := {
 	&"iron_jaws": {
 		"line": "CRANK IT TO THE RED! CHOMP 'EM TO SCRAPS!", "font": "NewRocker-Regular", "color": Color(0.16, 0.78, 0.86),
@@ -177,6 +193,7 @@ var _cards: Dictionary = {}      # same keys -> BattlerPanel
 var _card_state: Dictionary = {} # last value sent to each card, so tweens only restart on change
 var _foe_turn: int = -1
 var _member_input: bool = false
+var _eyes: Dictionary = {}
 
 
 func _ready() -> void:
@@ -235,6 +252,9 @@ func _setup_view() -> void:
 			_add_foe(e, label, FRONT_SLOTS[list.size() - 1][i], (ENEMY_MAX if BOSS_MUSIC.has(e.id) else FRONT_MAX) if list.size() == 1 else FRONT_GROUP_MAX)
 		else:
 			_add_foe(e, label, SLOTS[list.size() - 1][i], ENEMY_MAX if list.size() == 1 else GROUP_MAX)
+	if GameState.pending_battle.get("rush", false):
+		for i in foes.size():
+			_rage_look(i)
 	# Draw the party in front of the enemies; effects added later still go on top.
 	for id: StringName in _sprites:
 		%Stage.move_child(_sprites[id], -1)
@@ -748,6 +768,8 @@ func _mp_cost(s: SkillData) -> int:
 
 
 func _intro_text() -> String:
+	if GameState.pending_battle.get("rush", false):
+		return "Boss Rush %d/%d: an overpowered %s appears!" % [GameState.rush.get("step", 0) + 1, GameState.RUSH_BOSSES.size(), foes[0].label]
 	if foes.size() == 1:
 		return "A wild %s appears!" % foes[0].label
 	var names: Array[String] = []
@@ -1510,6 +1532,7 @@ func _foe_attacks(i: int) -> void:
 		blocked = true
 	await _mark_targets(targets, "%s uses %s!" % [f.label, rule.move_name] if rule else "%s attacks!" % f.label)
 	_enemy_anim(i, &"cast")
+	await _throw(i, targets)
 	if targets.size() > 1:
 		var parts: Array[String] = []
 		for id in targets:
@@ -1608,6 +1631,7 @@ func _hit_member(i: int, target: StringName, fx: StringName, power := 1.0) -> in
 func _enrage(i: int, rage: Dictionary) -> void:
 	var f: Dictionary = foes[i]
 	f.raging = true
+	_rage_look(i)
 	if f.sprite.sprite_frames.has_animation(&"hover"):
 		f.rest = &"hover"
 	_enemy_anim(i, &"rage")
@@ -1730,11 +1754,16 @@ func _damage(attack: int, defense: int) -> int:
 
 
 func _victory() -> void:
+	if state == State.VICTORY:
+		return
 	state = State.VICTORY
 	actor = &""
 	for id in GameState.party:
 		if GameState.get_hp(id) <= 0:
 			GameState.set_member_hp(id, 1)
+	if GameState.pending_battle.get("rush", false):
+		_rush_won()
+		return
 	var total := 0
 	var coins := 0
 	var found: Array[String] = []
@@ -1770,6 +1799,25 @@ func _victory() -> void:
 	_show_result("Victory!", "%s\nThe party gained %d EXP and %d Buttons.%s" % [who, total, coins, loot], ["Continue"])
 
 
+## A Boss Rush win: no EXP or loot, just on to the next boss (or the trophy after the last one).
+func _rush_won() -> void:
+	GameState.rush.step += 1
+	var total := GameState.RUSH_BOSSES.size()
+	_sfx("ui/buttons_coin")
+	if GameState.rush.step >= total:
+		GameState.set_flag(&"boss_rush_champion")
+		var text := "All four bosses beaten back to back!\nTitle earned: Boss Rush Champion"
+		if GameState.give_key_item(&"boss_rush_trophy"):
+			text += "\nYou got the Boss Rush Trophy!"
+		_show_result("Boss Rush Champion!", text, ["Continue"])
+		return
+	var next: EnemyData = load("res://data/enemies/%s.tres" % GameState.RUSH_BOSSES[GameState.rush.step])
+	var text := "%s is down! Boss %d of %d beaten." % [foes[0].label, GameState.rush.step, total]
+	if GameState.rush.step == total / 2:
+		text += "\nHP and MP refill for the second half."
+	_show_result("Victory!", text + "\nNext up: %s." % next.display_name, ["Next boss"])
+
+
 func _level_up_text(up: Dictionary) -> String:
 	var lines: Array[String] = ["The party reached level %d!" % up.to]
 	for id: StringName in up.gains:
@@ -1783,6 +1831,9 @@ func _level_up_text(up: Dictionary) -> String:
 func _defeat() -> void:
 	state = State.DEFEAT
 	actor = &""
+	if GameState.pending_battle.get("rush", false):
+		_show_result("Defeat...", "The Boss Rush ends here.\nNo penalty: everyone is healed and goes back.", ["Leave Boss Rush"])
+		return
 	_show_result("Defeat...", "The party has fallen.", ["Retry battle", "Go back to where you were", "Return to village"])
 
 
@@ -1806,7 +1857,12 @@ func _on_result_choice(index: int) -> void:
 		_show_result(page[0], page[1], ["Continue"])
 		return
 	GameState.unlock(&"battle")
-	if state == State.VICTORY:
+	if GameState.pending_battle.get("rush", false):
+		if state == State.VICTORY and GameState.rush.step < GameState.RUSH_BOSSES.size():
+			SceneManager.next_rush_fight()
+		else:
+			SceneManager.end_rush()
+	elif state == State.VICTORY:
 		SceneManager.return_from_battle()
 	elif index == 0:
 		SceneManager.retry_battle()
@@ -1842,6 +1898,89 @@ func _center_of(id: StringName) -> Vector2:
 		return Vector2.INF  # hidden fighter: effects aimed here are skipped
 	var h := spr.sprite_frames.get_frame_texture(spr.animation, 0).get_height() * spr.scale.y
 	return spr.position + Vector2(0, -h * 0.45)
+
+
+## Enraged look: tint + pulsing outline from the shader, and glowing eyes that follow the eyes frame by frame.
+func _rage_look(i: int) -> void:
+	var f: Dictionary = foes[i]
+	var look: Dictionary = RAGE_LOOK.get(f.data.id, {})
+	if look.is_empty() or f.has("eye_nodes"):
+		return
+	var spr: AnimatedSprite2D = f.sprite
+	var m := ShaderMaterial.new()
+	m.shader = RAGE_SHADER
+	m.set_shader_parameter("rage_color", look.color)
+	m.set_shader_parameter("width", 3.0 / spr.scale.x)  # about 3 screen pixels, whatever the frame size
+	spr.material = m
+	if _eyes.is_empty() and ResourceLoader.exists(EYES_PATH):
+		_eyes = (load(EYES_PATH) as JSON).data
+	var spots: Dictionary = _eyes.get(String(f.data.id), {})
+	var first: Array = spots.get("idle", [[]])[0]
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	var nodes: Array[Sprite2D] = []
+	for n in first.size():
+		var halo := Sprite2D.new()
+		halo.texture = EYE_GLOW
+		halo.material = add
+		halo.modulate = look.color.lightened(0.25)
+		halo.scale = Vector2.ONE * float(spots.get("r", 4)) * 7.0 / EYE_GLOW.get_width()
+		var core := Sprite2D.new()
+		core.texture = EYE_GLOW
+		core.material = add
+		core.scale = Vector2.ONE * 0.45
+		halo.add_child(core)
+		spr.add_child(halo)
+		var blink := halo.create_tween().set_loops()
+		blink.tween_property(halo, "self_modulate:a", 0.65, randf_range(0.25, 0.45))
+		blink.tween_property(halo, "self_modulate:a", 1.0, randf_range(0.25, 0.45))
+		nodes.append(halo)
+	f.eye_nodes = nodes
+	f.eye_spots = spots
+	spr.frame_changed.connect(_place_eyes.bind(i))
+	spr.animation_changed.connect(_place_eyes.bind(i))
+	_place_eyes(i)
+
+
+func _place_eyes(i: int) -> void:
+	var f: Dictionary = foes[i]
+	var spr: AnimatedSprite2D = f.sprite
+	var frames: Array = f.eye_spots.get(String(spr.animation), [])
+	var spots: Array = frames[spr.frame] if spr.frame < frames.size() else []
+	var tex := spr.sprite_frames.get_frame_texture(spr.animation, spr.frame)
+	for n in f.eye_nodes.size():
+		var eye: Sprite2D = f.eye_nodes[n]
+		eye.visible = n < spots.size() and f.hp > 0 and tex != null
+		if eye.visible:
+			# Frames are centred and lifted by half their height so they stand on their spot.
+			eye.position = Vector2(spots[n][0] - tex.get_width() / 2.0, spots[n][1] - tex.get_height())
+
+
+## A boss throws its projectile at each target before the hit lands.
+func _throw(i: int, targets: Array) -> void:
+	var look: Dictionary = RAGE_LOOK.get(foes[i].data.id, {})
+	if look.is_empty() or not ResourceLoader.exists(SHOT_PATH % look.shot):
+		return
+	var from := _enemy_center(i)
+	var tex: Texture2D = load(SHOT_PATH % look.shot)
+	var last: Tween
+	for id: StringName in targets:
+		var to := _center_of(id)
+		if not to.is_finite() or not from.is_finite():
+			continue
+		var shot := Sprite2D.new()
+		shot.texture = tex
+		shot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		shot.scale = Vector2.ONE * SHOT_SIZE / tex.get_width()
+		shot.position = from
+		shot.rotation = (to - from).angle() - look.aim
+		%Stage.add_child(shot)
+		var lift: float = SHOT_ARC if look.arc else 0.0
+		last = create_tween()
+		last.tween_method(func(k: float) -> void: shot.position = from.lerp(to, k) + Vector2(0, -4.0 * lift * k * (1.0 - k)), 0.0, 1.0, SHOT_TIME)
+		last.tween_callback(shot.queue_free)
+	if last:
+		await last.finished
 
 
 func _enemy_center(i: int) -> Vector2:
