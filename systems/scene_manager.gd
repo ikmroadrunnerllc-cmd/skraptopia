@@ -103,6 +103,40 @@ func start_battle(enemies: Variant, encounter_id: String, backdrop: String = "wo
 	change_to(BATTLE_SCENE)
 
 
+## Boss Rush: all four bosses back to back from wherever the menu was opened.
+func start_rush() -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	GameState.restore_party()
+	GameState.rush = {"step": 0, "scene": get_tree().current_scene.scene_file_path, "position": player.global_position if player else Vector2.ZERO}
+	_rush_fight()
+
+
+## Called after each rush win: HP and MP refill halfway, then the next boss.
+func next_rush_fight() -> void:
+	if GameState.rush.step == GameState.RUSH_BOSSES.size() / 2:
+		GameState.restore_party()
+	_rush_fight()
+
+
+func end_rush() -> void:
+	GameState.rush = {}
+	GameState.restore_party()
+	return_from_battle()
+
+
+## Starts the boss for the current rush step, boosted: more HP, harder hits, faster.
+func _rush_fight() -> void:
+	var id: StringName = GameState.RUSH_BOSSES[GameState.rush.step]
+	var e: EnemyData = load("res://data/enemies/%s.tres" % id).duplicate()
+	e.max_hp = roundi(e.max_hp * GameState.RUSH_HP)
+	e.attack = roundi(e.attack * GameState.RUSH_ATTACK)
+	e.speed += GameState.RUSH_SPEED
+	e.exp_reward = 0
+	e.buttons_reward = 0
+	start_battle(e, "boss_rush", "woods", false)
+	GameState.pending_battle.merge({"return_scene": GameState.rush.scene, "return_position": GameState.rush.position, "rush": true}, true)
+
+
 func return_from_battle() -> void:
 	var b := GameState.pending_battle
 	change_to(b.get("return_scene", VILLAGE_SCENE), "", b.get("return_position", null))

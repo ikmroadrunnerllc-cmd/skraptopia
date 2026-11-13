@@ -1,7 +1,7 @@
 extends Control
 
 const COMMANDS: Array[String] = ["Items", "Skills", "Equip", "Status", "Notebook", "Quests", "Settings", "Restart", "Close"]
-enum Cmd { ITEMS, SKILLS, EQUIP, STATUS, NOTEBOOK, QUESTS, SETTINGS, RESTART, CLOSE }
+enum Cmd { ITEMS, SKILLS, EQUIP, STATUS, NOTEBOOK, QUESTS, SETTINGS, RESTART, CLOSE, BOSS_RUSH }
 const FRAMES_PATH := "res://assets/characters/party/%s/%s_frames.tres"
 const SLOT_NAMES := {&"weapon": "Weapon", &"head": "Head", &"body": "Body", &"feet": "Feet", &"acc1": "Acc 1", &"acc2": "Acc 2"}
 const SLOT_ICONS := {
@@ -125,8 +125,16 @@ func _back_to_list() -> void:
 	_refresh_party()
 	_refresh_bar()
 	_show_left(_party_list)
-	_list.set_choices(COMMANDS)
+	_list.set_choices(_commands())
 	(_list.get_child(_last_command) as Button).grab_focus()
+
+
+## The Boss Rush row shows up at the bottom once all four bosses are beaten.
+func _commands() -> Array[String]:
+	var out := COMMANDS.duplicate()
+	if GameState.rush_unlocked():
+		out.append("Boss Rush")
+	return out
 
 
 func _close_menu() -> void:
@@ -207,6 +215,13 @@ func _on_chosen(index: int) -> void:
 			else:
 				_back_to_list()
 			return
+		"rush":
+			if index == 0:
+				await _close_menu()
+				SceneManager.start_rush()
+			else:
+				_back_to_list()
+			return
 		"notebook":
 			if index >= _monsters.size():
 				_back_to_list()
@@ -280,6 +295,13 @@ func _on_chosen(index: int) -> void:
 			_list.focus_first()
 		Cmd.CLOSE:
 			_close_menu()
+		Cmd.BOSS_RUSH:
+			_sub_page("rush")
+			_menu_panel.modulate = Color.WHITE
+			_info.text = "Boss Rush: Iron Jaws, Kilnoxx, Captain CrackJack and Zephyrion, back to back, and every one of them overpowered.\n\nHP and MP refill after the second boss. Losing costs nothing.\n\nStart the Boss Rush?"
+			_show_left(_info)
+			_list.set_choices(["Yes", "No"])
+			_list.focus_first()
 
 
 func _open_settings(focus := 0) -> void:
@@ -399,7 +421,7 @@ func _show_info(text: String) -> void:
 	_sub_page("info")
 	_info.text = text
 	_show_left(_info)
-	_list.set_choices(COMMANDS)
+	_list.set_choices(_commands())
 	_list.disarm()
 	(_list.get_child(_last_command) as Button).grab_focus()
 
@@ -422,7 +444,10 @@ func _status_text() -> String:
 		var set_id := GameState.full_set(id)
 		var bonus: String = "  Set: %s" % GameState.SET_BONUS[set_id].text if set_id != &"" else ""
 		out += "%s  HP %d/%d  MP %d/%d\nATK %d  DEF %d  SPD %d%s\n\n" % [m.display_name, GameState.get_hp(id), m.max_hp, GameState.get_mp(id), m.max_mp, m.attack, m.defense, m.speed, bonus]
-	return out + "Level %d   EXP %d   Next %d" % [GameState.level, GameState.exp, GameState.exp_to_next()]
+	out += "Level %d   EXP %d   Next %d" % [GameState.level, GameState.exp, GameState.exp_to_next()]
+	if GameState.has_flag(&"boss_rush_champion"):
+		out += "\nTitle: Boss Rush Champion"
+	return out
 
 
 func _quest_text() -> String:
