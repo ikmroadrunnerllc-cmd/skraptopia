@@ -39,6 +39,8 @@
 [ext_resource type="Script" path="res://systems/push_block.gd" id="35_ynqer"]
 [ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetLogic.png" id="36_35itc"]
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/area_block_town.ogg" id="37_opgnm"]
+[ext_resource type="Texture2D" path="res://assets/items/entrances/parade_arch.png" id="ent_parade"]
+[ext_resource type="Texture2D" path="res://assets/items/entrances/tavern_arrow.png" id="ent_arrow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wrkj"]
 size = Vector2(16, 16)
@@ -2003,9 +2005,9 @@ texture = SubResource("AtlasTexture_wujjn")
 [node name="TavernDoor" type="StaticBody2D" parent="." unique_id=1301800528]
 position = Vector2(80, 116)
 script = ExtResource("31_pjsks")
-needs_flags = Array[StringName]([&"tavern_open"])
+needs_flags = Array[StringName]([&"alley_open"])
 lines = [["", "The door is unlocked."]]
-locked_lines = [["", "CLOSED. Opens when the bells ring."]]
+locked_lines = [["", "Locked tight from the inside."]]
 target_scene = "res://Scenes/junk_lair/tavern.tscn"
 target_spawn = "FromTown"
 
@@ -2056,122 +2058,6 @@ texture = SubResource("AtlasTexture_gc6uj")
 [node name="Post" type="Sprite2D" parent="AlleyGate" unique_id=1273676107]
 position = Vector2(134, 128)
 texture = SubResource("AtlasTexture_m7kct")
-
-[node name="ClueBarrel" type="StaticBody2D" parent="." unique_id=825248049]
-position = Vector2(104, 58)
-script = ExtResource("31_pjsks")
-flag = &"tavern_open"
-needs_flags = Array[StringName]([&"clue_uniform", &"clue_note"])
-lines = [["", "A rolled-up note is hidden in the barrel."], ["", "\"Meet at the tavern when the bells ring. Bring the book.\""], ["Demari", "The tavern. That's where the hand-off happens."], ["Asmara", "Then we'll get there first."]]
-locked_lines = [["", "Just an old barrel. Maybe look around town some more."]]
-done_lines = [["", "\"Meet at the tavern when the bells ring. Bring the book.\""]]
-
-[node name="Sprite2D" type="Sprite2D" parent="ClueBarrel" unique_id=934001272]
-position = Vector2(0, -8)
-texture = SubResource("AtlasTexture_xa5as")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClueBarrel" unique_id=1607896706]
-position = Vector2(0, -3)
-shape = SubResource("RectangleShape2D_x7ayo")
-
-[node name="InteractionZone" type="Area2D" parent="ClueBarrel" unique_id=1054542482]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClueBarrel/InteractionZone" unique_id=1108384929]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_bak1f")
-
-[node name="Prompt" type="PanelContainer" parent="ClueBarrel" unique_id=613586679]
-visible = false
-z_index = 10
-offset_left = -9.0
-offset_top = -34.0
-offset_right = -9.0
-offset_bottom = -34.0
-theme = ExtResource("32_7184l")
-theme_type_variation = &"Nameplate"
-
-[node name="Label" type="Label" parent="ClueBarrel/Prompt" unique_id=254987515]
-layout_mode = 2
-theme_type_variation = &"NameLabel"
-theme_override_font_sizes/font_size = 8
-text = "!"
-
-[node name="ClueBench" type="StaticBody2D" parent="." unique_id=941462404]
-position = Vector2(600, 160)
-script = ExtResource("31_pjsks")
-flag = &"clue_uniform"
-lines = [["", "A guard's uniform is stuffed under the bench. One sleeve is torn."], ["", "A note is pinned inside: \"Shift swapped. The palace guard owes me one.\""], ["Casimir", "Great heavens! Someone wore our colors right into the castle!"], ["Asmara", "So the thief dressed as MY guard. How rude."], ["Demari", "That explains all the shift swaps."]]
-done_lines = [["", "The torn uniform. Someone swapped shifts with a palace guard..."]]
-
-[node name="Sprite2D" type="Sprite2D" parent="ClueBench" unique_id=504991568]
-position = Vector2(0, -8)
-texture = SubResource("AtlasTexture_ucbdn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClueBench" unique_id=3432767]
-position = Vector2(0, -3)
-shape = SubResource("RectangleShape2D_x7ayo")
-
-[node name="InteractionZone" type="Area2D" parent="ClueBench" unique_id=1637867947]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClueBench/InteractionZone" unique_id=1584165704]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_bak1f")
-
-[node name="Prompt" type="PanelContainer" parent="ClueBench" unique_id=993418359]
-visible = false
-z_index = 10
-offset_left = -9.0
-offset_top = -34.0
-offset_right = -9.0
-offset_bottom = -34.0
-theme = ExtResource("32_7184l")
-theme_type_variation = &"Nameplate"
-
-[node name="Label" type="Label" parent="ClueBench/Prompt" unique_id=1180987762]
-layout_mode = 2
-theme_type_variation = &"NameLabel"
-theme_override_font_sizes/font_size = 8
-text = "!"
-
-[node name="ClueWallNote" type="StaticBody2D" parent="." unique_id=1947081532]
-position = Vector2(166, 312)
-script = ExtResource("31_pjsks")
-flag = &"clue_note"
-lines = [["", "A note is stuck to the market wall with a blob of clay."], ["", "\"Sludge kept the tin soldier busy. The book is ours.\""], ["", "\"The alley is shut tight. Easy as A, B, C.\""], ["Casimir", "The Clay Sludge?! That ambush was part of the plan?!"], ["Demari", "A, B, C... like letter blocks?"], ["Asmara", "Clever thief. Not clever enough."]]
-done_lines = [["", "\"Sludge kept the tin soldier busy... Easy as A, B, C.\""]]
-
-[node name="Sprite2D" type="Sprite2D" parent="ClueWallNote" unique_id=164019696]
-position = Vector2(0, -8)
-texture = SubResource("AtlasTexture_xt6rv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClueWallNote" unique_id=1807435167]
-position = Vector2(0, -3)
-shape = SubResource("RectangleShape2D_x7ayo")
-
-[node name="InteractionZone" type="Area2D" parent="ClueWallNote" unique_id=66088438]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ClueWallNote/InteractionZone" unique_id=480542739]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_bak1f")
-
-[node name="Prompt" type="PanelContainer" parent="ClueWallNote" unique_id=1004342206]
-visible = false
-z_index = 10
-offset_left = -9.0
-offset_top = -34.0
-offset_right = -9.0
-offset_bottom = -34.0
-theme = ExtResource("32_7184l")
-theme_type_variation = &"Nameplate"
-
-[node name="Label" type="Label" parent="ClueWallNote/Prompt" unique_id=286267696]
-layout_mode = 2
-theme_type_variation = &"NameLabel"
-theme_override_font_sizes/font_size = 8
-text = "!"
 
 [node name="BlockPuzzle" type="Node2D" parent="." unique_id=1404168735]
 y_sort_enabled = true
@@ -2630,3 +2516,25 @@ emission_sphere_radius = 8.0
 gravity = Vector2(0, -12)
 scale_amount_max = 2.0
 color = Color(0.7, 0.85, 1, 1)
+
+[node name="ParadeArch" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(644, 170)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("ent_parade")
+
+[node name="TavernArrowSwitch" type="Node2D" parent="."]
+script = ExtResource("2_aypw5")
+flags = Array[StringName]([&"blocks_recovered"])
+
+[node name="TavernArrow" parent="TavernArrowSwitch" instance=ExtResource("6_qxj5x")]
+position = Vector2(172, 104)
+script = ExtResource("31_pjsks")
+lines = [["", "A HUGE arrow, painted bright red. It says: \"TAVERN. This way.\""], ["", "Underneath, in smaller letters: \"Definitely NOT a secret villain hideout.\""], ["Casimir", "Subtle."], ["Demari", "I think it's a trap."], ["Casimir", "I think it's a trap with snacks."]]
+
+[node name="Sprite2D" parent="TavernArrowSwitch/TavernArrow" index="0"]
+texture_filter = 1
+position = Vector2(0, -22)
+scale = Vector2(0.8, 0.8)
+flip_h = true
+texture = ExtResource("ent_arrow")

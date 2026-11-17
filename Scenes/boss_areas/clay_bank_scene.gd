@@ -384,7 +384,6 @@ func _drain() -> void:
 	_flop()
 	_crab()
 	await get_tree().create_timer(1.6).timeout
-	await _say("Asmara", "Good. Now move, before it changes its mind.")
 	if player_cam:
 		var home := create_tween()
 		home.tween_property(cam, "global_position", player_cam.get_screen_center_position(), 0.6).set_trans(Tween.TRANS_SINE)

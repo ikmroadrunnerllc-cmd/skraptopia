@@ -157,7 +157,6 @@ func _after_win() -> void:
 	var gone := create_tween().set_parallel()
 	gone.tween_property(bird, "modulate:a", 0.0, 1.0)
 	gone.tween_property(block, "modulate:a", 0.0, 0.6)
-	await _say("Asmara", "Two down. One block left.")
 	GameState.set_flag(&"kiln_done")
 	await _pan_back()
 	GameState.unlock(&"cutscene")

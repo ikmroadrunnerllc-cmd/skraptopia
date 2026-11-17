@@ -44,6 +44,38 @@ func is_active() -> bool:
 	return _active
 
 
+## Bosses stand in their areas as a node called "Boss".
+const BOSS_SPEAKERS: Array[String] = ["Iron Jaws", "Kilnoxx", "Captain CrackJack", "Zephyrion"]
+
+
+## Demari turns toward whoever talks; Casimir turns toward them too (or toward Demari).
+func _face_speaker(speaker: String) -> void:
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player == null or speaker == "" or not player.has_method("face_toward"):
+		return
+	var casimir := player.get_parent().get_node_or_null("CasimirFollower") as Node2D
+	if speaker == "Demari":
+		if casimir:
+			casimir.face_toward(player.global_position)
+		return
+	var who: Node2D = casimir if speaker == "Casimir" else _speaker_node(speaker)
+	if who == null:
+		return
+	player.face_toward(who.global_position)
+	if casimir and who != casimir:
+		casimir.face_toward(who.global_position)
+
+
+func _speaker_node(speaker: String) -> Node2D:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return null
+	var n := scene.find_child(speaker.replace(" ", ""), true, false) as Node2D
+	if n == null and speaker in BOSS_SPEAKERS:
+		n = scene.find_child("Boss", true, false) as Node2D
+	return n
+
+
 func play(data: DialogueData, default_speaker: String = "") -> int:
 	if _active or data == null or data.lines.is_empty():
 		return -1
@@ -51,6 +83,7 @@ func play(data: DialogueData, default_speaker: String = "") -> int:
 	_opened_ms = Time.get_ticks_msec()
 	GameState.lock(&"dialogue")
 	var speaker := data.speaker if data.speaker != "" else default_speaker
+	_face_speaker(speaker)
 	_name.text = speaker
 	_nameplate.visible = speaker != ""
 	_set_voice(speaker)

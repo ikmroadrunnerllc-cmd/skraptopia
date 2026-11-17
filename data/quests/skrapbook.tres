@@ -6,5 +6,5 @@
 script = ExtResource("1_quest")
 id = &"skrapbook"
 title = "The Stolen SkrapBook"
-description = "Someone stole the SkrapBook from Princess Asmara's chambers. Search Block Town for the thief's trail and bring the book back."
+description = "Someone stole the SkrapBook from Princess Asmara's chambers. Win back what the shadow's crew took, then find the book and bring it back."
 target_enemy_id = &"zephyrion"

@@ -1,13 +1,57 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Script" path="res://resources/ai_rule.gd" id="1_bf0fm"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/clay_enemies/zephyrion/zephyrion_frames.tres" id="1_seewk"]
+[ext_resource type="Script" path="res://resources/ai_condition.gd" id="2_kadbh"]
 [ext_resource type="Script" path="res://resources/enemy_data.gd" id="2_pjlhj"]
+
+[sub_resource type="Resource" id="Resource_kahtt"]
+script = ExtResource("1_bf0fm")
+move_name = "Clay Punch"
+power = 1.2
+effect = &"na_rock"
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_tlcgt"]
+script = ExtResource("1_bf0fm")
+move_name = "Mud Glob"
+power = 0.8
+weight = 8
+effect = &"na_rock"
+status = &"weak"
+
+[sub_resource type="Resource" id="Resource_cfi2j"]
+script = ExtResource("1_bf0fm")
+move_name = "Triple-Eye Beam"
+power = 0.75
+pick = 3
+effect = &"sp_magic_burst_green"
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_m1l8x"]
+script = ExtResource("2_kadbh")
+value = 60
+
+[sub_resource type="Resource" id="Resource_hra62"]
+script = ExtResource("2_kadbh")
+check = 4
+value = 50
+
+[sub_resource type="Resource" id="Resource_ubg7d"]
+script = ExtResource("1_bf0fm")
+move_name = "Reshape"
+power = 0.0
+priority = 3
+effect = &""
+conditions = Array[ExtResource("2_kadbh")]([SubResource("Resource_m1l8x"), SubResource("Resource_hra62")])
+status_turns = 0
+self_effect = &"heal"
 
 [resource]
 script = ExtResource("2_pjlhj")
-family = &"boss"
 id = &"zephyrion"
 display_name = "Zephyrion"
+family = &"boss"
 frames = ExtResource("1_seewk")
 max_hp = 320
 attack = 21
@@ -16,6 +60,7 @@ speed = 6
 exp_reward = 150
 buttons_reward = 80
 can_run = false
+ai_rules = Array[ExtResource("1_bf0fm")]([SubResource("Resource_kahtt"), SubResource("Resource_tlcgt"), SubResource("Resource_cfi2j"), SubResource("Resource_ubg7d")])
 description = "The Dirt Clay Mercenary. Hired help with a lot of eyes and a lot of rent due."
 steal_item = &"bandage_tape"
 steal_chance = 0.25

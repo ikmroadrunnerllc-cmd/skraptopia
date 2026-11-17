@@ -12,21 +12,24 @@ const TRAPDOOR := Vector2(488, 72)
 const BACK_DOOR := Vector2(600, 330)
 const MEET := [
 	["", "The tavern goes quiet."],
-	["", "A palace guard sits in the corner, sliding a book across the table."],
+	["", "A palace guard sits in the corner, counting a pile of coins."],
 	["Casimir", "That's no guard. That uniform is missing a sleeve!"],
-	["Asmara", "My SkrapBook!"],
+	["Casimir", "Wait... That's the guard who ran into the throne room shouting \"stolen\"! It was HIM!"],
 	["Zephyrion", "Ugh. Customers. I said a QUIET table."],
+	["Demari", "That voice... You're the shadow from the throne room!"],
+	["Zephyrion", "You beat the fish. The bird. Even the Captain. My whole crew!"],
+	["Zephyrion", "That's it. I'm paying off my partner and getting out of this kingdom."],
 	["Demari", "How many eyes does one guy need?"],
 	["Zephyrion", "All of them. I keep an eye on my money."],
-	["Zephyrion", "Book's mine now, princess. Bought and paid for... well, half paid."],
+	["Zephyrion", "The book's mine. My partner here is just collecting his half."],
 ]
 const ESCAPE := [
-	["", "In the mess, the fake guard bolts for the back door."],
+	["", "In the mess, the fake guard grabs the coins and bolts for the back door."],
 	["", "Something small and shiny clinks on the floor."],
 	["", "It's a badge shaped like a sewing needle."],
 ]
 const AFTER := [
-	["Asmara", "That's Yalboa's mark. So the witch is behind this."],
+	["Casimir", "That's Yalboa's mark. So the witch is behind this."],
 	["Zephyrion", "Gotta run. Roll. Ooze. Whatever."],
 ]
 const GONE := [
@@ -42,12 +45,14 @@ func _ready() -> void:
 	if GameState.has_flag(&"tavern_seen"):
 		return
 	_thief = Sprite2D.new()
+	_thief.name = "Thief"
 	_thief.texture = THIEF_SHEET
 	_thief.hframes = 4
 	_thief.vframes = 7
 	_thief.frame = 0
 	_thief.position = THIEF_SPOT
 	_zephyrion = Sprite2D.new()
+	_zephyrion.name = "Zephyrion"
 	_zephyrion.texture = ZEPHYRION_LOOK
 	_zephyrion.hframes = ZEPHYRION_FRAMES
 	_zephyrion.offset.y = -ZEPHYRION_LOOK.get_height() * 0.5

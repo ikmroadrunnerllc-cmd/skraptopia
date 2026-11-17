@@ -1,13 +1,48 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Script" path="res://resources/ai_rule.gd" id="1_4n4i7"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/bosses/captain_crackjack/captain_crackjack_frames.tres" id="1_frames"]
 [ext_resource type="Script" path="res://resources/enemy_data.gd" id="2_script"]
+[ext_resource type="Script" path="res://resources/ai_condition.gd" id="2_swab3"]
+
+[sub_resource type="Resource" id="Resource_b4uau"]
+script = ExtResource("1_4n4i7")
+move_name = "Bayonet Jab"
+power = 1.1
+effect = &"na_cut"
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_2767h"]
+script = ExtResource("1_4n4i7")
+move_name = "Cannon Volley"
+power = 0.7
+pick = 3
+effect = &"sp_explosion"
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_qw0bd"]
+script = ExtResource("1_4n4i7")
+move_name = "Double March"
+power = 0.65
+weight = 8
+hits = 2
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_jbmdg"]
+script = ExtResource("1_4n4i7")
+move_name = "Attention!"
+power = 0.4
+weight = 6
+pick = 2
+effect = &"sp_impact"
+status = &"stun"
+status_turns = 1
 
 [resource]
 script = ExtResource("2_script")
-family = &"boss"
 id = &"captain_crackjack"
 display_name = "Captain CrackJack"
+family = &"boss"
 frames = ExtResource("1_frames")
 max_hp = 300
 attack = 19
@@ -16,6 +51,7 @@ speed = 9
 exp_reward = 130
 buttons_reward = 100
 can_run = false
+ai_rules = Array[ExtResource("1_4n4i7")]([SubResource("Resource_b4uau"), SubResource("Resource_2767h"), SubResource("Resource_qw0bd"), SubResource("Resource_jbmdg")])
 description = "A nutcracker soldier with jets and an arm cannon."
 steal_item = &"bandage_tape"
 steal_chance = 0.25

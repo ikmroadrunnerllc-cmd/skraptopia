@@ -15,7 +15,6 @@ const AFTER := [
 const THANKS := [
 	["Bobber", "Ribbit! You did it! Here, kids. For the trouble, krrrk."],
 	["", "Received 100 Buttons and 2 Glue Sticks!"],
-	["Asmara", "One block down. Two to go. Let's move."],
 ]
 
 var _level: Node2D
@@ -24,6 +23,9 @@ var _dock_spot := Vector2.ZERO
 var _anims: Array[Sprite2D] = []
 var _time := 0.0
 
+
+var _pan_cam: Camera2D
+var _player_cam: Camera2D
 
 func _ready() -> void:
 	_level = get_parent() as Node2D
@@ -83,6 +85,7 @@ func _intro() -> void:
 		boss.modulate.a = 0.0
 	await _wait_ready()
 	GameState.lock(&"cutscene")
+	await _pan_to(_level.to_global(_boss_spot))
 	await _say("", "The clay water bubbles and churns...")
 	await _circle_wake()
 	for i in 12:
@@ -102,8 +105,38 @@ func _intro() -> void:
 		await t.finished
 	await _say("", "Iron Jaws bursts out of the water, Block A snapped between its hinged jaws!")
 	await _say("Iron Jaws", "KRRK-CHOMP! Shiny block! Shiny scraps! All mine!")
+	await _pan_back()
 	GameState.set_flag(&"cove_intro")
 	GameState.unlock(&"cutscene")
+
+
+## Glides the view over to a spot with a temporary camera.
+func _pan_to(world: Vector2) -> void:
+	_player_cam = get_viewport().get_camera_2d()
+	if _player_cam == null:
+		return
+	_pan_cam = Camera2D.new()
+	_pan_cam.zoom = _player_cam.zoom
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		_pan_cam.set_limit(side, _player_cam.get_limit(side))
+	_level.add_child(_pan_cam)
+	_pan_cam.global_position = _player_cam.get_screen_center_position()
+	_pan_cam.make_current()
+	var t := create_tween()
+	t.tween_property(_pan_cam, "global_position", world, 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+
+
+## Glides back to the player and gives the view back to the player's camera.
+func _pan_back() -> void:
+	if _pan_cam == null:
+		return
+	var t := create_tween()
+	t.tween_property(_pan_cam, "global_position", _player_cam.get_screen_center_position(), 0.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+	_player_cam.make_current()
+	_pan_cam.queue_free()
+	_pan_cam = null
 
 
 func _circle_wake() -> void:

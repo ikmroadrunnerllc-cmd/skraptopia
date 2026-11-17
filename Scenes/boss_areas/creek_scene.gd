@@ -6,7 +6,6 @@ const HOOK := [
 	["Bobber", "Ribbit—krrrk!—that metal shark took the big A-block and chewed right through the bridge gears!"],
 	["Bobber", "I could jump over and hit the manual lever, krrrk, if my spring wasn't rusted solid!"],
 	["Casimir", "A fellow wind-up in distress? Say no more, friend. Tell us what you need."],
-	["Asmara", "Make it quick. Every minute we play mechanic is another minute my SkrapBook gets further away."],
 	["", "Demari quietly sketches Bobber's rusted spring in the notebook, then nods."],
 ]
 const BRIDGE := [
