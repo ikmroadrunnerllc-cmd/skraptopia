@@ -52,6 +52,34 @@ const BOSS_RAGE := {
 		"special": "Liberty Dash", "both": true,
 		"quips": [[&"demari", "Since when do nutcrackers FLY?!"], [&"casimir", "Since when do they have cannons?!"]],
 	},
+	&"zephyrion": {
+		"line": "CLAY DOESN'T BREAK. IT RESHAPES!", "font": "Creepster-Regular", "color": Color(0.67, 0.27, 0.9),
+		"special": "Landslide", "both": true,
+		"quips": [[&"demari", "He's... getting bigger?!"], [&"casimir", "Hold on to something that isn't dirt!"]],
+	},
+}
+## Difficulty: each enemy's base level (its area), and how it grows when the party is stronger.
+const BASE_LEVEL := {
+	&"slime": 1, &"clay_sludge": 1, &"pipe_spider": 2, &"paper_dactyl": 3, &"magma_sludge": 3,
+	&"mecha_orc_knight": 4, &"mecha_orc_lancer": 4, &"iron_jaws": 4, &"frost_spider": 5, &"ink_dactyl": 5,
+	&"kilnoxx": 5, &"captain_crackjack": 6, &"gold_orc_knight": 7, &"zephyrion": 7,
+}
+const LEVEL_GROWTH := 0.10
+const BOSS_LEVEL_LEAD := 2
+const MAX_LEVEL_LEAD := 2
+## Gear ATK + DEF per hero that counts as "strong gear" (enemies get +1 level).
+const STRONG_GEAR := 6
+## Bosses: no hit does more than this share of max HP, and none skips the half-HP rage.
+const BOSS_HIT_CAP := 0.25
+const BOSS_BONUS_CHANCE := 0.4
+const RAGE_THIRD_MOVE := 0.25
+const FOE_SHIELD := 0.6
+const HEAL_SHARE := 0.15
+const HERO_DEF_DOWN := 1.25
+const HERO_WEAK := 0.75
+const HERO_STATUS_TEXT := {
+	&"burn": "%s is burning!", &"def_down": "%s's Defense drops!",
+	&"weak": "%s is weighed down by mud!", &"stun": "%s snaps to attention and freezes!",
 }
 const RAGE_ATTACK := 1.3
 const BONUS_MOVE_CHANCE := 0.35
@@ -101,6 +129,8 @@ const STATUS_ICONS := {
 	&"atk_up": "res://assets/ui/ninja_adventure/Skill Icon/Spell/AttackUpgrade.png",
 	&"burn": "res://assets/ui/ninja_adventure/Skill Icon/Spell/OrbFire.png",
 	&"slow": "res://assets/ui/ninja_adventure/Skill Icon/Spell/BookIce.png",
+	&"weak": "res://assets/ui/ninja_adventure/Skill Icon/Spell/BookIce.png",
+	&"stun": "res://assets/ui/ninja_adventure/Skill Icon/Meteo/Moon.png",
 }
 const STATUS_SFX := {&"poison": "poison", &"sleep": "sleep", &"def_down": "debuff", &"def_up": "def_buff", &"atk_up": "march_order", &"burn": "debuff", &"slow": "debuff"}
 const WEAPON_STATUS := {&"burn": [3, "%s is burning!"], &"slow": [2, "%s slows down!"], &"poison": [3, "%s is poisoned!"]}
@@ -194,6 +224,8 @@ var _card_state: Dictionary = {} # last value sent to each card, so tweens only 
 var _foe_turn: int = -1
 var _member_input: bool = false
 var _eyes: Dictionary = {}
+## Hero statuses from boss moves: {hero id: {status: turns left}}.
+var _hero_status: Dictionary = {}
 
 
 func _ready() -> void:
@@ -219,7 +251,7 @@ func _setup_view() -> void:
 	if ResourceLoader.exists(bd):
 		_backdrop.texture = load(bd)
 	var list: Array = GameState.pending_battle.get("enemies", [FALLBACK_ENEMY])
-	_front = not list.any(func(e: EnemyData) -> bool: return BOSS_RAGE.has(e.id))
+	_front = not list.any(func(e: EnemyData) -> bool: return BOSS_RAGE.has(e.id) and e.id != &"zephyrion")
 	for id: StringName in _sprites:
 		var spr: AnimatedSprite2D = _sprites[id]
 		spr.visible = id in GameState.party and GameState.show_party_in_battle
@@ -243,7 +275,7 @@ func _setup_view() -> void:
 		counts[e.display_name] = counts.get(e.display_name, 0) + 1
 	var seen := {}
 	for i in list.size():
-		var e: EnemyData = list[i]
+		var e: EnemyData = _scaled(list[i])
 		var label := e.display_name
 		if counts[label] > 1:
 			seen[label] = seen.get(label, 0) + 1
@@ -471,7 +503,7 @@ func _move_count(i: int) -> int:
 	var will_rage: bool = BOSS_RAGE.has(f.data.id) and f.hp * 2 <= f.data.max_hp
 	if f.status.has(&"slow"):
 		return 1
-	return 2 if _bonus.has(i) or f.raging or will_rage else 1
+	return 1 + maxi(int(_bonus.get(i, 0)), 1 if f.raging or will_rage else 0)
 
 
 func _roll_bonus() -> void:
@@ -480,8 +512,15 @@ func _roll_bonus() -> void:
 	for id in _alive():
 		slowest = mini(slowest, GameState.member(id).speed)
 	for i in _living():
-		if foes[i].data.speed > slowest and _rng.randf() < BONUS_MOVE_CHANCE:
-			_bonus[i] = true
+		var f: Dictionary = foes[i]
+		if BOSS_RAGE.has(f.data.id):
+			if f.raging:
+				if _rng.randf() < RAGE_THIRD_MOVE:
+					_bonus[i] = 2
+			elif _rng.randf() < BOSS_BONUS_CHANCE:
+				_bonus[i] = 1
+		elif f.data.speed > slowest and _rng.randf() < BONUS_MOVE_CHANCE:
+			_bonus[i] = 1
 
 
 func _turn_entry(key: String) -> Dictionary:
@@ -714,7 +753,7 @@ func _refresh() -> void:
 		f.name.modulate = Color(1.3, 1.3, 1.3) if state == State.TARGETING and i == _target else Color.WHITE
 		_set_icons(f.icons, f.status.keys() if f.hp > 0 else [])
 	for id: StringName in _party_icons:
-		_set_icons(_party_icons[id], _party_status_keys() if GameState.get_hp(id) > 0 and id in GameState.party else [])
+		_set_icons(_party_icons[id], _party_status_keys() + _hero_status.get(id, {}).keys() if GameState.get_hp(id) > 0 and id in GameState.party else [])
 	for id: StringName in _rows:
 		var m := GameState.member(id)
 		_set_heart_bar(_rows[id].hp, GameState.get_hp(id), m.max_hp)
@@ -830,6 +869,13 @@ func _next_actor() -> void:
 		_next_actor()
 		return
 	guarding[actor] = false
+	if _hero_status.get(actor, {}).has(&"stun"):
+		_hero_status[actor].erase(&"stun")
+		_refresh()
+		await _say("%s is still frozen at attention and loses the turn!" % GameState.member(actor).display_name)
+		_index += 1
+		_next_actor()
+		return
 	if actor == &"casimir" and charging:
 		state = State.ACTION_RESOLUTION
 		await _unleash_charge()
@@ -1088,6 +1134,10 @@ func _end_action() -> void:
 	_refresh()
 	if state == State.VICTORY or state == State.DEFEAT:
 		return
+	for i in foes.size():
+		var rage: Dictionary = BOSS_RAGE.get(foes[i].data.id, {})
+		if not rage.is_empty() and foes[i].hp > 0 and not foes[i].raging and foes[i].hp * 2 <= foes[i].data.max_hp:
+			await _enrage(i, rage)
 	if _extra_turn and not _living().is_empty() and GameState.get_hp(actor) > 0:
 		_extra_turn = false
 		await _say("%s gets another turn!" % GameState.member(actor).display_name)
@@ -1100,6 +1150,8 @@ func _end_action() -> void:
 
 func _attack_power(id: StringName) -> int:
 	var a := GameState.member(id).attack
+	if _hero_status.get(id, {}).has(&"weak"):
+		a = int(a * HERO_WEAK)
 	return int(a * 1.5) if buff_turns > 0 else a
 
 
@@ -1112,7 +1164,51 @@ func _foe_damage(i: int, power: float) -> int:
 	var w := _weapon(actor)
 	if w and w.effect == &"bane" and w.bane == foes[i].data.family:
 		dmg *= 2
-	return maxi(dmg, 1)
+	if foes[i].status.has(&"def_up"):
+		dmg = int(dmg * FOE_SHIELD)
+	return _boss_guard(i, maxi(dmg, 1))
+
+
+## Bosses can't be one-shot: a hit is capped, and before raging it stops at half HP.
+func _boss_guard(i: int, dmg: int) -> int:
+	var f: Dictionary = foes[i]
+	if not BOSS_RAGE.has(f.data.id):
+		return dmg
+	dmg = mini(dmg, ceili(f.data.max_hp * BOSS_HIT_CAP))
+	if not f.raging and f.hp * 2 > f.data.max_hp:
+		dmg = mini(dmg, f.hp - f.data.max_hp / 2)
+	return dmg
+
+
+## The enemy at its fight level: never below its area level, at most 2 above the party (bosses 2 above).
+func _scaled(e: EnemyData) -> EnemyData:
+	var base: int = BASE_LEVEL.get(e.id, 0)
+	if base <= 0:
+		return e
+	var party := GameState.level
+	var level := maxi(base, party + (1 if _strong_gear() else 0))
+	if BOSS_RAGE.has(e.id):
+		level = maxi(base, party + BOSS_LEVEL_LEAD)
+	level = mini(level, maxi(base, party + MAX_LEVEL_LEAD))
+	if level == base:
+		return e
+	var k := 1.0 + LEVEL_GROWTH * (level - base)
+	var s: EnemyData = e.duplicate()
+	s.max_hp = roundi(e.max_hp * k)
+	s.attack = roundi(e.attack * k)
+	s.defense = roundi(e.defense * k)
+	s.speed = e.speed + int((level - base) / 3.0)
+	s.exp_reward = roundi(e.exp_reward * k)
+	s.buttons_reward = roundi(e.buttons_reward * k)
+	return s
+
+
+func _strong_gear() -> bool:
+	var bonus := 0
+	for id in GameState.party:
+		for g in GameState.gear_on(id):
+			bonus += g.stats.get("attack", 0) + g.stats.get("defense", 0)
+	return bonus >= STRONG_GEAR * GameState.party.size()
 
 
 func _hit_enemy(i: int, dmg: int, fx: StringName) -> void:
@@ -1403,7 +1499,7 @@ func _foe_status_end(i: int) -> void:
 				var t := create_tween()
 				t.tween_property(f.sprite, "modulate:a", 0.0, 0.6)
 				f.name.modulate = Color(0.5, 0.5, 0.5)
-	for k: StringName in [&"poison", &"def_down", &"burn", &"slow"]:
+	for k: StringName in [&"poison", &"def_down", &"burn", &"slow", &"def_up"]:
 		if f.status.has(k):
 			f.status[k] -= 1
 			if f.status[k] <= 0:
@@ -1469,11 +1565,13 @@ func _foe_act(i: int) -> void:
 	_sync_turns()
 	if await _foe_status_turn(i):
 		await _foe_attacks(i)
-		_moves_left[i] = 1
-		if _move_count(i) == 2 and foes[i].hp > 0 and not _alive().is_empty() and not foes[i].get("winding", false):
+		var done := 1
+		while done < _move_count(i) and foes[i].hp > 0 and not _alive().is_empty() and not foes[i].get("winding", false):
+			_moves_left[i] = _move_count(i) - done
 			_sync_turns()
 			await _say("%s moves again!" % foes[i].label)
 			await _foe_attacks(i)
+			done += 1
 		_moves_left[i] = 0
 	await _phoenix_check()
 	await _foe_status_end(i)
@@ -1484,6 +1582,20 @@ func _end_round() -> void:
 	if _alive().is_empty():
 		_defeat()
 		return
+	for id in _alive():
+		var st: Dictionary = _hero_status.get(id, {})
+		if st.has(&"burn"):
+			var burn := mini(maxi(2, int(GameState.member(id).max_hp / 12.0)), GameState.get_hp(id) - 1)
+			if burn > 0:
+				GameState.set_member_hp(id, GameState.get_hp(id) - burn)
+				_flash(_sprites[id])
+				_refresh()
+				await _say("%s takes %d burn damage." % [GameState.member(id).display_name, burn])
+		for k: StringName in st.keys():
+			if k != &"stun":
+				st[k] -= 1
+				if st[k] <= 0:
+					st.erase(k)
 	_bonus = {}
 	_moves_left = {}
 	for id in _alive():
@@ -1520,8 +1632,13 @@ func _foe_attacks(i: int) -> void:
 				return
 			await _special(i, rage)
 			return
-	var rule := AIRule.choose(f.data.ai_rules, _ai_context(i), _rng)
+	var rules: Array[AIRule] = []
+	rules.assign(f.data.ai_rules.filter(func(r: AIRule) -> bool: return not (r.self_effect == &"heal" and f.get("healed", -1) == int(f.raging))))
+	var rule := AIRule.choose(rules, _ai_context(i), _rng)
 	f.turns += 1
+	if rule and rule.self_effect != &"":
+		await _self_move(i, rule)
+		return
 	var targets := _rule_targets(i, rule)
 	var power := rule.power if rule else 1.0
 	var fx: StringName = rule.effect if rule else (&"na_rock" if f.data.id == &"zephyrion" else &"na_claw")
@@ -1533,7 +1650,19 @@ func _foe_attacks(i: int) -> void:
 	await _mark_targets(targets, "%s uses %s!" % [f.label, rule.move_name] if rule else "%s attacks!" % f.label)
 	_enemy_anim(i, &"cast")
 	await _throw(i, targets)
-	if targets.size() > 1:
+	if rule and rule.hits > 1:
+		var parts: Array[String] = []
+		for h in rule.hits:
+			var alive := _alive()
+			if alive.is_empty():
+				break
+			var id: StringName = targets[0] if targets[0] in alive and rule.pick != AIRule.Pick.RANDOM else alive[_rng.randi_range(0, alive.size() - 1)]
+			parts.append("%s takes %d" % [GameState.member(id).display_name, _hit_member(i, id, fx, power)])
+			if id not in targets:
+				targets.append(id)
+			await get_tree().create_timer(0.15).timeout
+		await _say("%s uses %s! %s damage." % [f.label, rule.move_name, ", ".join(PackedStringArray(parts))])
+	elif targets.size() > 1:
 		var parts: Array[String] = []
 		for id in targets:
 			parts.append("%s takes %d" % [GameState.member(id).display_name, _hit_member(i, id, fx, power)])
@@ -1548,9 +1677,36 @@ func _foe_attacks(i: int) -> void:
 			await _say("%s uses %s! %s takes %d damage." % [f.label, rule.move_name, tname, dmg])
 		else:
 			await _say("%s attacks! %s takes %d damage." % [f.label, tname, dmg])
+	if rule and rule.status != &"":
+		for id in targets:
+			if GameState.get_hp(id) > 0:
+				if not _hero_status.has(id):
+					_hero_status[id] = {}
+				_hero_status[id][rule.status] = rule.status_turns
+				_refresh()
+				await _say(HERO_STATUS_TEXT.get(rule.status, "%s is hurt!") % GameState.member(id).display_name)
 	for id in targets:
 		if GameState.get_hp(id) <= 0:
 			await _say("%s is knocked out!" % GameState.member(id).display_name)
+
+
+## A boss move on itself: a shield (Defense up) or a heal (once per half of its HP).
+func _self_move(i: int, rule: AIRule) -> void:
+	var f: Dictionary = foes[i]
+	_message.text = "%s uses %s!" % [f.label, rule.move_name]
+	_enemy_anim(i, &"cast")
+	if rule.self_effect == &"heal":
+		var amount := mini(roundi(f.data.max_hp * HEAL_SHARE), f.data.max_hp - f.hp)
+		f.hp += amount
+		f.healed = int(f.raging)
+		_play_fx(&"sp_symbol_up", _enemy_center(i))
+		_refresh()
+		await _say("%s uses %s! It patches itself up and gets back %d HP." % [f.label, rule.move_name, amount])
+	else:
+		f.status[&"def_up"] = rule.status_turns + 1
+		_play_fx(&"sp_symbol_shield", _enemy_center(i))
+		_refresh()
+		await _say("%s uses %s! Its Defense rises!" % [f.label, rule.move_name])
 
 
 func _ai_context(i: int) -> Dictionary:
@@ -1613,6 +1769,8 @@ func _foe_attack_power(i: int) -> int:
 
 func _hit_member(i: int, target: StringName, fx: StringName, power := 1.0) -> int:
 	var dmg := _damage(roundi(_foe_attack_power(i) * power), GameState.member(target).defense)
+	if _hero_status.get(target, {}).has(&"def_down"):
+		dmg = int(dmg * HERO_DEF_DOWN)
 	if guarding.get(target, false):
 		dmg = maxi(1, int(dmg / 2.0))
 	if guard_turns > 0:

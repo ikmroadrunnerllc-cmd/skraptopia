@@ -7,7 +7,6 @@ const BURN_SOUND := preload("res://assets/audio/ninja_adventure/Sounds/Elemental
 const INTRO_LINES := [
 	["Casimir", "Three urns. Three marks on the floor. I sense a pattern."],
 	["", "Demari sketches the maze in the notebook."],
-	["Asmara", "Think before you push. Clay urns don't bounce back."],
 ]
 
 var _level: Node2D

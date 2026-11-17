@@ -45,6 +45,11 @@ func _physics_process(delta: float) -> void:
 	_sprite.frame = _dir + 4 * (int(_step) % 4)
 
 
+func face_toward(at: Vector2) -> void:
+	_face(at - global_position)
+	_sprite.frame = _dir
+
+
 func _face(d: Vector2) -> void:
 	if d.length() < 0.1:
 		return

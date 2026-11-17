@@ -105,7 +105,6 @@ func _ambush() -> void:
 func _after_can() -> void:
 	await _wait_dialogue()
 	GameState.lock(&"cutscene")
-	await _say("Asmara", "Got it. Now let's get off this muck before it gets us.")
 	_sound(GLUG_SOUND, 0.0, 0.5)
 	_shake(0.8, 3.0)
 	await _hop.drain(true)

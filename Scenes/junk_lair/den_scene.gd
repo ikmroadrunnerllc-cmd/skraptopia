@@ -13,10 +13,9 @@ const CARPET_HALF := 24.0
 const TALK := [
 	["Zephyrion", "You followed me through all that junk? Fine. Let's talk business."],
 	["Zephyrion", "Yalboa pays in gold. Your princess pays in \"thank yous\"."],
+	["Zephyrion", "That sludge in the woods? Mine too. Cheap help."],
 	["Zephyrion", "I'm a lump of dirt clay in a kingdom of toys. Nobody hires clay."],
 	["Zephyrion", "I take the jobs I get."],
-	["Asmara", "You could have come to the castle."],
-	["Zephyrion", "And stood in line behind the tin soldiers? No thanks, Your Highness."],
 	["Zephyrion", "The book stays with me. Come and get it."],
 ]
 const LAST_WORDS := [
@@ -26,10 +25,9 @@ const REVERSAL := [
 	["", "Zephyrion crumbles into a pile of dirt."],
 	["", "The SkrapBook drops into the dust... and Demari's notebook starts to glow."],
 	["", "The notebook's pages tear free and fly into the SkrapBook!"],
-	["Asmara", "It... opened for you. Nobody has ever been able to open it."],
+	["Casimir", "It... opened for you. Nobody has ever been able to open it."],
 	["Demari", "It feels like it remembers everything. Every page we wrote."],
-	["Casimir", "Well! I suppose it's found its owner."],
-	["Asmara", "Come. Back to the castle. There's something I need to do."],
+	["Casimir", "Come on. The princess will want to see this."],
 ]
 
 var _level: Node2D

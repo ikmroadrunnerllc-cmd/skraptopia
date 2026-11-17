@@ -17,7 +17,6 @@ const CART_SPEED := 55.0
 const LETTERS := "ABC"
 const INTRO_LINES := [
 	["Casimir", "A door with a lock made of letters. How very... educational."],
-	["Asmara", "Then spell it for him. A, B, C, D. Quickly."],
 ]
 
 var cells: Array[Vector2i] = []

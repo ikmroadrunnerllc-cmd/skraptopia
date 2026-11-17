@@ -30,8 +30,7 @@ const DEAL := [
 	["Asmara", "Demari. Bring it back to me, and I'll guarantee your passage to the next kingdom, with everything you need for the road."],
 	["Demari", "Deal. Where do we start?"],
 	["Casimir", "Whoever took it can't have gone far. Let's search Block Town."],
-	["Asmara", "I'm coming with you. It's my book. Here, take these Buttons for supplies."],
-	["", "Asmara joined the party!"],
+	["Asmara", "I can't leave the castle unguarded. Take these Buttons for supplies."],
 	["", "Received %d Buttons!" % BUTTONS],
 	["", "New quest: The Stolen SkrapBook."],
 ]
@@ -54,6 +53,7 @@ const REVEAL := [
 	["", "", "New quest: The Three Blocks."],
 ]
 const KNIGHTING := [
+	["Asmara", "You opened the SkrapBook? Nobody has ever... Show me."],
 	["Asmara", "Kneel, Demari."],
 	["Asmara", "For returning the SkrapBook, I name you my personal knight, Knight of the Toy Box Kingdom."],
 	["Asmara", "(The one person who can use the SkrapBook... I'll keep you close.)"],
@@ -82,10 +82,12 @@ func _ready() -> void:
 		_knight.call_deferred()
 		return
 	if GameState.has_flag(&"quest_skrapbook"):
-		for p: NodePath in [asmara_path, guard_path]:
-			var n := get_node_or_null(p)
-			if n:
-				n.queue_free()
+		var g := get_node_or_null(guard_path)
+		if g:
+			g.queue_free()
+		var a := get_node_or_null(asmara_path) as Node2D
+		if a:
+			a.position = throne_spot
 		return
 	var guard := get_node_or_null(guard_path) as Node2D
 	if guard:
@@ -115,14 +117,12 @@ func _play() -> void:
 		guard.queue_free()
 	for line in DEAL:
 		await _say(line[0], line[1])
-	GameState.join_party(&"asmara")
 	GameState.add_buttons(BUTTONS)
 	QuestManager.accept(QUEST)
 	GameState.set_flag(&"quest_skrapbook")
 	await _reveal()
 	if asmara:
-		await _walk(asmara, door_spot, 0.8)
-		asmara.queue_free()
+		await _walk(asmara, throne_spot, 0.4)
 	GameState.unlock(&"cutscene")
 
 

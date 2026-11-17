@@ -5,6 +5,18 @@ const VILLAGE_SCENE := "res://Scenes/main.tscn"
 
 var busy: bool = false
 var _fade: ColorRect
+var _arrow: Polygon2D
+var _banner: Label
+
+## The lair rooms: a Casimir hint the first time in, then a glowing arrow over where to go next.
+const LAIR_HINTS := {
+	"ScrapPath": "This tunnel goes on and on. Follow the lamps to the next room!",
+	"BlockHub": "",
+	"WingA": "Slide the block onto the goal. Ice won't let it stop halfway!",
+	"WingB": "Hot floor, same trick. Slide it home.",
+	"WingC": "Last wing. Let's show off a little.",
+	"FinalRoom": "",
+}
 
 
 func _ready() -> void:
@@ -16,6 +28,19 @@ func _ready() -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_fade)
+	_banner = Label.new()
+	_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_banner.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_banner.position = Vector2(-160, 24)
+	_banner.size = Vector2(320, 24)
+	_banner.add_theme_color_override("font_color", Color(1, 0.86, 0.5))
+	_banner.add_theme_color_override("font_outline_color", Color.BLACK)
+	_banner.add_theme_constant_override("outline_size", 6)
+	_banner.add_theme_font_size_override("font_size", 18)
+	_banner.modulate.a = 0.0
+	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_banner)
+	GameState.flag_set.connect(func(_id: StringName) -> void: _point_arrow())
 
 
 const TEST_BOSSES := {
@@ -80,6 +105,99 @@ func change_to(scene_path: String, spawn: String = "", position: Variant = null)
 	await _fade_to(0.0)
 	busy = false
 	GameState.unlock(&"transition")
+	_lair_guide()
+
+
+## In a lair room: the room's name, the first-visit hint and the arrow.
+func _lair_guide() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not LAIR_HINTS.has(String(scene.name)):
+		return
+	_banner.text = GameState.place_name()
+	var t := create_tween()
+	t.tween_property(_banner, "modulate:a", 1.0, 0.4)
+	t.tween_interval(1.8)
+	t.tween_property(_banner, "modulate:a", 0.0, 0.6)
+	_point_arrow()
+	var seen := StringName("hint_" + String(scene.name).to_snake_case())
+	if GameState.has_flag(seen) or LAIR_HINTS[String(scene.name)] == "":
+		return
+	await get_tree().create_timer(0.6).timeout
+	while busy or GameState.is_locked():
+		await get_tree().process_frame
+	if get_tree().current_scene != scene:
+		return
+	GameState.set_flag(seen)
+	GameState.lock(&"cutscene")
+	var d := DialogueData.new()
+	d.speaker = "Casimir"
+	d.lines.append(LAIR_HINTS[String(scene.name)])
+	await Dialogue.play(d)
+	while Dialogue.is_active():
+		await get_tree().process_frame
+	GameState.unlock(&"cutscene")
+
+
+## Which node the arrow floats over in each lair room, by progress.
+func _lair_target(room: String) -> String:
+	match room:
+		"ScrapPath":
+			return "ExitHub"
+		"BlockHub":
+			for k in "abc":
+				if GameState.has_flag(StringName("wing_%s_done" % k)):
+					continue
+				return ("ExitWing" if GameState.has_flag(StringName("socket_" + k)) else "Socket") + k.to_upper()
+			return "ExitFinal"
+		"WingA", "WingB", "WingC":
+			return "ExitHub" if GameState.has_flag(StringName("chest_wing_" + room.right(1).to_lower())) else "Chest"
+		"FinalRoom":
+			return "ExitDen" if GameState.has_flag(&"den_open") else "DoorCenter"
+	return ""
+
+
+func _point_arrow() -> void:
+	var scene := get_tree().current_scene
+	if scene == null or not LAIR_HINTS.has(String(scene.name)):
+		return
+	var target := scene.get_node_or_null(_lair_target(String(scene.name))) as CanvasItem
+	if _arrow == null or not is_instance_valid(_arrow) or _arrow.get_parent() != scene:
+		_arrow = Polygon2D.new()
+		_arrow.name = "GuideArrow"
+		_arrow.polygon = PackedVector2Array([Vector2(-7, -10), Vector2(7, -10), Vector2(0, 0)])
+		_arrow.color = Color(1, 0.86, 0.35)
+		_arrow.z_index = 20
+		scene.add_child(_arrow)
+		var bob := _arrow.create_tween().set_loops()
+		bob.tween_property(_arrow, "offset:y", -5.0, 0.4)
+		bob.tween_property(_arrow, "offset:y", 0.0, 0.4)
+	_arrow.visible = target != null
+	if target == null:
+		return
+	# Exits sit on the room's edge: float the arrow a little inside the room.
+	var at: Vector2 = target.global_position if target is Node2D else (target as Control).global_position + (target as Control).size / 2.0
+	var limits: Variant = scene.get_meta("camera_limits", null)
+	var middle: Vector2 = (limits as Rect2i).get_center() if limits is Rect2i else at
+	_arrow.global_position = at + (middle - at).normalized() * 28.0 + Vector2(0, -12)
+
+
+## The quest log's step for the lair (empty outside it).
+func lair_step() -> String:
+	if not GameState.has_flag(&"tavern_seen") or GameState.has_flag(&"skrapbook_recovered"):
+		return ""
+	var sockets := 0
+	var wings := 0
+	for k in "abc":
+		var done := GameState.has_flag(StringName("wing_%s_done" % k))
+		sockets += int(done or GameState.has_flag(StringName("socket_" + k)))
+		wings += int(done)
+	if sockets < 3:
+		return "Put the letter blocks into the hub sockets (%d/3)." % sockets
+	if wings < 3:
+		return "Solve the ice wings (%d/3)." % wings
+	if not GameState.has_flag(&"den_open"):
+		return "The D door is open! Solve the Letter Vault."
+	return "Find Zephyrion in his den."
 
 
 ## `can_run` false makes a story fight that can't be escaped (bosses also block it through their data).
@@ -137,9 +255,35 @@ func _rush_fight() -> void:
 	GameState.pending_battle.merge({"return_scene": GameState.rush.scene, "return_position": GameState.rush.position, "rush": true}, true)
 
 
+## Played once, back in the area, after the last of the three blocks is won back.
+const ALL_BLOCKS_TALK := [
+	["Casimir", "That's all three blocks!"],
+	["Demari", "The back alley in Block Town. Let's go!"],
+]
+
+
 func return_from_battle() -> void:
 	var b := GameState.pending_battle
 	change_to(b.get("return_scene", VILLAGE_SCENE), "", b.get("return_position", null))
+	if GameState.has_flag(&"blocks_recovered") and not GameState.has_flag(&"alley_told") and not b.get("rush", false):
+		_all_blocks_talk()
+
+
+func _all_blocks_talk() -> void:
+	# Let the area's own after-win scene start (and finish) first.
+	await get_tree().create_timer(0.8).timeout
+	while busy or GameState.is_locked():
+		await get_tree().process_frame
+	GameState.set_flag(&"alley_told")
+	GameState.lock(&"cutscene")
+	for line: Array in ALL_BLOCKS_TALK:
+		var d := DialogueData.new()
+		d.speaker = line[0]
+		d.lines.append(line[1])
+		await Dialogue.play(d)
+		while Dialogue.is_active():
+			await get_tree().process_frame
+	GameState.unlock(&"cutscene")
 
 
 func retry_battle() -> void:

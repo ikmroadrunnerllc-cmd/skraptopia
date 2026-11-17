@@ -320,3 +320,15 @@ These override anything above that disagrees with them. Deadline: **about Dec 7,
 ### Menu (Phase E3)
 
 - **Menu layout (settled 2026-11-27, user picked A, classic):** party panel on the left (face, level, HP/MP), commands on the right, a bottom bar with the place, play time and Buttons. Not chosen: stacked pop-up windows (B), full-screen pages with big art (C).
+
+## Simplified ending path and Asmara stays home (settled 2026-12-02, user + friend)
+This replaces the older entries above wherever they disagree (the 3 clues, the barrel, "Asmara joins at the castle", the old tavern and den lines).
+- **Asmara does not join the party.** Throne room: *"I can't leave the castle unguarded. Take these Buttons for supplies."* No "Asmara joined the party!". She stays on her throne; the knighting happens there. Only Demari and Casimir travel and fight.
+- Her skills (Steal, Inspect, Crown Light, Royal Mend, Spark Wand) and her 6 armor pieces are removed. The Sticky Gloves are removed. A Notebook page shows full stats and drops after the monster is **beaten once**; no "Steal:" line.
+- Her lines in the boss areas and the Letter Lock are cut. Her two plot lines go to Casimir (Yalboa's mark in the tavern; "It... opened for you" in the den).
+- **The 3 clues are removed** (station bench, market wall note, barrel). The Sludge-was-Person-B reveal moves to Zephyrion in the den: *"That sludge in the woods? Mine too. Cheap help."*
+- **After the 3rd boss** (any order), a short scene in that area: *Casimir: "That's all three blocks!"* / *Demari: "The back alley in Block Town. Let's go!"* Quest log: "Open the back alley in Block Town."
+- **The back-alley block puzzle stays** (A-B-C-D, block D too heavy to carry). Solving it opens the alley straight onto the tavern.
+- **Tavern = payday.** Zephyrion already has the book; the thief (the fake guard who ran into the throne room shouting "stolen") came for his half. Casimir recognises the guard; Demari recognises the shadow's voice; Zephyrion is rattled that his whole crew lost and is cashing out to leave the kingdom. Table flip, the thief grabs the coins and runs, the needle badge drops, Casimir: Yalboa's mark, trapdoor, lair. Full lines: chat of 2026-12-02 (Q13), to be copied into `tavern_scene.gd`.
+- **Den:** Asmara's lines cut; Casimir: *"It... opened for you. Nobody has ever been able to open it."* and *"Come on. The princess will want to see this."* **Knighting** opens with Asmara: *"You opened the SkrapBook? Nobody has ever... Show me."*
+- **The thief stays** in Level 1 (fake guard, the badge, identity a mystery for later levels).
