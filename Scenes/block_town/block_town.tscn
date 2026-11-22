@@ -41,6 +41,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/area_block_town.ogg" id="37_opgnm"]
 [ext_resource type="Texture2D" path="res://assets/items/entrances/parade_arch.png" id="ent_parade"]
 [ext_resource type="Texture2D" path="res://assets/items/entrances/tavern_arrow.png" id="ent_arrow"]
+[ext_resource type="Texture2D" path="res://assets/items/lair/gate_a.png" id="lair_gate_bars"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wrkj"]
 size = Vector2(16, 16)
@@ -812,14 +813,6 @@ radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0vom"]
 size = Vector2(24, 54)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gc6uj"]
-atlas = ExtResource("4_ib8bo")
-region = Rect2(154, 162, 24, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_m7kct"]
-atlas = ExtResource("4_ib8bo")
-region = Rect2(150, 166, 6, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xa5as"]
 atlas = ExtResource("33_83qml")
@@ -2051,13 +2044,12 @@ show_when_set = false
 position = Vector2(124, 123)
 shape = SubResource("RectangleShape2D_m0vom")
 
-[node name="Fence" type="Sprite2D" parent="AlleyGate" unique_id=1487431154]
-position = Vector2(124, 103)
-texture = SubResource("AtlasTexture_gc6uj")
-
-[node name="Post" type="Sprite2D" parent="AlleyGate" unique_id=1273676107]
-position = Vector2(134, 128)
-texture = SubResource("AtlasTexture_m7kct")
+[node name="Bars" type="Sprite2D" parent="AlleyGate" unique_id=1487431154]
+texture_repeat = 2
+position = Vector2(124, 123)
+texture = ExtResource("lair_gate_bars")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 48)
 
 [node name="BlockPuzzle" type="Node2D" parent="." unique_id=1404168735]
 y_sort_enabled = true
