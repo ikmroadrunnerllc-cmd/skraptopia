@@ -2,6 +2,7 @@ extends Node
 
 signal stats_changed
 signal enemy_defeated(enemy_id: StringName)
+signal flag_set(id: StringName)
 
 const HERO: CharacterData = preload("res://data/characters/hero.tres")
 const CASIMIR: CharacterData = preload("res://data/characters/casimir.tres")
@@ -37,8 +38,15 @@ const KEY_ITEMS := {
 	&"steel_fang": ["Steel Fang", "The party deals 15% more damage.", "res://assets/ui/kyrise/necklace_03e.png"],
 	&"phoenix_feather": ["Phoenix Feather", "Once per battle, revives the first knocked-out ally at half HP.", "res://assets/items/ninja_adventure/Resource/feather.png"],
 	&"star_medal": ["Star Medal", "The party takes 15% less damage.", "res://assets/ui/kyrise/necklace_02d.png"],
+	&"block_a": ["Block A", "A wooden letter block. Iron Jaws was guarding it.", "res://assets/items/toys/toyset_32.png"],
+	&"block_b": ["Block B", "A wooden letter block, still warm from the kiln.", "res://assets/items/toys/toyset_32.png"],
+	&"block_c": ["Block C", "A wooden letter block with a parade ribbon tied on.", "res://assets/items/toys/toyset_32.png"],
 }
-const BOSS_DROPS := {&"iron_jaws": &"steel_fang", &"kilnoxx": &"phoenix_feather", &"captain_crackjack": &"star_medal"}
+const BOSS_DROPS := {
+	&"iron_jaws": [&"steel_fang", &"block_a"],
+	&"kilnoxx": [&"phoenix_feather", &"block_b"],
+	&"captain_crackjack": [&"star_medal", &"block_c"],
+}
 const STATS: Array[String] = ["max_hp", "max_mp", "attack", "defense", "speed"]
 const GROWTH: Array[String] = ["hp_growth", "mp_growth", "attack_growth", "defense_growth", "speed_growth"]
 
@@ -184,7 +192,10 @@ func new_game() -> void:
 
 
 func set_flag(id: StringName) -> void:
+	if flags.has(id):
+		return
 	flags[id] = true
+	flag_set.emit(id)
 
 
 func has_flag(id: StringName) -> bool:
@@ -309,6 +320,7 @@ func give_key_item(id: StringName) -> bool:
 		return false
 	key_items.append(id)
 	stats_changed.emit()
+	set_flag(id)
 	return true
 
 

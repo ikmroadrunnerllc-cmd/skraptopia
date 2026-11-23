@@ -1,6 +1,13 @@
 extends Node
 
 const QUEST: QuestData = preload("res://data/quests/skrapbook.tres")
+const BLOCKS_QUEST: QuestData = preload("res://data/quests/three_blocks.tres")
+const SHADOW_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
+const BOSS_LOOKS := {
+	&"iron_jaws": preload("res://assets/characters/bosses/iron_jaws/idle/00.png"),
+	&"kilnoxx": preload("res://assets/characters/bosses/kilnoxx/idle/00.png"),
+	&"captain_crackjack": preload("res://assets/characters/bosses/captain_crackjack/idle/00.png"),
+}
 const BUTTONS := 100
 const TALK := [
 	["Asmara", "Casimir! There you are. And who is this brave stranger?"],
@@ -28,6 +35,25 @@ const DEAL := [
 	["", "Received %d Buttons!" % BUTTONS],
 	["", "New quest: The Stolen SkrapBook."],
 ]
+# Each row: [boss to drop in (or ""), speaker, line].
+const REVEAL := [
+	["", "", "*CRACK!* The ceiling splits open!"],
+	["", "???", "Want your little book back, princess?"],
+	["", "???", "Then get past my crew. I'm on a deadline."],
+	["iron_jaws", "", "A wind-up piranha drops in, ticking! It snaps up a letter block."],
+	["kilnoxx", "", "A clay phoenix bursts down in flames and grabs another block!"],
+	["captain_crackjack", "Captain CrackJack", "Attention! The Captain takes this block into protective custody!"],
+	["", "???", "Subcontractors. Cheaper than wings."],
+	["", "", "The shadow and its crew blast out through the roof!"],
+	["", "Casimir", "Your Highness! They took the alphabet blocks!"],
+	["", "Asmara", "The blocks that lock the old back alley... That's no accident."],
+	["", "Asmara", "The fish dove into the woods pond. The bird flew to the kiln off the Road Carpet."],
+	["", "Asmara", "And that pompous nutcracker marched to the train depot, east of town."],
+	["", "Demari", "So we win back the blocks, and they lead us to the book?"],
+	["", "Asmara", "Exactly. Now go!"],
+	["", "", "New quest: The Three Blocks."],
+]
+const BOSS_SPOTS: Array[Vector2] = [Vector2(-70, 50), Vector2(0, 62), Vector2(70, 50)]
 
 @export var asmara_path: NodePath
 @export var guard_path: NodePath
@@ -74,10 +100,68 @@ func _play() -> void:
 	GameState.add_buttons(BUTTONS)
 	QuestManager.accept(QUEST)
 	GameState.set_flag(&"quest_skrapbook")
+	await _reveal()
 	if asmara:
 		await _walk(asmara, door_spot, 0.8)
 		asmara.queue_free()
 	GameState.unlock(&"cutscene")
+
+
+## The shadow (Zephyrion, kept as a silhouette) and the three bosses drop through the roof.
+func _reveal() -> void:
+	var stage := get_parent() as Node2D
+	var top := throne_spot + Vector2(0, -10)
+	var shadow := Sprite2D.new()
+	shadow.texture = SHADOW_LOOK
+	shadow.scale = Vector2.ONE * (56.0 / SHADOW_LOOK.get_height())
+	shadow.modulate = Color(0, 0, 0, 0.85)
+	shadow.position = top + Vector2(0, -200)
+	shadow.z_index = 5
+	var drops: Array[Sprite2D] = []
+	for row in REVEAL:
+		if row[0] == "" and row[2].begins_with("*CRACK"):
+			_shake()
+		if row[1] == "???" and shadow.get_parent() == null:
+			stage.add_child(shadow)
+			await _drop(shadow, top)
+		if row[0] != "":
+			var boss := Sprite2D.new()
+			boss.texture = BOSS_LOOKS[StringName(row[0])]
+			boss.scale = Vector2(0.25, 0.25)
+			boss.z_index = 5
+			var spot: Vector2 = throne_spot + BOSS_SPOTS[drops.size()]
+			boss.position = spot + Vector2(0, -220)
+			stage.add_child(boss)
+			drops.append(boss)
+			await _drop(boss, spot)
+		if row[2].begins_with("The shadow and its crew"):
+			_shake()
+			var t := create_tween().set_parallel()
+			for n: Sprite2D in drops + [shadow]:
+				t.tween_property(n, "position:y", n.position.y - 260, 0.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+			await t.finished
+			for n: Sprite2D in drops + [shadow]:
+				n.queue_free()
+		await _say(row[1], row[2])
+	GameState.set_flag(&"bosses_revealed")
+	QuestManager.accept(BLOCKS_QUEST)
+
+
+func _drop(n: Node2D, to: Vector2) -> void:
+	var t := create_tween()
+	t.tween_property(n, "position", to, 0.45).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await t.finished
+	_shake()
+
+
+func _shake() -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	var t := create_tween()
+	for i in 6:
+		t.tween_property(cam, "offset", Vector2(randf_range(-4, 4), randf_range(-3, 3)), 0.04)
+	t.tween_property(cam, "offset", Vector2.ZERO, 0.04)
 
 
 func _walk(actor: Node2D, to: Vector2, seconds: float) -> void:

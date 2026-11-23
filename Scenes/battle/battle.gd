@@ -1474,10 +1474,10 @@ func _victory() -> void:
 				if id not in entry.drops:
 					entry.drops.append(id)
 		GameState.mark_defeated(GameState.pending_battle.get("encounter_id", ""), f.data.id)
-		var drop: StringName = GameState.BOSS_DROPS.get(f.data.id, &"")
-		if drop != &"" and GameState.give_key_item(drop):
-			var info: Array = GameState.KEY_ITEMS[drop]
-			_pages.append(["Key item!", "You got the %s!\n%s" % [info[0], info[1]]])
+		for drop: StringName in GameState.BOSS_DROPS.get(f.data.id, []):
+			if GameState.give_key_item(drop):
+				var info: Array = GameState.KEY_ITEMS[drop]
+				_pages.append(["Key item!", "You got the %s!\n%s" % [info[0], info[1]]])
 	GameState.add_buttons(coins)
 	var up := GameState.add_exp(total)
 	if not up.is_empty():

@@ -6,7 +6,7 @@ const CHARS_PER_SECOND := 45.0
 const INPUT_GRACE_MS := 150
 const VOICE_DIR := "res://assets/audio/game/sfx/voices/"
 const VOWELS := "aeiou"
-const DEEP_VOICES := ["Casimir", "Royal Guard", "Battalion Guard", "Zephyrion", "Clay Sludge", "Village Elder"]
+const DEEP_VOICES := ["Casimir", "Royal Guard", "Battalion Guard", "Zephyrion", "Clay Sludge", "Village Elder", "???", "Captain CrackJack", "Pip", "The Conductor", "Nutcracker Cadet"]
 const SILENT_SPEAKERS := ["", "Sign"]
 
 @onready var _root: Control = %DialogueRoot

@@ -14,6 +14,7 @@ var _progress: Dictionary = {}
 
 func _ready() -> void:
 	GameState.enemy_defeated.connect(_on_enemy_defeated)
+	GameState.flag_set.connect(func(_id: StringName) -> void: _check_flags())
 
 
 func get_state(id: StringName) -> State:
@@ -38,6 +39,7 @@ func accept(quest: QuestData) -> void:
 	_states[quest.id] = State.ACTIVE
 	_progress[quest.id] = 0
 	quest_started.emit(quest)
+	_check_flags()
 
 
 func complete(id: StringName) -> void:
@@ -47,6 +49,8 @@ func complete(id: StringName) -> void:
 	var quest: QuestData = _defs[id]
 	GameState.add_exp(quest.reward_exp)
 	quest_completed.emit(quest)
+	if quest.completion_flag != &"":
+		GameState.set_flag(quest.completion_flag)
 
 
 func _on_enemy_defeated(enemy_id: StringName) -> void:
@@ -57,5 +61,25 @@ func _on_enemy_defeated(enemy_id: StringName) -> void:
 		_progress[id] = mini(get_progress(id) + 1, quest.required_count)
 		quest_progressed.emit(quest, _progress[id])
 		if _progress[id] >= quest.required_count:
-			_states[id] = State.READY_TO_TURN_IN
-			quest_ready.emit(quest)
+			_set_ready(id)
+
+
+func _check_flags() -> void:
+	for id: StringName in _defs.keys():
+		var quest: QuestData = _defs[id]
+		if get_state(id) != State.ACTIVE or quest.required_flags.is_empty():
+			continue
+		var count := quest.required_flags.filter(func(f: StringName) -> bool: return GameState.has_flag(f)).size()
+		if count != get_progress(id):
+			_progress[id] = count
+			quest_progressed.emit(quest, count)
+		if count >= quest.required_flags.size():
+			_set_ready(id)
+
+
+func _set_ready(id: StringName) -> void:
+	var quest: QuestData = _defs[id]
+	_states[id] = State.READY_TO_TURN_IN
+	quest_ready.emit(quest)
+	if quest.auto_complete:
+		complete(id)
