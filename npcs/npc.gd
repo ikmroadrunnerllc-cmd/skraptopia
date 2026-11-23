@@ -17,6 +17,9 @@ func _ready() -> void:
 			# These sheets are drawn at double size, like the player's: show them at half scale to match.
 			_sprite.scale = Vector2(0.5, 0.5)
 			_sprite.position.y = -10
+		else:
+			# Sheets are 16-pixel frames; some are only 2 rows tall instead of 7.
+			_sprite.vframes = maxi(1, data.sprite_sheet.get_height() / 16)
 		_face(data.facing)
 	else:
 		_sprite.hide()
