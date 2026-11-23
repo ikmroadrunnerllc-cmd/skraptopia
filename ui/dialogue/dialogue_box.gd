@@ -33,7 +33,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_voice = AudioStreamPlayer.new()
 	_voice.name = "Voice"
-	_voice.volume_db = -8.0
+	_voice.volume_db = 0.0
 	add_child(_voice)
 	_root.hide()
 	_choice_panel.hide()
