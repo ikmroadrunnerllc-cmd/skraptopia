@@ -61,7 +61,10 @@ func _ready() -> void:
 	_menu = ChoiceList.new()
 	_menu.vertical = true
 	center.add_child(_menu)
-	_menu.set_choices(["New Game"])
+	var choices: Array[String] = ["New Game"]
+	if GameState.has_save():
+		choices.push_front("Continue")
+	_menu.set_choices(choices)
 	_menu.chosen.connect(_on_chosen)
 
 	_story = Label.new()
@@ -85,8 +88,11 @@ func _ready() -> void:
 
 
 func _on_chosen(index: int) -> void:
-	if index != 0:
-		return
+	if GameState.has_save() and index == 0:
+		var spot := GameState.load_game()
+		if not spot.is_empty():
+			SceneManager.change_to(spot.scene, "", spot.position)
+			return
 	GameState.new_game()
 	_title.hide()
 	if _art:
