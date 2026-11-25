@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_yroyr")
+family = &"clay"
 id = &"magma_sludge"
 display_name = "Magma Sludge"
 frames = ExtResource("1_lnfi7")

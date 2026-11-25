@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_ri1c1")
+family = &"paper"
 id = &"ink_dactyl"
 display_name = "Ink-Dactyl"
 frames = ExtResource("1_7yf73")

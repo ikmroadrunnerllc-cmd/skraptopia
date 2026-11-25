@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_sebry")
+family = &"machine"
 id = &"mecha_orc_knight"
 display_name = "Mecha Orc Knight"
 frames = ExtResource("1_wck0i")

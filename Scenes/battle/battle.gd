@@ -81,8 +81,14 @@ const STATUS_ICONS := {
 	&"def_down": "res://assets/ui/ninja_adventure/Skill Icon/Spell/Downgrade.png",
 	&"def_up": "res://assets/ui/ninja_adventure/Skill Icon/Spell/DefenseUpgrade.png",
 	&"atk_up": "res://assets/ui/ninja_adventure/Skill Icon/Spell/AttackUpgrade.png",
+	&"burn": "res://assets/ui/ninja_adventure/Skill Icon/Spell/OrbFire.png",
+	&"slow": "res://assets/ui/ninja_adventure/Skill Icon/Spell/BookIce.png",
 }
-const STATUS_SFX := {&"poison": "poison", &"sleep": "sleep", &"def_down": "debuff", &"def_up": "def_buff", &"atk_up": "march_order"}
+const STATUS_SFX := {&"poison": "poison", &"sleep": "sleep", &"def_down": "debuff", &"def_up": "def_buff", &"atk_up": "march_order", &"burn": "debuff", &"slow": "debuff"}
+const WEAPON_STATUS := {&"burn": [3, "%s is burning!"], &"slow": [2, "%s slows down!"], &"poison": [3, "%s is poisoned!"]}
+const CASIMIR_EFFECT_BONUS := 1.5
+const BOTTLE_CAP_BLOCK := 0.15
+const BOUNTY_BONUS := 1.25
 const SFX_PATH := "res://assets/audio/game/sfx/%s.wav"
 const DEF_DOWN := 1.3
 const DEF_UP := 0.7
@@ -129,6 +135,7 @@ var _hero_arrow: Polygon2D
 var _head_room: Dictionary = {}
 var _bonus: Dictionary = {}
 var _moves_left: Dictionary = {}
+var _extra_turn: bool = false
 var _order: Array[StringName] = []
 var _index: int = 0
 var _menu: String = "main"
@@ -424,6 +431,8 @@ func _rage_next(i: int) -> bool:
 func _move_count(i: int) -> int:
 	var f: Dictionary = foes[i]
 	var will_rage: bool = BOSS_RAGE.has(f.data.id) and f.hp * 2 <= f.data.max_hp
+	if f.status.has(&"slow"):
+		return 1
 	return 2 if _bonus.has(i) or f.raging or will_rage else 1
 
 
@@ -706,11 +715,25 @@ func _start() -> void:
 	var fastest := 0
 	for f in foes:
 		fastest = maxi(fastest, f.data.speed)
-	if fastest > GameState.member(&"demari").speed:
+	if fastest > GameState.member(&"demari").speed and not _party_first():
 		_roll_bonus()
 		await _enemy_turn()
 	else:
 		_begin_round()
+
+
+func _party_first() -> bool:
+	if GameState.party_has_set(&"parade_captain"):
+		return true
+	return GameState.party.any(func(id: StringName) -> bool: return GameState.gear_effect(id, &"first") != null)
+
+
+func _weapon(id: StringName) -> EquipmentData:
+	return GameState.equipment(GameState.equipped.get(id, {}).get(&"weapon", &""))
+
+
+func _mp_cost(s: SkillData) -> int:
+	return maxi(0, s.mp_cost - (1 if GameState.full_set(actor) == &"felt_wizard" else 0))
 
 
 func _intro_text() -> String:
@@ -809,8 +832,8 @@ func _show_skill_menu() -> void:
 	var disabled: Array[int] = []
 	for i in _menu_skills.size():
 		var s := _menu_skills[i]
-		names.append("%s  %dMP" % [s.display_name, s.mp_cost])
-		if s.mp_cost > GameState.get_mp(actor):
+		names.append("%s  %dMP" % [s.display_name, _mp_cost(s)])
+		if _mp_cost(s) > GameState.get_mp(actor):
 			disabled.append(i)
 	names.append("Back")
 	_message.text = _menu_skills[0].description if not _menu_skills.is_empty() else ""
@@ -1001,6 +1024,12 @@ func _end_action() -> void:
 	_refresh()
 	if state == State.VICTORY or state == State.DEFEAT:
 		return
+	if _extra_turn and not _living().is_empty() and GameState.get_hp(actor) > 0:
+		_extra_turn = false
+		await _say("%s gets another turn!" % GameState.member(actor).display_name)
+		_show_main_menu()
+		return
+	_extra_turn = false
 	_index += 1
 	_next_actor()
 
@@ -1016,6 +1045,9 @@ func _foe_damage(i: int, power: float) -> int:
 		dmg = int(dmg * DEF_DOWN)
 	if GameState.has_key_item(&"steel_fang"):
 		dmg = int(dmg * 1.15)
+	var w := _weapon(actor)
+	if w and w.effect == &"bane" and w.bane == foes[i].data.family:
+		dmg *= 2
 	return maxi(dmg, 1)
 
 
@@ -1040,6 +1072,29 @@ func _attack(t: int) -> void:
 	var dmg := _foe_damage(t, 1.0)
 	_hit_enemy(t, dmg, &"na_cut")
 	await _say("%s attacks! %s takes %d damage." % [GameState.member(actor).display_name, foes[t].label, dmg])
+	await _weapon_effect(t, dmg)
+
+
+func _weapon_effect(t: int, dmg: int) -> void:
+	var w := _weapon(actor)
+	if w == null or w.effect in [&"", &"bane", &"first"]:
+		return
+	if _rng.randf() >= w.chance * (CASIMIR_EFFECT_BONUS if actor == &"casimir" else 1.0):
+		return
+	var f: Dictionary = foes[t]
+	var who := GameState.member(actor).display_name
+	if w.effect == &"drain":
+		var heal := maxi(1, int(dmg / 4.0))
+		GameState.set_member_hp(actor, GameState.get_hp(actor) + heal)
+		_refresh()
+		await _say("%s's %s drains %d HP!" % [who, w.display_name, heal])
+	elif w.effect == &"extra":
+		_extra_turn = true
+	elif WEAPON_STATUS.has(w.effect) and f.hp > 0:
+		f.status[w.effect] = WEAPON_STATUS[w.effect][0]
+		_sfx("battle/" + STATUS_SFX[w.effect])
+		_refresh()
+		await _say(WEAPON_STATUS[w.effect][1] % f.label)
 
 
 func _doodle_skills() -> Array[SkillData]:
@@ -1082,7 +1137,7 @@ func _open_doodle() -> void:
 			_sfx("ui/denied")
 			_message.text = "Fizzle... (closest: %s %d%%) Try again!" % [s.display_name, int(r.score * 100)]
 			continue
-		if s.mp_cost > GameState.get_mp(actor):
+		if _mp_cost(s) > GameState.get_mp(actor):
 			_sfx("ui/denied")
 			_message.text = "Not enough MP for %s! Try another." % s.display_name
 			continue
@@ -1099,7 +1154,7 @@ func _open_doodle() -> void:
 
 func _use_skill(s: SkillData, t: int, mult := 1.0) -> void:
 	var who := GameState.member(actor).display_name
-	GameState.set_member_mp(actor, GameState.get_mp(actor) - s.mp_cost)
+	GameState.set_member_mp(actor, GameState.get_mp(actor) - _mp_cost(s))
 	_refresh()
 	await _step(actor)
 	var power := s.power * mult
@@ -1177,7 +1232,7 @@ func _steal(t: int, s: SkillData) -> void:
 	_play_fx(s.effect, _enemy_center(t))
 	if item == null or f.stolen:
 		await _say("%s has nothing left to steal." % f.label)
-	elif _rng.randf() < f.data.steal_chance:
+	elif _rng.randf() < f.data.steal_chance + _steal_bonus():
 		f.stolen = true
 		GameState.add_item(item.id)
 		GameState.atlas_entry(f.data).steal = true
@@ -1185,6 +1240,11 @@ func _steal(t: int, s: SkillData) -> void:
 		await _say("%s swipes a %s from %s!" % [who, item.display_name, f.label])
 	else:
 		await _say("%s tries to steal from %s, but misses!" % [who, f.label])
+
+
+func _steal_bonus() -> float:
+	var gloves := GameState.gear_effect(actor, &"steal")
+	return gloves.chance if gloves else 0.0
 
 
 func _inspect(t: int, s: SkillData) -> void:
@@ -1224,18 +1284,19 @@ func _foe_status_turn(i: int) -> bool:
 
 func _foe_status_end(i: int) -> void:
 	var f: Dictionary = foes[i]
-	if f.hp > 0 and f.status.has(&"poison"):
-		var dmg := maxi(2, int(f.data.max_hp / 10.0))
-		f.hp = maxi(f.hp - dmg, 0)
-		_flash(f.sprite)
-		_sfx("battle/poison")
-		_refresh()
-		await _say("%s takes %d poison damage." % [f.label, dmg])
-		if f.hp <= 0:
-			var t := create_tween()
-			t.tween_property(f.sprite, "modulate:a", 0.0, 0.6)
-			f.name.modulate = Color(0.5, 0.5, 0.5)
-	for k: StringName in [&"poison", &"def_down"]:
+	for hurt: StringName in [&"poison", &"burn"]:
+		if f.hp > 0 and f.status.has(hurt):
+			var dmg := maxi(2, int(f.data.max_hp / 10.0))
+			f.hp = maxi(f.hp - dmg, 0)
+			_flash(f.sprite)
+			_sfx("battle/poison")
+			_refresh()
+			await _say("%s takes %d %s damage." % [f.label, dmg, hurt])
+			if f.hp <= 0:
+				var t := create_tween()
+				t.tween_property(f.sprite, "modulate:a", 0.0, 0.6)
+				f.name.modulate = Color(0.5, 0.5, 0.5)
+	for k: StringName in [&"poison", &"def_down", &"burn", &"slow"]:
 		if f.status.has(k):
 			f.status[k] -= 1
 			if f.status[k] <= 0:
@@ -1322,6 +1383,10 @@ func _enemy_turn() -> void:
 		return
 	_bonus = {}
 	_moves_left = {}
+	for id in _alive():
+		var regen := GameState.gear_effect(id, &"regen")
+		if regen:
+			GameState.set_member_hp(id, GameState.get_hp(id) + int(regen.chance))
 	for f in foes:
 		f.threat.decay()
 	if buff_turns > 0:
@@ -1441,6 +1506,8 @@ func _hit_member(i: int, target: StringName, fx: StringName, power := 1.0) -> in
 		dmg = maxi(1, int(dmg * DEF_UP))
 	if GameState.has_key_item(&"star_medal"):
 		dmg = maxi(1, int(dmg * 0.85))
+	if GameState.full_set(target) == &"bottle_cap" and _rng.randf() < BOTTLE_CAP_BLOCK:
+		dmg = 0
 	GameState.set_member_hp(target, GameState.get_hp(target) - dmg)
 	_play_fx(fx, _center_of(target))
 	_flash(_sprites[target])
@@ -1497,17 +1564,21 @@ func _special(i: int, rage: Dictionary) -> void:
 	if rage.both:
 		for id in _alive():
 			hit.append(id)
-			parts.append("%s takes %d" % [GameState.member(id).display_name, _hit_member(i, id, &"na_claw")])
+			parts.append("%s takes %d" % [GameState.member(id).display_name, _hit_member(i, id, &"na_claw", _special_power(id))])
 		await _say("%s uses %s! %s damage." % [f.label, rage.special, ", ".join(PackedStringArray(parts))])
 	else:
 		hit.append(target)
-		var total := _hit_member(i, target, &"na_claw")
+		var total := _hit_member(i, target, &"na_claw", _special_power(target))
 		if GameState.get_hp(target) > 0:
-			total += _hit_member(i, target, &"na_claw")
+			total += _hit_member(i, target, &"na_claw", _special_power(target))
 		await _say("%s uses %s! It bites %s twice for %d damage." % [f.label, rage.special, GameState.member(target).display_name, total])
 	for id in hit:
 		if GameState.get_hp(id) <= 0:
 			await _say("%s is knocked out!" % GameState.member(id).display_name)
+
+
+func _special_power(id: StringName) -> float:
+	return 0.5 if GameState.full_set(id) == &"kiln_fired_clay" else 1.0
 
 
 func _windup(i: int) -> void:
@@ -1574,6 +1645,10 @@ func _victory() -> void:
 			if GameState.give_key_item(drop):
 				var info: Array = GameState.KEY_ITEMS[drop]
 				_pages.append(["Key item!", "You got the %s!\n%s" % [info[0], info[1]]])
+	if GameState.party_has_set(&"bounty_hunter"):
+		total = roundi(total * BOUNTY_BONUS)
+		coins = roundi(coins * BOUNTY_BONUS)
+	coins = roundi(coins * (1.0 + GameState.party_gear_total(&"buttons")))
 	GameState.add_buttons(coins)
 	var up := GameState.add_exp(total)
 	if not up.is_empty():

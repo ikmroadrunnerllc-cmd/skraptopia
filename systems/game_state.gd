@@ -49,6 +49,20 @@ const BOSS_DROPS := {
 	&"captain_crackjack": [&"star_medal", &"block_c"],
 }
 const STATS: Array[String] = ["max_hp", "max_mp", "attack", "defense", "speed"]
+const CATALOG: EquipmentCatalog = preload("res://data/equipment/catalog.tres")
+const EQUIP_SLOTS: Array[StringName] = [&"weapon", &"head", &"body", &"feet", &"acc1", &"acc2"]
+const SET_BONUS := {
+	&"cardboard": {"text": "+5 HP", "add": {"max_hp": 5}},
+	&"tin_soldier": {"text": "+10% DEF", "mult": {"defense": 0.1}},
+	&"felt_wizard": {"text": "Skills cost 1 less MP"},
+	&"bottle_cap": {"text": "15% chance to block a hit"},
+	&"fishbowl_diver": {"text": "+3 SPD", "add": {"speed": 3}},
+	&"kiln_fired_clay": {"text": "Boss specials do half damage"},
+	&"parade_captain": {"text": "The party acts first on turn 1"},
+	&"royal_guard": {"text": "+4 DEF, +10 HP", "add": {"defense": 4, "max_hp": 10}},
+	&"bounty_hunter": {"text": "+25% Buttons and EXP"},
+	&"dragon_scale": {"text": "+15% ATK, +10% DEF", "mult": {"attack": 0.15, "defense": 0.1}},
+}
 const GROWTH: Array[String] = ["hp_growth", "mp_growth", "attack_growth", "defense_growth", "speed_growth"]
 
 var party: Array[StringName] = [&"demari", &"casimir", &"asmara"]
@@ -71,6 +85,9 @@ var key_items: Array[StringName] = []
 var flags: Dictionary = {}
 var atlas: Dictionary = {}
 var _base: Dictionary = {}
+var equipped: Dictionary = {}
+var gear_bag: Dictionary = {}
+var _gear_index: Dictionary = {}
 
 
 func _ready() -> void:
@@ -182,6 +199,8 @@ func new_game() -> void:
 	pending_battle = {}
 	inventory.clear()
 	key_items.clear()
+	equipped.clear()
+	gear_bag.clear()
 	buttons = 0
 	exp = 0
 	set_level(1)
@@ -212,6 +231,8 @@ func save_game(scene_path: String, at: Vector2) -> bool:
 		"buttons": buttons,
 		"hp": {&"demari": [hp, mp], &"casimir": [casimir_hp, casimir_mp], &"asmara": [asmara_hp, asmara_mp]},
 		"inventory": inventory.duplicate(),
+		"equipped": equipped.duplicate(true),
+		"gear": gear_bag.duplicate(),
 		"key_items": Array(key_items),
 		"flags": flags.keys(),
 		"atlas": book,
@@ -252,6 +273,8 @@ func load_game() -> Dictionary:
 	for id: String in data.defeated:
 		defeated_encounters[id] = 0
 	pending_battle = {}
+	equipped = data.get("equipped", {}).duplicate(true)
+	gear_bag = data.get("gear", {}).duplicate()
 	set_level(data.level)
 	for id: StringName in data.hp:
 		set_member_hp(id, data.hp[id][0])
@@ -324,8 +347,14 @@ func set_level(value: int) -> void:
 
 func refresh_stats() -> void:
 	for m: CharacterData in [HERO, CASIMIR, ASMARA]:
+		var bonus: Dictionary = SET_BONUS.get(full_set(m.id), {})
 		for k in STATS.size():
-			m.set(STATS[k], _base[m.id][k] + m.get(GROWTH[k]) * (level - 1))
+			var value: int = _base[m.id][k] + m.get(GROWTH[k]) * (level - 1)
+			for e in gear_on(m.id):
+				value += e.stats.get(STATS[k], 0)
+			value += bonus.get("add", {}).get(STATS[k], 0)
+			value = roundi(value * (1.0 + bonus.get("mult", {}).get(STATS[k], 0.0)))
+			m.set(STATS[k], value)
 	for id: StringName in [&"demari", &"casimir", &"asmara"]:
 		set_member_hp(id, get_hp(id))
 		set_member_mp(id, get_mp(id))
@@ -416,3 +445,85 @@ func atlas_entry(e: EnemyData) -> Dictionary:
 	if not atlas.has(e.id):
 		atlas[e.id] = {"data": e, "defeated": 0, "drops": [], "steal": false, "inspected": false}
 	return atlas[e.id]
+
+
+func equipment(id: StringName) -> EquipmentData:
+	if _gear_index.is_empty():
+		for e in CATALOG.items:
+			_gear_index[e.id] = e
+	return _gear_index.get(id)
+
+
+func slot_kind(slot: StringName) -> String:
+	return "accessory" if slot in [&"acc1", &"acc2"] else String(slot)
+
+
+func give_gear(id: StringName, count := 1) -> void:
+	gear_bag[id] = gear_bag.get(id, 0) + count
+	if gear_bag[id] <= 0:
+		gear_bag.erase(id)
+	stats_changed.emit()
+
+
+func equip(who: StringName, slot: StringName, id: StringName) -> bool:
+	var e := equipment(id)
+	if e == null or gear_bag.get(id, 0) <= 0 or not e.fits(who) or e.slot != slot_kind(slot):
+		return false
+	unequip(who, slot)
+	give_gear(id, -1)
+	if not equipped.has(who):
+		equipped[who] = {}
+	equipped[who][slot] = id
+	refresh_stats()
+	return true
+
+
+func unequip(who: StringName, slot: StringName) -> void:
+	var worn: Dictionary = equipped.get(who, {})
+	if not worn.has(slot):
+		return
+	give_gear(worn[slot])
+	worn.erase(slot)
+	refresh_stats()
+
+
+func gear_on(who: StringName) -> Array[EquipmentData]:
+	var out: Array[EquipmentData] = []
+	var worn: Dictionary = equipped.get(who, {})
+	for slot: StringName in EQUIP_SLOTS:
+		if worn.has(slot):
+			var e := equipment(worn[slot])
+			if e:
+				out.append(e)
+	return out
+
+
+func full_set(who: StringName) -> StringName:
+	var counts := {}
+	for e in gear_on(who):
+		if e.set_id != &"":
+			counts[e.set_id] = counts.get(e.set_id, 0) + 1
+	for id: StringName in counts:
+		if counts[id] >= 3:
+			return id
+	return &""
+
+
+func party_has_set(set_id: StringName) -> bool:
+	return party.any(func(id: StringName) -> bool: return full_set(id) == set_id)
+
+
+func gear_effect(who: StringName, effect: StringName) -> EquipmentData:
+	for e in gear_on(who):
+		if e.effect == effect:
+			return e
+	return null
+
+
+func party_gear_total(effect: StringName) -> float:
+	var total := 0.0
+	for id in party:
+		for e in gear_on(id):
+			if e.effect == effect:
+				total += e.chance
+	return total

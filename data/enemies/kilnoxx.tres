@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_script")
+family = &"boss"
 id = &"kilnoxx"
 display_name = "Kilnoxx"
 frames = ExtResource("1_frames")
