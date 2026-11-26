@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_ytejl"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_arvwv"]
+
+[sub_resource type="Resource" id="Resource_uf75d"]
+script = ExtResource("1_ytejl")
+lines = Array[String](["Last I had it, I was running from those Mecha Orcs by the east tracks."])
+
+[sub_resource type="Resource" id="Resource_d510r"]
+script = ExtResource("1_ytejl")
+lines = Array[String](["No whistle yet? Try past the Mecha Orcs, on the east side of the yard."])
+
+[sub_resource type="Resource" id="Resource_8l2iw"]
+script = ExtResource("1_ytejl")
+lines = Array[String](["The Captain's up on the parade stage. Salute or duck, your choice."])
+
+[sub_resource type="Resource" id="Resource_gleav"]
+script = ExtResource("1_ytejl")
+lines = Array[String](["The trains can wait. They're toys. They're very patient."])
+
+[sub_resource type="Resource" id="Resource_3vuel"]
+script = ExtResource("1_ytejl")
+lines = Array[String](["All aboard... is what I'd say, if the Captain hadn't seized my platform!", "Worse, I lost my whistle in the yard. No whistle, no Platform Pass.", "Could you find it for me?"])
+choices = Array[String](["I'll do it.", "Not right now."])
+
+[sub_resource type="Resource" id="Resource_mmu1y"]
+script = ExtResource("1_ytejl")
+lines = Array[String](["My whistle! *TWEEEET!*", "Here's your Platform Pass. The parade gate will open for you."])
+
+[resource]
+script = ExtResource("2_arvwv")
+id = &"platform_pass"
+title = "Platform Pass"
+description = "Find the Conductor's lost whistle in the depot yard and trade it for a Platform Pass."
+required_flags = Array[StringName]([&"whistle_found"])
+completion_flag = &"platform_open"
+reward_exp = 30
+offer_dialogue = SubResource("Resource_3vuel")
+accepted_dialogue = SubResource("Resource_uf75d")
+declined_dialogue = SubResource("Resource_gleav")
+active_dialogue = SubResource("Resource_d510r")
+ready_dialogue = SubResource("Resource_mmu1y")
+completed_dialogue = SubResource("Resource_8l2iw")

@@ -172,7 +172,7 @@ func _quest_text() -> String:
 	var out := ""
 	for q in quests:
 		var state := QuestManager.get_state(q.id)
-		var status := "Defeated %d/%d" % [QuestManager.get_progress(q.id), q.required_count]
+		var status := "%s %d/%d" % ["Found" if not q.required_flags.is_empty() else "Defeated", QuestManager.get_progress(q.id), q.required_count]
 		if state == QuestManager.State.READY_TO_TURN_IN:
 			status = "Return to the quest giver"
 		elif state == QuestManager.State.COMPLETED:
