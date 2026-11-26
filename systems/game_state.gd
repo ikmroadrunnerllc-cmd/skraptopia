@@ -42,6 +42,7 @@ const KEY_ITEMS := {
 	&"star_medal": ["Star Medal", "The party takes 15% less damage.", "res://assets/ui/kyrise/necklace_02d.png"],
 	&"block_a": ["Block A", "A wooden letter block. Iron Jaws was guarding it.", "res://assets/items/toys/toyset_32.png"],
 	&"block_b": ["Block B", "A wooden letter block, still warm from the kiln.", "res://assets/items/toys/toyset_32.png"],
+	&"skrapbook": ["SkrapBook", "A Sacred Item. It keeps its owner's memories safe, and it opened for Demari.", "res://assets/items/ninja_adventure/Object/Book.png"],
 	&"needle_badge": ["Needle Badge", "Dropped by the thief. A badge shaped like a sewing needle: Yalboa's mark.", "res://assets/items/ninja_adventure/Other/Stamp.png"],
 	&"block_c": ["Block C", "A wooden letter block with a parade ribbon tied on.", "res://assets/items/toys/toyset_32.png"],
 }
@@ -60,6 +61,7 @@ const FLAG_GEAR := {
 	&"chest_wing_a": [&"vine_sword", &"bounty_hunter_head", &"bounty_hunter_body", &"bounty_hunter_feet"],
 	&"chest_wing_b": [&"lightning_sword", &"dragon_scale_head", &"dragon_scale_body", &"dragon_scale_feet"],
 	&"chest_wing_c": [&"star_scepter"],
+	&"skrapbook_recovered": [&"feather_blade"],
 }
 const PLACES := {
 	"res://Scenes/main.tscn": "Toy Box Hamlet",
