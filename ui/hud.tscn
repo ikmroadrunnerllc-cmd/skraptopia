@@ -46,33 +46,110 @@ color = Color(0, 0, 0, 0.45)
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="Columns" type="HBoxContainer" parent="HUDRoot/PauseMenu/Margin" unique_id=1999374799]
+[node name="Rows" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin" unique_id=402155871]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="MenuPanel" type="PanelContainer" parent="HUDRoot/PauseMenu/Margin/Columns" unique_id=1809160060]
-custom_minimum_size = Vector2(120, 0)
+[node name="Columns" type="HBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows" unique_id=1999374799]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="InfoPanel" type="PanelContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns" unique_id=1209226290]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PartyList" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel" unique_id=1612094473]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InfoText" type="Label" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel" unique_id=1237755438]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
+autowrap_mode = 3
 
-[node name="MenuList" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin/Columns/MenuPanel" unique_id=1788524832]
+[node name="EquipView" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel" unique_id=883140226]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EquipHeader" type="RichTextLabel" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel/EquipView" unique_id=1731390514]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="EquipLists" type="HBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel/EquipView" unique_id=2054633179]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="SlotList" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel/EquipView/EquipLists" unique_id=1199318042]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+script = ExtResource("2_546lt")
+
+[node name="GearScroll" type="ScrollContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel/EquipView/EquipLists" unique_id=1170443352]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="GearList" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel/EquipView/EquipLists/GearScroll" unique_id=1415662080]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+script = ExtResource("2_546lt")
+
+[node name="EquipFooter" type="Label" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/InfoPanel/EquipView" unique_id=1990567714]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 3
+
+[node name="MenuPanel" type="PanelContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns" unique_id=1809160060]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+
+[node name="MenuList" type="VBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/Columns/MenuPanel" unique_id=1788524832]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 0
 script = ExtResource("2_546lt")
 
-[node name="InfoPanel" type="PanelContainer" parent="HUDRoot/PauseMenu/Margin/Columns" unique_id=1209226290]
+[node name="BottomBar" type="PanelContainer" parent="HUDRoot/PauseMenu/Margin/Rows" unique_id=1346625527]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BarText" type="HBoxContainer" parent="HUDRoot/PauseMenu/Margin/Rows/BottomBar" unique_id=595036219]
+layout_mode = 2
+
+[node name="PlaceLabel" type="Label" parent="HUDRoot/PauseMenu/Margin/Rows/BottomBar/BarText" unique_id=1880741653]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 0
 
-[node name="InfoText" type="Label" parent="HUDRoot/PauseMenu/Margin/Columns/InfoPanel" unique_id=1237755438]
+[node name="TimeLabel" type="Label" parent="HUDRoot/PauseMenu/Margin/Rows/BottomBar/BarText" unique_id=307994105]
 unique_name_in_owner = true
 layout_mode = 2
-autowrap_mode = 3
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="ButtonsLabel" type="Label" parent="HUDRoot/PauseMenu/Margin/Rows/BottomBar/BarText" unique_id=1158825330]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
