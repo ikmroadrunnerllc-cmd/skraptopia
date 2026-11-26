@@ -3,9 +3,10 @@ extends Node
 const QUEST: QuestData = preload("res://data/quests/skrapbook.tres")
 const BUTTONS := 100
 const TALK := [
-	["Asmara", "Welcome to my castle, Demari. Now, tell me everything."],
+	["Asmara", "Casimir! There you are. And who is this brave stranger?"],
+	["Casimir", "Your Highness! This is Demari. They fought off a Clay Sludge to save me."],
+	["Asmara", "Then you're welcome in my castle, Demari. Now, tell me everything."],
 	["Demari", "I found an old game called SkrapTopia. I pressed Start... and woke up in a forest made of paper."],
-	["Casimir", "And then they fought off a Clay Sludge to save me, Your Highness."],
 	["Asmara", "Another soul pulled in from the other side... I'm sorry, Demari. That game has trapped many before you."],
 	["Asmara", "The only way out is to defeat Yalboa, the Arts n' Krafts Witch. His castle lies far to the south."],
 	["Asmara", "To reach it, you'd have to cross the Paper, Cloth and Scrap Metal kingdoms. And crossing a border is no easy thing."],
@@ -23,6 +24,7 @@ const DEAL := [
 	["Demari", "Deal. Where do we start?"],
 	["Casimir", "Whoever took it can't have gone far. Let's search Block Town."],
 	["Asmara", "I'm coming with you. It's my book. Here, take these Buttons for supplies."],
+	["", "Asmara joined the party!"],
 	["", "Received %d Buttons!" % BUTTONS],
 	["", "New quest: The Stolen SkrapBook."],
 ]
@@ -68,6 +70,7 @@ func _play() -> void:
 		guard.queue_free()
 	for line in DEAL:
 		await _say(line[0], line[1])
+	GameState.join_party(&"asmara")
 	GameState.add_buttons(BUTTONS)
 	QuestManager.accept(QUEST)
 	GameState.set_flag(&"quest_skrapbook")

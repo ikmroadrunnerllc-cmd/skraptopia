@@ -674,7 +674,7 @@ look_scale = 0.25
 [node name="PondRocks" type="Node2D" parent="." unique_id=2108439922]
 script = ExtResource("15_nb36b")
 points = PackedVector2Array(536, 216, 536, 248, 536, 280, 536, 312, 536, 344)
-reach = 12.0
+reach = 20.0
 
 [node name="Splash" type="AudioStreamPlayer" parent="PondRocks" unique_id=1990843561]
 stream = ExtResource("16_x5yqw")

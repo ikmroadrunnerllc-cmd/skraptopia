@@ -201,6 +201,9 @@ func _setup_view() -> void:
 			_add_foe(e, label, FRONT_SLOTS[list.size() - 1][i], (ENEMY_MAX if BOSS_MUSIC.has(e.id) else FRONT_MAX) if list.size() == 1 else FRONT_GROUP_MAX)
 		else:
 			_add_foe(e, label, SLOTS[list.size() - 1][i], ENEMY_MAX if list.size() == 1 else GROUP_MAX)
+	# Draw the party in front of the enemies; effects added later still go on top.
+	for id: StringName in _sprites:
+		%Stage.move_child(_sprites[id], -1)
 	_arrow = Polygon2D.new()
 	_arrow.polygon = PackedVector2Array([Vector2(-7, -10), Vector2(7, -10), Vector2(0, 0)])
 	_arrow.color = Color(1, 0.9, 0.3)
@@ -1551,6 +1554,8 @@ func _step(id: StringName) -> void:
 
 func _center_of(id: StringName) -> Vector2:
 	var spr: AnimatedSprite2D = _sprites[id]
+	if not spr.visible:
+		return Vector2.INF  # hidden fighter: effects aimed here are skipped
 	var h := spr.sprite_frames.get_frame_texture(spr.animation, 0).get_height() * spr.scale.y
 	return spr.position + Vector2(0, -h * 0.45)
 
@@ -1563,7 +1568,7 @@ func _enemy_center(i: int) -> Vector2:
 
 func _play_fx(id: StringName, at: Vector2) -> void:
 	var path := FX_PATH % id
-	if id == &"" or not ResourceLoader.exists(path):
+	if id == &"" or not at.is_finite() or not ResourceLoader.exists(path):
 		return
 	var sf: SpriteFrames = load(path)
 	var fx := AnimatedSprite2D.new()
