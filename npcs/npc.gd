@@ -14,7 +14,9 @@ func _ready() -> void:
 		_sprite.texture = data.sprite_sheet
 		if data.row_per_direction:
 			_sprite.vframes = 4
-			_sprite.position.y = -20
+			# These sheets are drawn at double size, like the player's: show them at half scale to match.
+			_sprite.scale = Vector2(0.5, 0.5)
+			_sprite.position.y = -10
 		_face(data.facing)
 	else:
 		_sprite.hide()
