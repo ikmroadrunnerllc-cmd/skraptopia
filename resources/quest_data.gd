@@ -6,6 +6,12 @@ extends Resource
 @export_multiline var description: String = ""
 @export var target_enemy_id: StringName = &""
 @export var required_count: int = 1
+## Collect quests: progress is how many of these flags are set.
+@export var required_flags: Array[StringName] = []
+## Finishes as soon as it is ready, with no one to turn it in to.
+@export var auto_complete: bool = false
+## Set when the quest is completed, so the world can react (a gate opens, rocks rise).
+@export var completion_flag: StringName = &""
 @export var reward_exp: int = 0
 @export var offer_dialogue: DialogueData
 @export var accepted_dialogue: DialogueData

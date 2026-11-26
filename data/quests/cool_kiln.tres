@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_2ihrs"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_igups"]
+
+[sub_resource type="Resource" id="Resource_ayd4p"]
+script = ExtResource("1_2ihrs")
+lines = Array[String](["They hide in the scorched bushes. Mind your eyebrows."])
+
+[sub_resource type="Resource" id="Resource_gpf8b"]
+script = ExtResource("1_2ihrs")
+lines = Array[String](["The wall's still roaring. Keep at those sludges!"])
+
+[sub_resource type="Resource" id="Resource_in3o0"]
+script = ExtResource("1_2ihrs")
+lines = Array[String](["Careful in there. Kilns bite back."])
+
+[sub_resource type="Resource" id="Resource_erjvc"]
+script = ExtResource("1_2ihrs")
+lines = Array[String](["Suit yourself. I'll be here... sweating."])
+
+[sub_resource type="Resource" id="Resource_k75b6"]
+script = ExtResource("1_2ihrs")
+lines = Array[String](["Hot enough for you? That firebird lit my kiln and walled the yard in flame.", "The Magma Sludges keep feeding the fire. Knock out 5 of them and it'll die down.", "Will you help an old potter?"])
+choices = Array[String](["I'll do it.", "Not right now."])
+
+[sub_resource type="Resource" id="Resource_tay5m"]
+script = ExtResource("1_2ihrs")
+lines = Array[String](["Listen... the crackle's gone quiet. You did it!", "The way to the kiln is open. That bird won't be happy."])
+
+[resource]
+script = ExtResource("2_igups")
+id = &"cool_kiln"
+title = "Cool the Kiln"
+description = "Beat 5 Magma Sludges so the fire wall in the Kiln Yard dies down."
+target_enemy_id = &"magma_sludge"
+required_count = 5
+completion_flag = &"kiln_cooled"
+reward_exp = 25
+offer_dialogue = SubResource("Resource_k75b6")
+accepted_dialogue = SubResource("Resource_ayd4p")
+declined_dialogue = SubResource("Resource_erjvc")
+active_dialogue = SubResource("Resource_gpf8b")
+ready_dialogue = SubResource("Resource_tay5m")
+completed_dialogue = SubResource("Resource_in3o0")

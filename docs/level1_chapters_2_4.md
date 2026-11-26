@@ -53,7 +53,42 @@ Gate C4:
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.
 
-## Back burner (user ideas, 2026-11-26; after the story is finished)
-- **Harder paths to the bosses.** Right now Iron Jaws is behind one hidden bush and a rock hop. Make each boss path more of a challenge to reach.
-- **Boss reveal cutscene:** the main boss comes down from the roof, then the three bosses drop in one by one, to show the party must beat all three bosses to reach the main boss.
-- **Each boss gets its own section** with a mini quest. Finishing it gives an important quest item, and the items are needed to enter the main puzzle area.
+## The three boss areas (approved by the user 2026-11-26; replaces "secret bonus bosses")
+The 3 bosses are now **required**. Each has its **own dedicated map** with its own theme, NPC, dialogue and mini quest.
+Each boss gives a **letter block** (A, B, C). The thief used the blocks to lock the back alley (the main puzzle area), and clue 2's
+"...easy as A, B, C" points at them. The bosses keep their old prizes too (Steel Fang, Phoenix Feather, Star Medal).
+
+**Why the bosses are there (story):** right after Asmara gives the quest, the throne room roof cracks open. A **shadow** drops in
+(it's Zephyrion, but only his silhouette, so the tavern reveal still surprises): "Want your book, princess? Get past my crew."
+Iron Jaws, Kilnoxx and Captain CrackJack drop in one by one, each grabbing a letter block, and fly off to their areas.
+Zephyrion hired them with his commission money ("Subcontractors. Cheaper than wings.").
+
+| | The Ticking Fishbowl | The Kiln Yard | The Parade Depot |
+|---|---|---|---|
+| Boss | Iron Jaws | Kilnoxx | Captain CrackJack |
+| Way in | Playroom Woods: through the hidden bush gap, then the pond's north shore | Road Carpet: the scorched clearing behind the easy-to-miss gap | Block Town: the closed platform gate on the east edge |
+| Open after | the boss cutscene (flag `bosses_revealed`) | same | same |
+| Theme | a giant toy fishbowl: blue water, marble gravel, a sunken toy castle, wind-up toys | a craft-room kiln: scorched floor, melted crayons, clay pots, a wall of fire | a toy train depot dressed for a parade: tracks, flags, nutcracker cadets |
+| Quest giver | **Bobber**, a wind-up frog | **Pip**, the old potter | **The Conductor** |
+| Mini quest | **Wind the Rocks:** find 3 Wind-Up Keys hidden in the bowl to raise the stepping rocks | **Cool the Kiln:** beat 5 Magma Sludges to put out the fire wall | **Platform Pass:** find the Conductor's lost whistle in the depot yard for a Platform Pass |
+| Bushes | Pipe Spider, Frost Spider | Magma Sludge, Paper-Dactyl | Mecha Orc Knight, Mecha Orc Lancer, Ink-Dactyl |
+| Party level going in | 4 | 5 | 6 |
+| Prize | Block A + Steel Fang | Block B + Phoenix Feather | Block C + Star Medal |
+| Minutes | 10 | 10 | 9 |
+
+**Zephyrion** (tavern): tuned for level 7. Level 1 ends at about level 8. Boss stats and EXP were lowered to match (they were tuned for 7–10).
+**Quest "The Three Blocks"** starts in the cutscene and finishes by itself when all 3 blocks are found; then the back alley can open (Ch3 puzzle).
+
+### Time budget (about 60 minutes)
+| Part | Minutes |
+|---|---|
+| Opening, wake up, tutorial with Casimir | 5 |
+| Road Carpet → Block Town → castle, meet Asmara, quest + boss cutscene | 8 |
+| Ticking Fishbowl | 10 |
+| Kiln Yard | 10 |
+| Parade Depot | 9 |
+| Ch3 clues + A-B-C-D puzzle + clue 3 | 8 |
+| Ch4 tavern, Zephyrion, knighting, ending | 10 |
+
+## Back burner (after the story is finished)
+- Make each boss path a little harder still (more hidden routes, small hazards).
