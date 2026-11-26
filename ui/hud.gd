@@ -15,6 +15,7 @@ func _ready() -> void:
 	QuestManager.quest_progressed.connect(func(q: QuestData, n: int) -> void: notify("%s  %d/%d" % [q.title, n, q.required_count]))
 	QuestManager.quest_ready.connect(func(q: QuestData) -> void: notify("%s: return to the quest giver" % q.title))
 	QuestManager.quest_completed.connect(func(q: QuestData) -> void: notify("Quest complete: %s  (+%d EXP)" % [q.title, q.reward_exp]))
+	GameState.gear_received.connect(func(names: Array[String]) -> void: notify("Reward: %s" % ", ".join(PackedStringArray(names))))
 
 
 func notify(text: String) -> void:
