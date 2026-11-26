@@ -312,47 +312,47 @@ size = Vector2(304, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ss74s"]
 size = Vector2(288, 16)
 
-[node name="WingC" type="Node2D" unique_id=1626509224]
+[node name="WingC" type="Node2D" unique_id=1686325264]
 y_sort_enabled = true
 metadata/camera_limits = Rect2i(0, 0, 640, 384)
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=1583434584]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=230880674]
 modulate = Color(0.7, 0.66, 0.62, 1)
 z_index = -4
 tile_map_data = PackedByteArray("AAAAAAAAAAAMAAwAAAABAAAAAAAOAAwAAAACAAAAAAAMAAwAAAADAAAAAAALAAwAAAAEAAAAAAALAAwAAAAFAAAAAAALAAwAAAAGAAAAAAANAAwAAAAHAAAAAAAMAAwAAAAIAAAAAAANAAwAAAAJAAAAAAANAAwAAAAKAAAAAAALAAwAAAALAAAAAAALAAwAAAAMAAAAAAAOAAwAAAANAAAAAAAMAAwAAAAOAAAAAAAMAAwAAAAPAAAAAAAOAAwAAAAQAAAAAAANAAwAAAARAAAAAAAMAAwAAAASAAAAAAANAAwAAAATAAAAAAAOAAwAAAAUAAAAAAAOAAwAAAAVAAAAAAAOAAwAAAAWAAAAAAAOAAwAAAAXAAAAAAALAAwAAAAYAAAAAAALAAwAAAAZAAAAAAAOAAwAAAAaAAAAAAALAAwAAAAbAAAAAAALAAwAAAAcAAAAAAAMAAwAAAAdAAAAAAANAAwAAAAeAAAAAAALAAwAAAAfAAAAAAANAAwAAAAgAAAAAAALAAwAAAAhAAAAAAALAAwAAAAiAAAAAAANAAwAAAAjAAAAAAANAAwAAAAkAAAAAAALAAwAAAAlAAAAAAAMAAwAAAAmAAAAAAAMAAwAAAAnAAAAAAAMAAwAAAAAAAEAAAANAAwAAAABAAEAAAAMAAwAAAACAAEAAAALAAwAAAADAAEAAAALAAwAAAAEAAEAAAANAAwAAAAFAAEAAAALAAwAAAAGAAEAAAAOAAwAAAAHAAEAAAALAAwAAAAIAAEAAAALAAwAAAAJAAEAAAALAAwAAAAKAAEAAAANAAwAAAALAAEAAAALAAwAAAAMAAEAAAAMAAwAAAANAAEAAAAOAAwAAAAOAAEAAAALAAwAAAAPAAEAAAANAAwAAAAQAAEAAAANAAwAAAARAAEAAAALAAwAAAASAAEAAAAOAAwAAAATAAEAAAALAAwAAAAUAAEAAAANAAwAAAAVAAEAAAANAAwAAAAWAAEAAAALAAwAAAAXAAEAAAAOAAwAAAAYAAEAAAANAAwAAAAZAAEAAAAOAAwAAAAaAAEAAAALAAwAAAAbAAEAAAAMAAwAAAAcAAEAAAALAAwAAAAdAAEAAAALAAwAAAAeAAEAAAAMAAwAAAAfAAEAAAAOAAwAAAAgAAEAAAAOAAwAAAAhAAEAAAANAAwAAAAiAAEAAAAMAAwAAAAjAAEAAAALAAwAAAAkAAEAAAAMAAwAAAAlAAEAAAALAAwAAAAmAAEAAAALAAwAAAAnAAEAAAALAAwAAAAAAAIAAAANAAwAAAABAAIAAAALAAwAAAACAAIAAAAMAAwAAAADAAIAAAAMAAwAAAAEAAIAAAAMAAwAAAAFAAIAAAANAAwAAAAGAAIAAAAMAAwAAAAHAAIAAAANAAwAAAAIAAIAAAAOAAwAAAAJAAIAAAAMAAwAAAAKAAIAAAALAAwAAAALAAIAAAAOAAwAAAAMAAIAAAALAAwAAAANAAIAAAANAAwAAAAOAAIAAAALAAwAAAAPAAIAAAALAAwAAAAQAAIAAAAOAAwAAAARAAIAAAAOAAwAAAASAAIAAAAMAAwAAAATAAIAAAAOAAwAAAAUAAIAAAAOAAwAAAAVAAIAAAALAAwAAAAWAAIAAAAMAAwAAAAXAAIAAAAMAAwAAAAYAAIAAAALAAwAAAAZAAIAAAAOAAwAAAAaAAIAAAALAAwAAAAbAAIAAAAMAAwAAAAcAAIAAAALAAwAAAAdAAIAAAAOAAwAAAAeAAIAAAAOAAwAAAAfAAIAAAAOAAwAAAAgAAIAAAANAAwAAAAhAAIAAAANAAwAAAAiAAIAAAALAAwAAAAjAAIAAAALAAwAAAAkAAIAAAAMAAwAAAAlAAIAAAALAAwAAAAmAAIAAAALAAwAAAAnAAIAAAAOAAwAAAAAAAMAAAAOAAwAAAABAAMAAAALAAwAAAACAAMAAAALAAwAAAADAAMAAAAOAAwAAAAEAAMAAAAOAAwAAAAFAAMAAAAMAAwAAAAGAAMAAAALAAwAAAAHAAMAAAAMAAwAAAAIAAMAAAALAAwAAAAJAAMAAAALAAwAAAAKAAMAAAALAAwAAAALAAMAAAAOAAwAAAAMAAMAAAAMAAwAAAANAAMAAAALAAwAAAAOAAMAAAALAAwAAAAPAAMAAAANAAwAAAAQAAMAAAANAAwAAAARAAMAAAAOAAwAAAASAAMAAAAOAAwAAAATAAMAAAALAAwAAAAUAAMAAAALAAwAAAAVAAMAAAALAAwAAAAWAAMAAAANAAwAAAAXAAMAAAALAAwAAAAYAAMAAAAMAAwAAAAZAAMAAAANAAwAAAAaAAMAAAAMAAwAAAAbAAMAAAALAAwAAAAcAAMAAAAMAAwAAAAdAAMAAAALAAwAAAAeAAMAAAANAAwAAAAfAAMAAAAMAAwAAAAgAAMAAAAMAAwAAAAhAAMAAAALAAwAAAAiAAMAAAANAAwAAAAjAAMAAAANAAwAAAAkAAMAAAAOAAwAAAAlAAMAAAALAAwAAAAmAAMAAAALAAwAAAAnAAMAAAALAAwAAAAAAAQAAAANAAwAAAABAAQAAAALAAwAAAACAAQAAAALAAwAAAADAAQAAAAMAAwAAAAEAAQAAAAMAAwAAAAFAAQAAAALAAwAAAAGAAQAAAAMAAwAAAAHAAQAAAAOAAwAAAAIAAQAAAALAAwAAAAJAAQAAAAMAAwAAAAKAAQAAAALAAwAAAALAAQAAAAMAAwAAAAMAAQAAAALAAwAAAANAAQAAAAMAAwAAAAOAAQAAAAMAAwAAAAPAAQAAAANAAwAAAAQAAQAAAALAAwAAAARAAQAAAALAAwAAAASAAQAAAAMAAwAAAATAAQAAAANAAwAAAAUAAQAAAAOAAwAAAAVAAQAAAALAAwAAAAWAAQAAAAOAAwAAAAXAAQAAAALAAwAAAAYAAQAAAALAAwAAAAZAAQAAAAMAAwAAAAaAAQAAAANAAwAAAAbAAQAAAAMAAwAAAAcAAQAAAALAAwAAAAdAAQAAAAMAAwAAAAeAAQAAAAOAAwAAAAfAAQAAAALAAwAAAAgAAQAAAAOAAwAAAAhAAQAAAAOAAwAAAAiAAQAAAAOAAwAAAAjAAQAAAALAAwAAAAkAAQAAAALAAwAAAAlAAQAAAAOAAwAAAAmAAQAAAALAAwAAAAnAAQAAAALAAwAAAAAAAUAAAAMAAwAAAABAAUAAAAMAAwAAAACAAUAAAALAAwAAAADAAUAAAALAAwAAAAEAAUAAAALAAwAAAAFAAUAAAAOAAwAAAAGAAUAAAANAAwAAAAHAAUAAAALAAwAAAAIAAUAAAALAAwAAAAJAAUAAAANAAwAAAAKAAUAAAALAAwAAAALAAUAAAANAAwAAAAMAAUAAAAMAAwAAAANAAUAAAANAAwAAAAOAAUAAAALAAwAAAAPAAUAAAALAAwAAAAQAAUAAAANAAwAAAARAAUAAAANAAwAAAASAAUAAAANAAwAAAATAAUAAAALAAwAAAAUAAUAAAAMAAwAAAAVAAUAAAALAAwAAAAWAAUAAAANAAwAAAAXAAUAAAAOAAwAAAAYAAUAAAANAAwAAAAZAAUAAAALAAwAAAAaAAUAAAANAAwAAAAbAAUAAAALAAwAAAAcAAUAAAALAAwAAAAdAAUAAAANAAwAAAAeAAUAAAAOAAwAAAAfAAUAAAAMAAwAAAAgAAUAAAALAAwAAAAhAAUAAAAMAAwAAAAiAAUAAAALAAwAAAAjAAUAAAAOAAwAAAAkAAUAAAALAAwAAAAlAAUAAAAMAAwAAAAmAAUAAAAOAAwAAAAnAAUAAAAMAAwAAAAAAAYAAAANAAwAAAABAAYAAAALAAwAAAACAAYAAAAMAAwAAAADAAYAAAANAAwAAAAEAAYAAAALAAwAAAAFAAYAAAALAAwAAAAGAAYAAAAMAAwAAAAHAAYAAAALAAwAAAAIAAYAAAANAAwAAAAJAAYAAAAOAAwAAAAKAAYAAAANAAwAAAALAAYAAAALAAwAAAAMAAYAAAAOAAwAAAANAAYAAAAMAAwAAAAOAAYAAAALAAwAAAAPAAYAAAANAAwAAAAQAAYAAAAMAAwAAAARAAYAAAANAAwAAAASAAYAAAALAAwAAAATAAYAAAALAAwAAAAUAAYAAAAMAAwAAAAVAAYAAAANAAwAAAAWAAYAAAALAAwAAAAXAAYAAAAMAAwAAAAYAAYAAAALAAwAAAAZAAYAAAAOAAwAAAAaAAYAAAAMAAwAAAAbAAYAAAAMAAwAAAAcAAYAAAAOAAwAAAAdAAYAAAAMAAwAAAAeAAYAAAAOAAwAAAAfAAYAAAALAAwAAAAgAAYAAAANAAwAAAAhAAYAAAALAAwAAAAiAAYAAAANAAwAAAAjAAYAAAANAAwAAAAkAAYAAAALAAwAAAAlAAYAAAALAAwAAAAmAAYAAAALAAwAAAAnAAYAAAAMAAwAAAAAAAcAAAALAAwAAAABAAcAAAALAAwAAAACAAcAAAALAAwAAAADAAcAAAAOAAwAAAAEAAcAAAAOAAwAAAAFAAcAAAAOAAwAAAAGAAcAAAANAAwAAAAHAAcAAAAOAAwAAAAIAAcAAAAMAAwAAAAJAAcAAAAMAAwAAAAKAAcAAAANAAwAAAALAAcAAAAMAAwAAAAMAAcAAAAMAAwAAAANAAcAAAANAAwAAAAOAAcAAAAMAAwAAAAPAAcAAAALAAwAAAAQAAcAAAANAAwAAAARAAcAAAALAAwAAAASAAcAAAAOAAwAAAATAAcAAAAOAAwAAAAUAAcAAAANAAwAAAAVAAcAAAAMAAwAAAAWAAcAAAAMAAwAAAAXAAcAAAANAAwAAAAYAAcAAAAMAAwAAAAZAAcAAAAOAAwAAAAaAAcAAAANAAwAAAAbAAcAAAAMAAwAAAAcAAcAAAANAAwAAAAdAAcAAAAOAAwAAAAeAAcAAAALAAwAAAAfAAcAAAAMAAwAAAAgAAcAAAAMAAwAAAAhAAcAAAAOAAwAAAAiAAcAAAALAAwAAAAjAAcAAAANAAwAAAAkAAcAAAAOAAwAAAAlAAcAAAALAAwAAAAmAAcAAAAMAAwAAAAnAAcAAAAMAAwAAAAAAAgAAAANAAwAAAABAAgAAAALAAwAAAACAAgAAAAMAAwAAAADAAgAAAALAAwAAAAEAAgAAAAMAAwAAAAFAAgAAAAOAAwAAAAGAAgAAAALAAwAAAAHAAgAAAALAAwAAAAIAAgAAAALAAwAAAAJAAgAAAALAAwAAAAKAAgAAAAOAAwAAAALAAgAAAAMAAwAAAAMAAgAAAAOAAwAAAANAAgAAAANAAwAAAAOAAgAAAAMAAwAAAAPAAgAAAALAAwAAAAQAAgAAAANAAwAAAARAAgAAAANAAwAAAASAAgAAAALAAwAAAATAAgAAAALAAwAAAAUAAgAAAALAAwAAAAVAAgAAAANAAwAAAAWAAgAAAAMAAwAAAAXAAgAAAALAAwAAAAYAAgAAAANAAwAAAAZAAgAAAAOAAwAAAAaAAgAAAANAAwAAAAbAAgAAAALAAwAAAAcAAgAAAAMAAwAAAAdAAgAAAALAAwAAAAeAAgAAAANAAwAAAAfAAgAAAAOAAwAAAAgAAgAAAALAAwAAAAhAAgAAAALAAwAAAAiAAgAAAALAAwAAAAjAAgAAAANAAwAAAAkAAgAAAAMAAwAAAAlAAgAAAAOAAwAAAAmAAgAAAAOAAwAAAAnAAgAAAAOAAwAAAAAAAkAAAALAAwAAAABAAkAAAAOAAwAAAACAAkAAAANAAwAAAADAAkAAAALAAwAAAAEAAkAAAANAAwAAAAFAAkAAAANAAwAAAAGAAkAAAAMAAwAAAAHAAkAAAALAAwAAAAIAAkAAAALAAwAAAAJAAkAAAALAAwAAAAKAAkAAAALAAwAAAALAAkAAAAOAAwAAAAMAAkAAAANAAwAAAANAAkAAAALAAwAAAAOAAkAAAAOAAwAAAAPAAkAAAALAAwAAAAQAAkAAAAMAAwAAAARAAkAAAAOAAwAAAASAAkAAAAOAAwAAAATAAkAAAAMAAwAAAAUAAkAAAAOAAwAAAAVAAkAAAAMAAwAAAAWAAkAAAANAAwAAAAXAAkAAAANAAwAAAAYAAkAAAANAAwAAAAZAAkAAAALAAwAAAAaAAkAAAAMAAwAAAAbAAkAAAAMAAwAAAAcAAkAAAALAAwAAAAdAAkAAAAOAAwAAAAeAAkAAAALAAwAAAAfAAkAAAALAAwAAAAgAAkAAAAOAAwAAAAhAAkAAAALAAwAAAAiAAkAAAAMAAwAAAAjAAkAAAAMAAwAAAAkAAkAAAANAAwAAAAlAAkAAAALAAwAAAAmAAkAAAANAAwAAAAnAAkAAAAOAAwAAAAAAAoAAAANAAwAAAABAAoAAAANAAwAAAACAAoAAAANAAwAAAADAAoAAAAMAAwAAAAEAAoAAAALAAwAAAAFAAoAAAAMAAwAAAAGAAoAAAAMAAwAAAAHAAoAAAAOAAwAAAAIAAoAAAALAAwAAAAJAAoAAAAOAAwAAAAKAAoAAAANAAwAAAALAAoAAAALAAwAAAAMAAoAAAALAAwAAAANAAoAAAAOAAwAAAAOAAoAAAAOAAwAAAAPAAoAAAANAAwAAAAQAAoAAAAOAAwAAAARAAoAAAALAAwAAAASAAoAAAANAAwAAAATAAoAAAANAAwAAAAUAAoAAAALAAwAAAAVAAoAAAAOAAwAAAAWAAoAAAAOAAwAAAAXAAoAAAALAAwAAAAYAAoAAAALAAwAAAAZAAoAAAANAAwAAAAaAAoAAAANAAwAAAAbAAoAAAANAAwAAAAcAAoAAAAMAAwAAAAdAAoAAAANAAwAAAAeAAoAAAAOAAwAAAAfAAoAAAANAAwAAAAgAAoAAAALAAwAAAAhAAoAAAAOAAwAAAAiAAoAAAANAAwAAAAjAAoAAAALAAwAAAAkAAoAAAALAAwAAAAlAAoAAAALAAwAAAAmAAoAAAAMAAwAAAAnAAoAAAANAAwAAAAAAAsAAAANAAwAAAABAAsAAAANAAwAAAACAAsAAAALAAwAAAADAAsAAAAMAAwAAAAEAAsAAAALAAwAAAAFAAsAAAALAAwAAAAGAAsAAAALAAwAAAAHAAsAAAAMAAwAAAAIAAsAAAAOAAwAAAAJAAsAAAAOAAwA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AAAjABAAAAALAAwAAAAkABAAAAANAAwAAAAlABAAAAALAAwAAAAmABAAAAALAAwAAAAnABAAAAAMAAwAAAAAABEAAAAOAAwAAAABABEAAAALAAwAAAACABEAAAAMAAwAAAADABEAAAAOAAwAAAAEABEAAAALAAwAAAAFABEAAAAMAAwAAAAGABEAAAAOAAwAAAAHABEAAAAMAAwAAAAIABEAAAAOAAwAAAAJABEAAAAMAAwAAAAKABEAAAAMAAwAAAALABEAAAALAAwAAAAMABEAAAAMAAwAAAANABEAAAALAAwAAAAOABEAAAAOAAwAAAAPABEAAAALAAwAAAAQABEAAAALAAwAAAARABEAAAAMAAwAAAASABEAAAAMAAwAAAATABEAAAALAAwAAAAUABEAAAALAAwAAAAVABEAAAALAAwAAAAWABEAAAALAAwAAAAXABEAAAAOAAwAAAAYABEAAAANAAwAAAAZABEAAAALAAwAAAAaABEAAAALAAwAAAAbABEAAAANAAwAAAAcABEAAAAOAAwAAAAdABEAAAALAAwAAAAeABEAAAAOAAwAAAAfABEAAAANAAwAAAAgABEAAAAOAAwAAAAhABEAAAAMAAwAAAAiABEAAAANAAwAAAAjABEAAAANAAwAAAAkABEAAAALAAwAAAAlABEAAAAOAAwAAAAmABEAAAALAAwAAAAnABEAAAAMAAwAAAAAABIAAAANAAwAAAABABIAAAALAAwAAAACABIAAAAOAAwAAAADABIAAAALAAwAAAAEABIAAAAOAAwAAAAFABIAAAAOAAwAAAAGABIAAAAOAAwAAAAHABIAAAALAAwAAAAIABIAAAANAAwAAAAJABIAAAAMAAwAAAAKABIAAAALAAwAAAALABIAAAALAAwAAAAMABIAAAANAAwAAAANABIAAAAOAAwAAAAOABIAAAALAAwAAAAPABIAAAAOAAwAAAAQABIAAAAOAAwAAAARABIAAAAMAAwAAAASABIAAAAOAAwAAAATABIAAAALAAwAAAAUABIAAAAMAAwAAAAVABIAAAAOAAwAAAAWABIAAAANAAwAAAAXABIAAAALAAwAAAAYABIAAAALAAwAAAAZABIAAAALAAwAAAAaABIAAAALAAwAAAAbABIAAAALAAwAAAAcABIAAAANAAwAAAAdABIAAAALAAwAAAAeABIAAAANAAwAAAAfABIAAAALAAwAAAAgABIAAAALAAwAAAAhABIAAAAOAAwAAAAiABIAAAAMAAwAAAAjABIAAAANAAwAAAAkABIAAAALAAwAAAAlABIAAAANAAwAAAAmABIAAAALAAwAAAAnABIAAAALAAwAAAAAABMAAAAOAAwAAAABABMAAAAOAAwAAAACABMAAAAMAAwAAAADABMAAAAMAAwAAAAEABMAAAALAAwAAAAFABMAAAAMAAwAAAAGABMAAAALAAwAAAAHABMAAAAOAAwAAAAIABMAAAALAAwAAAAJABMAAAALAAwAAAAKABMAAAAOAAwAAAALABMAAAALAAwAAAAMABMAAAALAAwAAAANABMAAAAOAAwAAAAOABMAAAALAAwAAAAPABMAAAAOAAwAAAAQABMAAAAOAAwAAAARABMAAAANAAwAAAASABMAAAANAAwAAAATABMAAAAOAAwAAAAUABMAAAAMAAwAAAAVABMAAAAOAAwAAAAWABMAAAAMAAwAAAAXABMAAAALAAwAAAAYABMAAAALAAwAAAAZABMAAAAMAAwAAAAaABMAAAAMAAwAAAAbABMAAAALAAwAAAAcABMAAAAMAAwAAAAdABMAAAANAAwAAAAeABMAAAALAAwAAAAfABMAAAANAAwAAAAgABMAAAAMAAwAAAAhABMAAAALAAwAAAAiABMAAAANAAwAAAAjABMAAAALAAwAAAAkABMAAAALAAwAAAAlABMAAAALAAwAAAAmABMAAAAMAAwAAAAnABMAAAAMAAwAAAAAABQAAAALAAwAAAABABQAAAAMAAwAAAACABQAAAANAAwAAAADABQAAAAOAAwAAAAEABQAAAAMAAwAAAAFABQAAAAOAAwAAAAGABQAAAAOAAwAAAAHABQAAAANAAwAAAAIABQAAAALAAwAAAAJABQAAAAMAAwAAAAKABQAAAAMAAwAAAALABQAAAANAAwAAAAMABQAAAALAAwAAAANABQAAAANAAwAAAAOABQAAAANAAwAAAAPABQAAAALAAwAAAAQABQAAAAMAAwAAAARABQAAAAOAAwAAAASABQAAAALAAwAAAATABQAAAAMAAwAAAAUABQAAAALAAwAAAAVABQAAAALAAwAAAAWABQAAAANAAwAAAAXABQAAAAOAAwAAAAYABQAAAALAAwAAAAZABQAAAANAAwAAAAaABQAAAAOAAwAAAAbABQAAAAOAAwAAAAcABQAAAALAAwAAAAdABQAAAAMAAwAAAAeABQAAAANAAwAAAAfABQAAAAOAAwAAAAgABQAAAAMAAwAAAAhABQAAAAOAAwAAAAiABQAAAAOAAwAAAAjABQAAAAOAAwAAAAkABQAAAALAAwAAAAlABQAAAALAAwAAAAmABQAAAALAAwAAAAnABQAAAALAAwAAAAAABUAAAAOAAwAAAABABUAAAALAAwAAAACABUAAAALAAwAAAADABUAAAANAAwAAAAEABUAAAAOAAwAAAAFABUAAAAOAAwAAAAGABUAAAANAAwAAAAHABUAAAALAAwAAAAIABUAAAALAAwAAAAJABUAAAALAAwAAAAKABUAAAALAAwAAAALABUAAAANAAwAAAAMABUAAAAMAAwAAAANABUAAAANAAwAAAAOABUAAAALAAwAAAAPABUAAAAOAAwAAAAQABUAAAAOAAwAAAARABUAAAALAAwAAAASABUAAAALAAwAAAATABUAAAALAAwAAAAUABUAAAALAAwAAAAVABUAAAALAAwAAAAWABUAAAANAAwAAAAXABUAAAAMAAwAAAAYABUAAAALAAwAAAAZABUAAAALAAwAAAAaABUAAAAOAAwAAAAbABUAAAALAAwAAAAcABUAAAAMAAwAAAAdABUAAAALAAwAAAAeABUAAAALAAwAAAAfABUAAAAMAAwAAAAgABUAAAALAAwAAAAhABUAAAAMAAwAAAAiABUAAAALAAwAAAAjABUAAAAMAAwAAAAkABUAAAAOAAwAAAAlABUAAAALAAwAAAAmABUAAAAMAAwAAAAnABUAAAALAAwAAAAAABYAAAAMAAwAAAABABYAAAANAAwAAAACABYAAAANAAwAAAADABYAAAAMAAwAAAAEABYAAAAMAAwAAAAFABYAAAALAAwAAAAGABYAAAAMAAwAAAAHABYAAAANAAwAAAAIABYAAAALAAwAAAAJABYAAAAOAAwAAAAKABYAAAAMAAwAAAALABYAAAALAAwAAAAMABYAAAANAAwAAAANABYAAAAMAAwAAAAOABYAAAAOAAwAAAAPABYAAAALAAwAAAAQABYAAAALAAwAAAARABYAAAALAAwAAAASABYAAAAMAAwAAAATABYAAAALAAwAAAAUABYAAAALAAwAAAAVABYAAAAMAAwAAAAWABYAAAALAAwAAAAXABYAAAAOAAwAAAAYABYAAAALAAwAAAAZABYAAAALAAwAAAAaABYAAAANAAwAAAAbABYAAAAMAAwAAAAcABYAAAALAAwAAAAdABYAAAALAAwAAAAeABYAAAALAAwAAAAfABYAAAANAAwAAAAgABYAAAALAAwAAAAhABYAAAANAAwAAAAiABYAAAAMAAwAAAAjABYAAAANAAwAAAAkABYAAAAMAAwAAAAlABYAAAANAAwAAAAmABYAAAALAAwAAAAnABYAAAAOAAwAAAAAABcAAAALAAwAAAABABcAAAAMAAwAAAACABcAAAAOAAwAAAADABcAAAANAAwAAAAEABcAAAALAAwAAAAFABcAAAALAAwAAAAGABcAAAANAAwAAAAHABcAAAAOAAwAAAAIABcAAAALAAwAAAAJABcAAAAOAAwAAAAKABcAAAALAAwAAAALABcAAAAOAAwAAAAMABcAAAALAAwAAAANABcAAAANAAwAAAAOABcAAAALAAwAAAAPABcAAAAOAAwAAAAQABcAAAALAAwAAAARABcAAAAMAAwAAAASABcAAAANAAwAAAATABcAAAALAAwAAAAUABcAAAALAAwAAAAVABcAAAANAAwAAAAWABcAAAANAAwAAAAXABcAAAAOAAwAAAAYABcAAAANAAwAAAAZABcAAAAMAAwAAAAaABcAAAALAAwAAAAbABcAAAALAAwAAAAcABcAAAALAAwAAAAdABcAAAAMAAwAAAAeABcAAAANAAwAAAAfABcAAAANAAwAAAAgABcAAAALAAwAAAAhABcAAAANAAwAAAAiABcAAAANAAwAAAAjABcAAAAMAAwAAAAkABcAAAALAAwAAAAlABcAAAALAAwAAAAmABcAAAALAAwAAAAnABcAAAAOAAwAAAA=")
 tile_set = ExtResource("1_ncagc")
 
-[node name="Tint" type="Node2D" parent="." unique_id=714520593]
+[node name="Tint" type="Node2D" parent="." unique_id=1191909416]
 z_index = -3
 
-[node name="Band0" type="ColorRect" parent="Tint" unique_id=316248153]
+[node name="Band0" type="ColorRect" parent="Tint" unique_id=1460222688]
 offset_right = 640.0
 offset_bottom = 384.0
 mouse_filter = 2
 color = Color(1, 0.92, 0.75, 0.45)
 
-[node name="ExitHub" type="Area2D" parent="." unique_id=2135989897]
+[node name="ExitHub" type="Area2D" parent="." unique_id=1433687663]
 position = Vector2(328, 380)
 collision_layer = 0
 script = ExtResource("2_yfqgf")
 target_scene = "res://Scenes/junk_lair/block_hub.tscn"
 target_spawn = "FromWingC"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitHub" unique_id=1158600354]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitHub" unique_id=2140545325]
 shape = SubResource("RectangleShape2D_1n7np")
 
-[node name="FromHub" type="Marker2D" parent="." unique_id=1012714820 groups=["spawn"]]
+[node name="FromHub" type="Marker2D" parent="." unique_id=637788093 groups=["spawn"]]
 position = Vector2(328, 328)
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1556746414]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=175189864]
 stream = ExtResource("3_cuts4")
 volume_db = -8.0
 autoplay = true
 
-[node name="Ice" type="Node2D" parent="." unique_id=1348344826]
+[node name="Ice" type="Node2D" parent="." unique_id=1351120086]
 z_index = -2
 
-[node name="Ice0_0" type="ColorRect" parent="Ice" unique_id=108623854]
+[node name="Ice0_0" type="ColorRect" parent="Ice" unique_id=1719428829]
 offset_left = 224.0
 offset_top = 128.0
 offset_right = 240.0
@@ -360,7 +360,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice1_0" type="ColorRect" parent="Ice" unique_id=170340621]
+[node name="Ice1_0" type="ColorRect" parent="Ice" unique_id=1168461675]
 offset_left = 240.0
 offset_top = 128.0
 offset_right = 256.0
@@ -368,7 +368,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice2_0" type="ColorRect" parent="Ice" unique_id=1588330223]
+[node name="Ice2_0" type="ColorRect" parent="Ice" unique_id=1724319401]
 offset_left = 256.0
 offset_top = 128.0
 offset_right = 272.0
@@ -376,7 +376,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice3_0" type="ColorRect" parent="Ice" unique_id=1304769413]
+[node name="Ice3_0" type="ColorRect" parent="Ice" unique_id=1299601136]
 offset_left = 272.0
 offset_top = 128.0
 offset_right = 288.0
@@ -384,7 +384,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice4_0" type="ColorRect" parent="Ice" unique_id=1488867607]
+[node name="Ice4_0" type="ColorRect" parent="Ice" unique_id=1403905477]
 offset_left = 288.0
 offset_top = 128.0
 offset_right = 304.0
@@ -392,7 +392,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice5_0" type="ColorRect" parent="Ice" unique_id=1910981542]
+[node name="Ice5_0" type="ColorRect" parent="Ice" unique_id=1275837817]
 offset_left = 304.0
 offset_top = 128.0
 offset_right = 320.0
@@ -400,7 +400,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice6_0" type="ColorRect" parent="Ice" unique_id=635575254]
+[node name="Ice6_0" type="ColorRect" parent="Ice" unique_id=349255115]
 offset_left = 320.0
 offset_top = 128.0
 offset_right = 336.0
@@ -408,7 +408,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice7_0" type="ColorRect" parent="Ice" unique_id=512357051]
+[node name="Ice7_0" type="ColorRect" parent="Ice" unique_id=1946509240]
 offset_left = 336.0
 offset_top = 128.0
 offset_right = 352.0
@@ -416,7 +416,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice8_0" type="ColorRect" parent="Ice" unique_id=2134706355]
+[node name="Ice8_0" type="ColorRect" parent="Ice" unique_id=138448852]
 offset_left = 352.0
 offset_top = 128.0
 offset_right = 368.0
@@ -424,7 +424,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice9_0" type="ColorRect" parent="Ice" unique_id=940716809]
+[node name="Ice9_0" type="ColorRect" parent="Ice" unique_id=858883009]
 offset_left = 368.0
 offset_top = 128.0
 offset_right = 384.0
@@ -432,7 +432,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice10_0" type="ColorRect" parent="Ice" unique_id=488751626]
+[node name="Ice10_0" type="ColorRect" parent="Ice" unique_id=165637915]
 offset_left = 384.0
 offset_top = 128.0
 offset_right = 400.0
@@ -440,7 +440,7 @@ offset_bottom = 144.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice0_1" type="ColorRect" parent="Ice" unique_id=2059126610]
+[node name="Ice0_1" type="ColorRect" parent="Ice" unique_id=1515900482]
 offset_left = 224.0
 offset_top = 144.0
 offset_right = 240.0
@@ -448,7 +448,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice1_1" type="ColorRect" parent="Ice" unique_id=1532207142]
+[node name="Ice1_1" type="ColorRect" parent="Ice" unique_id=420826529]
 offset_left = 240.0
 offset_top = 144.0
 offset_right = 256.0
@@ -456,7 +456,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice2_1" type="ColorRect" parent="Ice" unique_id=732927928]
+[node name="Ice2_1" type="ColorRect" parent="Ice" unique_id=1769359811]
 offset_left = 256.0
 offset_top = 144.0
 offset_right = 272.0
@@ -464,7 +464,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice3_1" type="ColorRect" parent="Ice" unique_id=697239103]
+[node name="Ice3_1" type="ColorRect" parent="Ice" unique_id=172601953]
 offset_left = 272.0
 offset_top = 144.0
 offset_right = 288.0
@@ -472,7 +472,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice4_1" type="ColorRect" parent="Ice" unique_id=174798853]
+[node name="Ice4_1" type="ColorRect" parent="Ice" unique_id=672938174]
 offset_left = 288.0
 offset_top = 144.0
 offset_right = 304.0
@@ -480,7 +480,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice5_1" type="ColorRect" parent="Ice" unique_id=1694708460]
+[node name="Ice5_1" type="ColorRect" parent="Ice" unique_id=1620341958]
 offset_left = 304.0
 offset_top = 144.0
 offset_right = 320.0
@@ -488,7 +488,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice6_1" type="ColorRect" parent="Ice" unique_id=1342454090]
+[node name="Ice6_1" type="ColorRect" parent="Ice" unique_id=1126312857]
 offset_left = 320.0
 offset_top = 144.0
 offset_right = 336.0
@@ -496,7 +496,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice7_1" type="ColorRect" parent="Ice" unique_id=955711626]
+[node name="Ice7_1" type="ColorRect" parent="Ice" unique_id=1015722315]
 offset_left = 336.0
 offset_top = 144.0
 offset_right = 352.0
@@ -504,7 +504,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice8_1" type="ColorRect" parent="Ice" unique_id=217730639]
+[node name="Ice8_1" type="ColorRect" parent="Ice" unique_id=352881293]
 offset_left = 352.0
 offset_top = 144.0
 offset_right = 368.0
@@ -512,7 +512,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice9_1" type="ColorRect" parent="Ice" unique_id=765546277]
+[node name="Ice9_1" type="ColorRect" parent="Ice" unique_id=1384352298]
 offset_left = 368.0
 offset_top = 144.0
 offset_right = 384.0
@@ -520,7 +520,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice10_1" type="ColorRect" parent="Ice" unique_id=33347118]
+[node name="Ice10_1" type="ColorRect" parent="Ice" unique_id=1340790771]
 offset_left = 384.0
 offset_top = 144.0
 offset_right = 400.0
@@ -528,7 +528,7 @@ offset_bottom = 160.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice0_2" type="ColorRect" parent="Ice" unique_id=536101110]
+[node name="Ice0_2" type="ColorRect" parent="Ice" unique_id=263901927]
 offset_left = 224.0
 offset_top = 160.0
 offset_right = 240.0
@@ -536,7 +536,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice1_2" type="ColorRect" parent="Ice" unique_id=1343268488]
+[node name="Ice1_2" type="ColorRect" parent="Ice" unique_id=1620612782]
 offset_left = 240.0
 offset_top = 160.0
 offset_right = 256.0
@@ -544,7 +544,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice2_2" type="ColorRect" parent="Ice" unique_id=1907300279]
+[node name="Ice2_2" type="ColorRect" parent="Ice" unique_id=1089243942]
 offset_left = 256.0
 offset_top = 160.0
 offset_right = 272.0
@@ -552,7 +552,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice3_2" type="ColorRect" parent="Ice" unique_id=1839377530]
+[node name="Ice3_2" type="ColorRect" parent="Ice" unique_id=7848209]
 offset_left = 272.0
 offset_top = 160.0
 offset_right = 288.0
@@ -560,7 +560,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice4_2" type="ColorRect" parent="Ice" unique_id=2043548383]
+[node name="Ice4_2" type="ColorRect" parent="Ice" unique_id=1813678077]
 offset_left = 288.0
 offset_top = 160.0
 offset_right = 304.0
@@ -568,7 +568,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice5_2" type="ColorRect" parent="Ice" unique_id=71112436]
+[node name="Ice5_2" type="ColorRect" parent="Ice" unique_id=674906590]
 offset_left = 304.0
 offset_top = 160.0
 offset_right = 320.0
@@ -576,7 +576,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice6_2" type="ColorRect" parent="Ice" unique_id=802640446]
+[node name="Ice6_2" type="ColorRect" parent="Ice" unique_id=1437296873]
 offset_left = 320.0
 offset_top = 160.0
 offset_right = 336.0
@@ -584,7 +584,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice7_2" type="ColorRect" parent="Ice" unique_id=982106673]
+[node name="Ice7_2" type="ColorRect" parent="Ice" unique_id=1240942095]
 offset_left = 336.0
 offset_top = 160.0
 offset_right = 352.0
@@ -592,7 +592,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice8_2" type="ColorRect" parent="Ice" unique_id=2045806384]
+[node name="Ice8_2" type="ColorRect" parent="Ice" unique_id=68030961]
 offset_left = 352.0
 offset_top = 160.0
 offset_right = 368.0
@@ -600,7 +600,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice9_2" type="ColorRect" parent="Ice" unique_id=1470777772]
+[node name="Ice9_2" type="ColorRect" parent="Ice" unique_id=1345770319]
 offset_left = 368.0
 offset_top = 160.0
 offset_right = 384.0
@@ -608,7 +608,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice10_2" type="ColorRect" parent="Ice" unique_id=869628925]
+[node name="Ice10_2" type="ColorRect" parent="Ice" unique_id=436304080]
 offset_left = 384.0
 offset_top = 160.0
 offset_right = 400.0
@@ -616,7 +616,7 @@ offset_bottom = 176.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice0_3" type="ColorRect" parent="Ice" unique_id=811113288]
+[node name="Ice0_3" type="ColorRect" parent="Ice" unique_id=727955493]
 offset_left = 224.0
 offset_top = 176.0
 offset_right = 240.0
@@ -624,7 +624,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice1_3" type="ColorRect" parent="Ice" unique_id=465075989]
+[node name="Ice1_3" type="ColorRect" parent="Ice" unique_id=736728697]
 offset_left = 240.0
 offset_top = 176.0
 offset_right = 256.0
@@ -632,7 +632,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice2_3" type="ColorRect" parent="Ice" unique_id=94715232]
+[node name="Ice2_3" type="ColorRect" parent="Ice" unique_id=873907104]
 offset_left = 256.0
 offset_top = 176.0
 offset_right = 272.0
@@ -640,7 +640,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice3_3" type="ColorRect" parent="Ice" unique_id=468692999]
+[node name="Ice3_3" type="ColorRect" parent="Ice" unique_id=420940295]
 offset_left = 272.0
 offset_top = 176.0
 offset_right = 288.0
@@ -648,7 +648,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice4_3" type="ColorRect" parent="Ice" unique_id=483934054]
+[node name="Ice4_3" type="ColorRect" parent="Ice" unique_id=1191308850]
 offset_left = 288.0
 offset_top = 176.0
 offset_right = 304.0
@@ -656,7 +656,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice5_3" type="ColorRect" parent="Ice" unique_id=899567681]
+[node name="Ice5_3" type="ColorRect" parent="Ice" unique_id=88359665]
 offset_left = 304.0
 offset_top = 176.0
 offset_right = 320.0
@@ -664,7 +664,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice6_3" type="ColorRect" parent="Ice" unique_id=414136493]
+[node name="Ice6_3" type="ColorRect" parent="Ice" unique_id=1701540816]
 offset_left = 320.0
 offset_top = 176.0
 offset_right = 336.0
@@ -672,7 +672,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice7_3" type="ColorRect" parent="Ice" unique_id=836005914]
+[node name="Ice7_3" type="ColorRect" parent="Ice" unique_id=2049111761]
 offset_left = 336.0
 offset_top = 176.0
 offset_right = 352.0
@@ -680,7 +680,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice8_3" type="ColorRect" parent="Ice" unique_id=509844901]
+[node name="Ice8_3" type="ColorRect" parent="Ice" unique_id=1425123845]
 offset_left = 352.0
 offset_top = 176.0
 offset_right = 368.0
@@ -688,7 +688,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice9_3" type="ColorRect" parent="Ice" unique_id=799637465]
+[node name="Ice9_3" type="ColorRect" parent="Ice" unique_id=1158070414]
 offset_left = 368.0
 offset_top = 176.0
 offset_right = 384.0
@@ -696,7 +696,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice10_3" type="ColorRect" parent="Ice" unique_id=556506649]
+[node name="Ice10_3" type="ColorRect" parent="Ice" unique_id=425053962]
 offset_left = 384.0
 offset_top = 176.0
 offset_right = 400.0
@@ -704,7 +704,7 @@ offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice0_4" type="ColorRect" parent="Ice" unique_id=1676000201]
+[node name="Ice0_4" type="ColorRect" parent="Ice" unique_id=139387349]
 offset_left = 224.0
 offset_top = 192.0
 offset_right = 240.0
@@ -712,7 +712,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice1_4" type="ColorRect" parent="Ice" unique_id=1827899191]
+[node name="Ice1_4" type="ColorRect" parent="Ice" unique_id=1210719322]
 offset_left = 240.0
 offset_top = 192.0
 offset_right = 256.0
@@ -720,7 +720,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice2_4" type="ColorRect" parent="Ice" unique_id=480086304]
+[node name="Ice2_4" type="ColorRect" parent="Ice" unique_id=1365876460]
 offset_left = 256.0
 offset_top = 192.0
 offset_right = 272.0
@@ -728,7 +728,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice3_4" type="ColorRect" parent="Ice" unique_id=1116089419]
+[node name="Ice3_4" type="ColorRect" parent="Ice" unique_id=1762163858]
 offset_left = 272.0
 offset_top = 192.0
 offset_right = 288.0
@@ -736,7 +736,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice4_4" type="ColorRect" parent="Ice" unique_id=767120240]
+[node name="Ice4_4" type="ColorRect" parent="Ice" unique_id=1384551876]
 offset_left = 288.0
 offset_top = 192.0
 offset_right = 304.0
@@ -744,7 +744,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice5_4" type="ColorRect" parent="Ice" unique_id=1995595849]
+[node name="Ice5_4" type="ColorRect" parent="Ice" unique_id=523385266]
 offset_left = 304.0
 offset_top = 192.0
 offset_right = 320.0
@@ -752,7 +752,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice6_4" type="ColorRect" parent="Ice" unique_id=1158528077]
+[node name="Ice6_4" type="ColorRect" parent="Ice" unique_id=1802076795]
 offset_left = 320.0
 offset_top = 192.0
 offset_right = 336.0
@@ -760,7 +760,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice7_4" type="ColorRect" parent="Ice" unique_id=1008329266]
+[node name="Ice7_4" type="ColorRect" parent="Ice" unique_id=1179604335]
 offset_left = 336.0
 offset_top = 192.0
 offset_right = 352.0
@@ -768,7 +768,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice8_4" type="ColorRect" parent="Ice" unique_id=2117446632]
+[node name="Ice8_4" type="ColorRect" parent="Ice" unique_id=1806069668]
 offset_left = 352.0
 offset_top = 192.0
 offset_right = 368.0
@@ -776,7 +776,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice9_4" type="ColorRect" parent="Ice" unique_id=662520108]
+[node name="Ice9_4" type="ColorRect" parent="Ice" unique_id=1744580672]
 offset_left = 368.0
 offset_top = 192.0
 offset_right = 384.0
@@ -784,7 +784,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice10_4" type="ColorRect" parent="Ice" unique_id=702910280]
+[node name="Ice10_4" type="ColorRect" parent="Ice" unique_id=2105235498]
 offset_left = 384.0
 offset_top = 192.0
 offset_right = 400.0
@@ -792,7 +792,7 @@ offset_bottom = 208.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice0_5" type="ColorRect" parent="Ice" unique_id=1053642475]
+[node name="Ice0_5" type="ColorRect" parent="Ice" unique_id=161834294]
 offset_left = 224.0
 offset_top = 208.0
 offset_right = 240.0
@@ -800,7 +800,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice1_5" type="ColorRect" parent="Ice" unique_id=1383472609]
+[node name="Ice1_5" type="ColorRect" parent="Ice" unique_id=729121969]
 offset_left = 240.0
 offset_top = 208.0
 offset_right = 256.0
@@ -808,7 +808,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice2_5" type="ColorRect" parent="Ice" unique_id=203761274]
+[node name="Ice2_5" type="ColorRect" parent="Ice" unique_id=1322152637]
 offset_left = 256.0
 offset_top = 208.0
 offset_right = 272.0
@@ -816,7 +816,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice3_5" type="ColorRect" parent="Ice" unique_id=1055793798]
+[node name="Ice3_5" type="ColorRect" parent="Ice" unique_id=1585675458]
 offset_left = 272.0
 offset_top = 208.0
 offset_right = 288.0
@@ -824,7 +824,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice4_5" type="ColorRect" parent="Ice" unique_id=1070803551]
+[node name="Ice4_5" type="ColorRect" parent="Ice" unique_id=494738822]
 offset_left = 288.0
 offset_top = 208.0
 offset_right = 304.0
@@ -832,7 +832,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice5_5" type="ColorRect" parent="Ice" unique_id=780818106]
+[node name="Ice5_5" type="ColorRect" parent="Ice" unique_id=1375728216]
 offset_left = 304.0
 offset_top = 208.0
 offset_right = 320.0
@@ -840,7 +840,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice6_5" type="ColorRect" parent="Ice" unique_id=565876142]
+[node name="Ice6_5" type="ColorRect" parent="Ice" unique_id=1412575225]
 offset_left = 320.0
 offset_top = 208.0
 offset_right = 336.0
@@ -848,7 +848,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice7_5" type="ColorRect" parent="Ice" unique_id=113607308]
+[node name="Ice7_5" type="ColorRect" parent="Ice" unique_id=1675971626]
 offset_left = 336.0
 offset_top = 208.0
 offset_right = 352.0
@@ -856,7 +856,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice8_5" type="ColorRect" parent="Ice" unique_id=1818163741]
+[node name="Ice8_5" type="ColorRect" parent="Ice" unique_id=199979740]
 offset_left = 352.0
 offset_top = 208.0
 offset_right = 368.0
@@ -864,7 +864,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice9_5" type="ColorRect" parent="Ice" unique_id=1166516672]
+[node name="Ice9_5" type="ColorRect" parent="Ice" unique_id=1743343554]
 offset_left = 368.0
 offset_top = 208.0
 offset_right = 384.0
@@ -872,7 +872,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice10_5" type="ColorRect" parent="Ice" unique_id=1580053791]
+[node name="Ice10_5" type="ColorRect" parent="Ice" unique_id=1892918524]
 offset_left = 384.0
 offset_top = 208.0
 offset_right = 400.0
@@ -880,7 +880,7 @@ offset_bottom = 224.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice0_6" type="ColorRect" parent="Ice" unique_id=1174020171]
+[node name="Ice0_6" type="ColorRect" parent="Ice" unique_id=1801641609]
 offset_left = 224.0
 offset_top = 224.0
 offset_right = 240.0
@@ -888,7 +888,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice1_6" type="ColorRect" parent="Ice" unique_id=1173695589]
+[node name="Ice1_6" type="ColorRect" parent="Ice" unique_id=1576890487]
 offset_left = 240.0
 offset_top = 224.0
 offset_right = 256.0
@@ -896,7 +896,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice2_6" type="ColorRect" parent="Ice" unique_id=595563666]
+[node name="Ice2_6" type="ColorRect" parent="Ice" unique_id=1353088964]
 offset_left = 256.0
 offset_top = 224.0
 offset_right = 272.0
@@ -904,7 +904,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice3_6" type="ColorRect" parent="Ice" unique_id=1245925603]
+[node name="Ice3_6" type="ColorRect" parent="Ice" unique_id=372990122]
 offset_left = 272.0
 offset_top = 224.0
 offset_right = 288.0
@@ -912,7 +912,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice4_6" type="ColorRect" parent="Ice" unique_id=1256060742]
+[node name="Ice4_6" type="ColorRect" parent="Ice" unique_id=1738979879]
 offset_left = 288.0
 offset_top = 224.0
 offset_right = 304.0
@@ -920,7 +920,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice5_6" type="ColorRect" parent="Ice" unique_id=917313605]
+[node name="Ice5_6" type="ColorRect" parent="Ice" unique_id=92223883]
 offset_left = 304.0
 offset_top = 224.0
 offset_right = 320.0
@@ -928,7 +928,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice6_6" type="ColorRect" parent="Ice" unique_id=1029053751]
+[node name="Ice6_6" type="ColorRect" parent="Ice" unique_id=576982734]
 offset_left = 320.0
 offset_top = 224.0
 offset_right = 336.0
@@ -936,7 +936,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice7_6" type="ColorRect" parent="Ice" unique_id=1231689291]
+[node name="Ice7_6" type="ColorRect" parent="Ice" unique_id=425485569]
 offset_left = 336.0
 offset_top = 224.0
 offset_right = 352.0
@@ -944,7 +944,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice8_6" type="ColorRect" parent="Ice" unique_id=637144334]
+[node name="Ice8_6" type="ColorRect" parent="Ice" unique_id=444728590]
 offset_left = 352.0
 offset_top = 224.0
 offset_right = 368.0
@@ -952,7 +952,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="Ice9_6" type="ColorRect" parent="Ice" unique_id=1405600648]
+[node name="Ice9_6" type="ColorRect" parent="Ice" unique_id=1067501558]
 offset_left = 368.0
 offset_top = 224.0
 offset_right = 384.0
@@ -960,7 +960,7 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.97, 0.9, 0.82, 1)
 
-[node name="Ice10_6" type="ColorRect" parent="Ice" unique_id=1012817514]
+[node name="Ice10_6" type="ColorRect" parent="Ice" unique_id=1201252916]
 offset_left = 384.0
 offset_top = 224.0
 offset_right = 400.0
@@ -968,34 +968,34 @@ offset_bottom = 240.0
 mouse_filter = 2
 color = Color(0.9724, 0.908, 0.8344, 1)
 
-[node name="StopTop" type="StaticBody2D" parent="." unique_id=376350026]
+[node name="StopTop" type="StaticBody2D" parent="." unique_id=535623304]
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StopTop" unique_id=1258072441]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopTop" unique_id=126903085]
 position = Vector2(312, 120)
 shape = SubResource("RectangleShape2D_552ff")
 
-[node name="StopBottom" type="StaticBody2D" parent="." unique_id=1979241507]
+[node name="StopBottom" type="StaticBody2D" parent="." unique_id=777840699]
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StopBottom" unique_id=647076226]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StopBottom" unique_id=958814906]
 position = Vector2(312, 248)
 shape = SubResource("RectangleShape2D_d341g")
 
-[node name="IceGate" type="Node2D" parent="." unique_id=703286972]
+[node name="IceGate" type="Node2D" parent="." unique_id=693126957]
 script = ExtResource("4_oyot1")
 flags = Array[StringName]([&"wing_c_done"])
 show_when_set = false
 
-[node name="Body" type="StaticBody2D" parent="IceGate" unique_id=229457279]
+[node name="Body" type="StaticBody2D" parent="IceGate" unique_id=1295445104]
 
-[node name="Shape0" type="CollisionShape2D" parent="IceGate/Body" unique_id=2071236980]
+[node name="Shape0" type="CollisionShape2D" parent="IceGate/Body" unique_id=310802500]
 position = Vector2(312, 120)
 shape = SubResource("RectangleShape2D_l3v2a")
 
-[node name="Block0" type="ColorRect" parent="IceGate" unique_id=1512521859]
+[node name="Block0" type="ColorRect" parent="IceGate" unique_id=430277205]
 z_index = -1
 offset_left = 304.0
 offset_top = 112.0
@@ -1003,13 +1003,13 @@ offset_right = 320.0
 offset_bottom = 128.0
 color = Color(0.8, 0.736, 0.6, 1)
 
-[node name="Plate" type="Sprite2D" parent="." unique_id=230200335]
+[node name="Plate" type="Sprite2D" parent="." unique_id=586449027]
 modulate = Color(1, 1, 1, 0.4)
 z_index = -1
 position = Vector2(232, 136)
 texture = SubResource("AtlasTexture_g8txt")
 
-[node name="BlockPuzzle" type="Node2D" parent="." unique_id=2144483601]
+[node name="BlockPuzzle" type="Node2D" parent="." unique_id=1957978066]
 y_sort_enabled = true
 script = ExtResource("6_6jwt7")
 blocks = Array[NodePath]([NodePath("Block")])
@@ -1029,7 +1029,7 @@ slide = true
 position = Vector2(0, -8)
 texture = SubResource("AtlasTexture_y4lp1")
 
-[node name="Letter" type="Sprite2D" parent="BlockPuzzle/Block/Sprite2D" unique_id=1852688699]
+[node name="Letter" type="Sprite2D" parent="BlockPuzzle/Block/Sprite2D" unique_id=1096779170]
 texture = SubResource("AtlasTexture_wo56h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BlockPuzzle/Block" unique_id=1628184955]
@@ -1059,31 +1059,31 @@ theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="ResetStone" type="StaticBody2D" parent="BlockPuzzle" unique_id=1473502493]
+[node name="ResetStone" type="StaticBody2D" parent="BlockPuzzle" unique_id=1930274183]
 position = Vector2(264, 304)
 collision_mask = 3
 script = ExtResource("7_60d3e")
 reset_stone = true
 
-[node name="Sprite2D" type="Sprite2D" parent="BlockPuzzle/ResetStone" unique_id=1581539407]
+[node name="Sprite2D" type="Sprite2D" parent="BlockPuzzle/ResetStone" unique_id=1079756370]
 position = Vector2(0, -8)
 texture = SubResource("AtlasTexture_m2ujy")
 
-[node name="Letter" type="Sprite2D" parent="BlockPuzzle/ResetStone/Sprite2D" unique_id=1948350486]
+[node name="Letter" type="Sprite2D" parent="BlockPuzzle/ResetStone/Sprite2D" unique_id=986349768]
 texture = SubResource("AtlasTexture_d7i3f")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockPuzzle/ResetStone" unique_id=1382260318]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockPuzzle/ResetStone" unique_id=1018762957]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_qfegy")
 
-[node name="InteractionZone" type="Area2D" parent="BlockPuzzle/ResetStone" unique_id=923410301]
+[node name="InteractionZone" type="Area2D" parent="BlockPuzzle/ResetStone" unique_id=2122475199]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockPuzzle/ResetStone/InteractionZone" unique_id=197988585]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockPuzzle/ResetStone/InteractionZone" unique_id=919406562]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_bak1f")
 
-[node name="Prompt" type="PanelContainer" parent="BlockPuzzle/ResetStone" unique_id=1498110055]
+[node name="Prompt" type="PanelContainer" parent="BlockPuzzle/ResetStone" unique_id=1999283388]
 visible = false
 z_index = 10
 offset_left = -9.0
@@ -1093,33 +1093,33 @@ offset_bottom = -34.0
 theme = ExtResource("8_xrmoc")
 theme_type_variation = &"Nameplate"
 
-[node name="Label" type="Label" parent="BlockPuzzle/ResetStone/Prompt" unique_id=56173641]
+[node name="Label" type="Label" parent="BlockPuzzle/ResetStone/Prompt" unique_id=556099859]
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="SignIce" type="StaticBody2D" parent="." unique_id=69190953]
+[node name="SignIce" type="StaticBody2D" parent="." unique_id=1070809685]
 position = Vector2(376, 302)
 script = ExtResource("9_oujkw")
 message = SubResource("Resource_uagif")
 
-[node name="Sprite2D" type="Sprite2D" parent="SignIce" unique_id=2068406769]
+[node name="Sprite2D" type="Sprite2D" parent="SignIce" unique_id=1967766741]
 position = Vector2(0, -8)
 texture = SubResource("AtlasTexture_36sqp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SignIce" unique_id=2063749795]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SignIce" unique_id=1222056373]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_x7ayo")
 
-[node name="InteractionZone" type="Area2D" parent="SignIce" unique_id=1510449347]
+[node name="InteractionZone" type="Area2D" parent="SignIce" unique_id=1778912969]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SignIce/InteractionZone" unique_id=1173497820]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SignIce/InteractionZone" unique_id=1401594716]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_bak1f")
 
-[node name="Prompt" type="PanelContainer" parent="SignIce" unique_id=2128267679]
+[node name="Prompt" type="PanelContainer" parent="SignIce" unique_id=257846968]
 visible = false
 z_index = 10
 offset_left = -9.0
@@ -1129,344 +1129,344 @@ offset_bottom = -34.0
 theme = ExtResource("8_xrmoc")
 theme_type_variation = &"Nameplate"
 
-[node name="Label" type="Label" parent="SignIce/Prompt" unique_id=1713210245]
+[node name="Label" type="Label" parent="SignIce/Prompt" unique_id=130324005]
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="Chest" type="Area2D" parent="." unique_id=511181089]
+[node name="Chest" type="Area2D" parent="." unique_id=630116915]
 position = Vector2(312, 72)
 collision_layer = 0
 script = ExtResource("12_hb4ws")
 flag = &"chest_wing_c"
 message = "You opened the chest!"
 
-[node name="Sprite2D" type="Sprite2D" parent="Chest" unique_id=1057580725]
+[node name="Sprite2D" type="Sprite2D" parent="Chest" unique_id=261474026]
 texture = SubResource("AtlasTexture_vnvux")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest" unique_id=1890180786]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest" unique_id=873987111]
 shape = SubResource("CircleShape2D_dgo7k")
 
-[node name="Rocks" type="TileMapLayer" parent="." unique_id=2027130421]
+[node name="Rocks" type="TileMapLayer" parent="." unique_id=1492030117]
 tile_map_data = PackedByteArray("AAAAAAAABgASAAkAAAABAAAABgASAAkAAAACAAAABgASAAkAAAADAAAABgASAAkAAAAEAAAABgASAAkAAAAFAAAABgASAAkAAAAGAAAABgASAAkAAAAHAAAABgASAAkAAAAIAAAABgASAAkAAAAJAAAABgASAAkAAAAKAAAABgASAAkAAAALAAAABgASAAkAAAAMAAAABgASAAkAAAANAAAABgASAAkAAAAOAAAABgASAAkAAAAPAAAABgASAAkAAAAQAAAABgASAAkAAAARAAAABgASAAkAAAASAAAABgASAAkAAAATAAAABgASAAkAAAAUAAAABgASAAkAAAAVAAAABgASAAkAAAAWAAAABgASAAkAAAAXAAAABgASAAkAAAAYAAAABgASAAkAAAAZAAAABgASAAkAAAAaAAAABgASAAkAAAAbAAAABgASAAkAAAAcAAAABgASAAkAAAAdAAAABgASAAkAAAAeAAAABgASAAkAAAAfAAAABgASAAkAAAAgAAAABgASAAkAAAAhAAAABgASAAkAAAAiAAAABgASAAkAAAAjAAAABgASAAkAAAAkAAAABgASAAkAAAAlAAAABgASAAkAAAAmAAAABgASAAkAAAAnAAAABgASAAkAAAAAAAEABgASAAkAAAABAAEABgASAAkAAAACAAEABgASAAkAAAADAAEABgASAAkAAAAEAAEABgASAAkAAAAFAAEABgASAAkAAAAGAAEABgASAAkAAAAHAAEABgASAAkAAAAIAAEABgASAAkAAAAJAAEABgASAAkAAAAKAAEABgASAAkAAAALAAEABgASAAkAAAAMAAEABgASAAkAAAANAAEABgASAAkAAAAOAAEABgASAAkAAAAPAAEABgASAAkAAAAQAAEABgASAAkAAAARAAEABgASAAkAAAASAAEABgASAAkAAAATAAEABgASAAkAAAAUAAEABgASAAkAAAAVAAEABgASAAkAAAAWAAEABgASAAkAAAAXAAEABgASAAkAAAAYAAEABgASAAkAAAAZAAEABgASAAkAAAAaAAEABgASAAkAAAAbAAEABgASAAkAAAAcAAEABgASAAkAAAAdAAEABgASAAkAAAAeAAEABgASAAkAAAAfAAEABgASAAkAAAAgAAEABgASAAkAAAAhAAEABgASAAkAAAAiAAEABgASAAkAAAAjAAEABgASAAkAAAAkAAEABgASAAkAAAAlAAEABgASAAkAAAAmAAEABgASAAkAAAAnAAEABgASAAkAAAAAAAIABgASAAkAAAABAAIABgASAAkAAAAmAAIABgASAAkAAAAnAAIABgASAAkAAAAAAAMABgASAAkAAAABAAMABgASAAkAAAAmAAMABgASAAkAAAAnAAMABgASAAkAAAAAAAQABgASAAkAAAABAAQABgASAAkAAAAmAAQABgASAAkAAAAnAAQABgASAAkAAAAAAAUABgASAAkAAAABAAUABgASAAkAAAAmAAUABgASAAkAAAAnAAUABgASAAkAAAAAAAYABgASAAkAAAABAAYABgASAAkAAAAmAAYABgASAAkAAAAnAAYABgASAAkAAAAAAAcABgASAAkAAAABAAcABgASAAkAAAAmAAcABgASAAkAAAAnAAcABgASAAkAAAAAAAgABgASAAkAAAABAAgABgASAAkAAAAmAAgABgASAAkAAAAnAAgABgASAAkAAAAAAAkABgASAAkAAAABAAkABgASAAkAAAAmAAkABgASAAkAAAAnAAkABgASAAkAAAAAAAoABgASAAkAAAABAAoABgASAAkAAAAmAAoABgASAAkAAAAnAAoABgASAAkAAAAAAAsABgASAAkAAAABAAsABgASAAkAAAAmAAsABgASAAkAAAAnAAsABgASAAkAAAAAAAwABgASAAkAAAABAAwABgASAAkAAAAmAAwABgASAAkAAAAnAAwABgASAAkAAAAAAA0ABgASAAkAAAABAA0ABgASAAkAAAAmAA0ABgASAAkAAAAnAA0ABgASAAkAAAAAAA4ABgASAAkAAAABAA4ABgASAAkAAAAmAA4ABgASAAkAAAAnAA4ABgASAAkAAAAAAA8ABgASAAkAAAABAA8ABgASAAkAAAAmAA8ABgASAAkAAAAnAA8ABgASAAkAAAAAABAABgASAAkAAAABABAABgASAAkAAAAmABAABgASAAkAAAAnABAABgASAAkAAAAAABEABgASAAkAAAABABEABgASAAkAAAAmABEABgASAAkAAAAnABEABgASAAkAAAAAABIABgASAAkAAAABABIABgASAAkAAAAmABIABgASAAkAAAAnABIABgASAAkAAAAAABMABgASAAkAAAABABMABgASAAkAAAAmABMABgASAAkAAAAnABMABgASAAkAAAAAABQABgASAAkAAAABABQABgASAAkAAAAmABQABgASAAkAAAAnABQABgASAAkAAAAAABUABgASAAkAAAABABUABgASAAkAAAAmABUABgASAAkAAAAnABUABgASAAkAAAAAABYABgASAAkAAAABABYABgASAAkAAAACABYABgASAAkAAAADABYABgASAAkAAAAEABYABgASAAkAAAAFABYABgASAAkAAAAGABYABgASAAkAAAAHABYABgASAAkAAAAIABYABgASAAkAAAAJABYABgASAAkAAAAKABYABgASAAkAAAALABYABgASAAkAAAAMABYABgASAAkAAAANABYABgASAAkAAAAOABYABgASAAkAAAAPABYABgASAAkAAAAQABYABgASAAkAAAARABYABgASAAkAAAASABYABgASAAkAAAAWABYABgASAAkAAAAXABYABgASAAkAAAAYABYABgASAAkAAAAZABYABgASAAkAAAAaABYABgASAAkAAAAbABYABgASAAkAAAAcABYABgASAAkAAAAdABYABgASAAkAAAAeABYABgASAAkAAAAfABYABgASAAkAAAAgABYABgASAAkAAAAhABYABgASAAkAAAAiABYABgASAAkAAAAjABYABgASAAkAAAAkABYABgASAAkAAAAlABYABgASAAkAAAAmABYABgASAAkAAAAnABYABgASAAkAAAAAABcABgASAAkAAAABABcABgASAAkAAAACABcABgASAAkAAAADABcABgASAAkAAAAEABcABgASAAkAAAAFABcABgASAAkAAAAGABcABgASAAkAAAAHABcABgASAAkAAAAIABcABgASAAkAAAAJABcABgASAAkAAAAKABcABgASAAkAAAALABcABgASAAkAAAAMABcABgASAAkAAAANABcABgASAAkAAAAOABcABgASAAkAAAAPABcABgASAAkAAAAQABcABgASAAkAAAARABcABgASAAkAAAASABcABgASAAkAAAAWABcABgASAAkAAAAXABcABgASAAkAAAAYABcABgASAAkAAAAZABcABgASAAkAAAAaABcABgASAAkAAAAbABcABgASAAkAAAAcABcABgASAAkAAAAdABcABgASAAkAAAAeABcABgASAAkAAAAfABcABgASAAkAAAAgABcABgASAAkAAAAhABcABgASAAkAAAAiABcABgASAAkAAAAjABcABgASAAkAAAAkABcABgASAAkAAAAlABcABgASAAkAAAAmABcABgASAAkAAAAnABcABgASAAkAAAANAAcABgASAAkAAAANAA8ABgASAAkAAAAOAAcABgASAAkAAAAOAA8ABgASAAkAAAAPAAcABgASAAkAAAAPAA8ABgASAAkAAAAQAAcABgASAAkAAAAQAA8ABgASAAkAAAARAAcABgASAAkAAAARAA8ABgASAAkAAAASAAcABgASAAkAAAASAA8ABgASAAkAAAAUAAcABgASAAkAAAAUAA8ABgASAAkAAAAVAAcABgASAAkAAAAVAA8ABgASAAkAAAAWAAcABgASAAkAAAAWAA8ABgASAAkAAAAXAAcABgASAAkAAAAXAA8ABgASAAkAAAAYAAcABgASAAkAAAAYAA8ABgASAAkAAAAZAAcABgASAAkAAAAZAA8ABgASAAkAAAANAAIABgASAAkAAAAZAAIABgASAAkAAAANAAMABgASAAkAAAAZAAMABgASAAkAAAANAAQABgASAAkAAAAZAAQABgASAAkAAAANAAUABgASAAkAAAAZAAUABgASAAkAAAANAAYABgASAAkAAAAZAAYABgASAAkAAAANAAgABgASAAkAAAAZAAgABgASAAkAAAANAAkABgASAAkAAAAZAAkABgASAAkAAAANAAoABgASAAkAAAAZAAoABgASAAkAAAANAAsABgASAAkAAAAZAAsABgASAAkAAAANAAwABgASAAkAAAAZAAwABgASAAkAAAANAA0ABgASAAkAAAAZAA0ABgASAAkAAAANAA4ABgASAAkAAAAZAA4ABgASAAkAAAAOAAsABgASAAkAAAAOAA0ABgASAAkAAAAPAAkABgASAAkAAAATAAgABgASAAkAAAAUAAoABgASAAkAAAAWAAkABgASAAkAAAAXAAsABgASAAkAAAA=")
 tile_set = ExtResource("1_ncagc")
 
-[node name="Walls" type="StaticBody2D" parent="." unique_id=1566778194]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1395043148]
 
-[node name="Wall0" type="CollisionShape2D" parent="Walls" unique_id=1445527971]
+[node name="Wall0" type="CollisionShape2D" parent="Walls" unique_id=1075558430]
 position = Vector2(320, 8)
 shape = SubResource("RectangleShape2D_wo37q")
 
-[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=1449482855]
+[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=1283262032]
 position = Vector2(320, 24)
 shape = SubResource("RectangleShape2D_isf8x")
 
-[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=1470148255]
+[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=1241089278]
 position = Vector2(16, 40)
 shape = SubResource("RectangleShape2D_0q6u5")
 
-[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=1835315437]
+[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=2126011070]
 position = Vector2(216, 40)
 shape = SubResource("RectangleShape2D_n5i35")
 
-[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=1886128771]
+[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=1882042898]
 position = Vector2(408, 40)
 shape = SubResource("RectangleShape2D_srkbk")
 
-[node name="Wall5" type="CollisionShape2D" parent="Walls" unique_id=1959301325]
+[node name="Wall5" type="CollisionShape2D" parent="Walls" unique_id=1565279562]
 position = Vector2(624, 40)
 shape = SubResource("RectangleShape2D_nxfuy")
 
-[node name="Wall6" type="CollisionShape2D" parent="Walls" unique_id=248029979]
+[node name="Wall6" type="CollisionShape2D" parent="Walls" unique_id=2145698087]
 position = Vector2(16, 56)
 shape = SubResource("RectangleShape2D_sjeqo")
 
-[node name="Wall7" type="CollisionShape2D" parent="Walls" unique_id=1850534379]
+[node name="Wall7" type="CollisionShape2D" parent="Walls" unique_id=711030109]
 position = Vector2(216, 56)
 shape = SubResource("RectangleShape2D_e24mv")
 
-[node name="Wall8" type="CollisionShape2D" parent="Walls" unique_id=1532398297]
+[node name="Wall8" type="CollisionShape2D" parent="Walls" unique_id=522083404]
 position = Vector2(408, 56)
 shape = SubResource("RectangleShape2D_y0g15")
 
-[node name="Wall9" type="CollisionShape2D" parent="Walls" unique_id=1298813474]
+[node name="Wall9" type="CollisionShape2D" parent="Walls" unique_id=1298921438]
 position = Vector2(624, 56)
 shape = SubResource("RectangleShape2D_ts2l5")
 
-[node name="Wall10" type="CollisionShape2D" parent="Walls" unique_id=1270492280]
+[node name="Wall10" type="CollisionShape2D" parent="Walls" unique_id=1234874354]
 position = Vector2(16, 72)
 shape = SubResource("RectangleShape2D_16j5f")
 
-[node name="Wall11" type="CollisionShape2D" parent="Walls" unique_id=1424653993]
+[node name="Wall11" type="CollisionShape2D" parent="Walls" unique_id=467477912]
 position = Vector2(216, 72)
 shape = SubResource("RectangleShape2D_dpr40")
 
-[node name="Wall12" type="CollisionShape2D" parent="Walls" unique_id=1277282529]
+[node name="Wall12" type="CollisionShape2D" parent="Walls" unique_id=1070372844]
 position = Vector2(408, 72)
 shape = SubResource("RectangleShape2D_thrvu")
 
-[node name="Wall13" type="CollisionShape2D" parent="Walls" unique_id=988102172]
+[node name="Wall13" type="CollisionShape2D" parent="Walls" unique_id=65644423]
 position = Vector2(624, 72)
 shape = SubResource("RectangleShape2D_bes2n")
 
-[node name="Wall14" type="CollisionShape2D" parent="Walls" unique_id=994503186]
+[node name="Wall14" type="CollisionShape2D" parent="Walls" unique_id=1190292343]
 position = Vector2(16, 88)
 shape = SubResource("RectangleShape2D_qhxeg")
 
-[node name="Wall15" type="CollisionShape2D" parent="Walls" unique_id=1690072930]
+[node name="Wall15" type="CollisionShape2D" parent="Walls" unique_id=1535351265]
 position = Vector2(216, 88)
 shape = SubResource("RectangleShape2D_engsj")
 
-[node name="Wall16" type="CollisionShape2D" parent="Walls" unique_id=270326704]
+[node name="Wall16" type="CollisionShape2D" parent="Walls" unique_id=68302192]
 position = Vector2(408, 88)
 shape = SubResource("RectangleShape2D_42k1m")
 
-[node name="Wall17" type="CollisionShape2D" parent="Walls" unique_id=1137802213]
+[node name="Wall17" type="CollisionShape2D" parent="Walls" unique_id=1313039801]
 position = Vector2(624, 88)
 shape = SubResource("RectangleShape2D_gkumd")
 
-[node name="Wall18" type="CollisionShape2D" parent="Walls" unique_id=882477711]
+[node name="Wall18" type="CollisionShape2D" parent="Walls" unique_id=1689949931]
 position = Vector2(16, 104)
 shape = SubResource("RectangleShape2D_m8wyc")
 
-[node name="Wall19" type="CollisionShape2D" parent="Walls" unique_id=407698222]
+[node name="Wall19" type="CollisionShape2D" parent="Walls" unique_id=701717785]
 position = Vector2(216, 104)
 shape = SubResource("RectangleShape2D_shkxc")
 
-[node name="Wall20" type="CollisionShape2D" parent="Walls" unique_id=887401463]
+[node name="Wall20" type="CollisionShape2D" parent="Walls" unique_id=581869835]
 position = Vector2(408, 104)
 shape = SubResource("RectangleShape2D_ose8f")
 
-[node name="Wall21" type="CollisionShape2D" parent="Walls" unique_id=486607497]
+[node name="Wall21" type="CollisionShape2D" parent="Walls" unique_id=524768701]
 position = Vector2(624, 104)
 shape = SubResource("RectangleShape2D_upohf")
 
-[node name="Wall22" type="CollisionShape2D" parent="Walls" unique_id=1485724559]
+[node name="Wall22" type="CollisionShape2D" parent="Walls" unique_id=1566494183]
 position = Vector2(16, 120)
 shape = SubResource("RectangleShape2D_k166u")
 
-[node name="Wall23" type="CollisionShape2D" parent="Walls" unique_id=1928117491]
+[node name="Wall23" type="CollisionShape2D" parent="Walls" unique_id=1350125302]
 position = Vector2(256, 120)
 shape = SubResource("RectangleShape2D_wgcy6")
 
-[node name="Wall24" type="CollisionShape2D" parent="Walls" unique_id=948008861]
+[node name="Wall24" type="CollisionShape2D" parent="Walls" unique_id=1995508862]
 position = Vector2(368, 120)
 shape = SubResource("RectangleShape2D_vh20u")
 
-[node name="Wall25" type="CollisionShape2D" parent="Walls" unique_id=812567301]
+[node name="Wall25" type="CollisionShape2D" parent="Walls" unique_id=1255185230]
 position = Vector2(624, 120)
 shape = SubResource("RectangleShape2D_88eht")
 
-[node name="Wall26" type="CollisionShape2D" parent="Walls" unique_id=692605913]
+[node name="Wall26" type="CollisionShape2D" parent="Walls" unique_id=1910085340]
 position = Vector2(16, 136)
 shape = SubResource("RectangleShape2D_epwrd")
 
-[node name="Wall27" type="CollisionShape2D" parent="Walls" unique_id=225821865]
+[node name="Wall27" type="CollisionShape2D" parent="Walls" unique_id=388293741]
 position = Vector2(216, 136)
 shape = SubResource("RectangleShape2D_ia5qt")
 
-[node name="Wall28" type="CollisionShape2D" parent="Walls" unique_id=1615844956]
+[node name="Wall28" type="CollisionShape2D" parent="Walls" unique_id=1607756524]
 position = Vector2(312, 136)
 shape = SubResource("RectangleShape2D_smtbs")
 
-[node name="Wall29" type="CollisionShape2D" parent="Walls" unique_id=1630513471]
+[node name="Wall29" type="CollisionShape2D" parent="Walls" unique_id=663959849]
 position = Vector2(408, 136)
 shape = SubResource("RectangleShape2D_vxtoy")
 
-[node name="Wall30" type="CollisionShape2D" parent="Walls" unique_id=168546369]
+[node name="Wall30" type="CollisionShape2D" parent="Walls" unique_id=1358624384]
 position = Vector2(624, 136)
 shape = SubResource("RectangleShape2D_5mlfw")
 
-[node name="Wall31" type="CollisionShape2D" parent="Walls" unique_id=990299687]
+[node name="Wall31" type="CollisionShape2D" parent="Walls" unique_id=1364818300]
 position = Vector2(16, 152)
 shape = SubResource("RectangleShape2D_q4u8x")
 
-[node name="Wall32" type="CollisionShape2D" parent="Walls" unique_id=2100437674]
+[node name="Wall32" type="CollisionShape2D" parent="Walls" unique_id=718505010]
 position = Vector2(216, 152)
 shape = SubResource("RectangleShape2D_jwg1w")
 
-[node name="Wall33" type="CollisionShape2D" parent="Walls" unique_id=826380187]
+[node name="Wall33" type="CollisionShape2D" parent="Walls" unique_id=286235031]
 position = Vector2(248, 152)
 shape = SubResource("RectangleShape2D_05j67")
 
-[node name="Wall34" type="CollisionShape2D" parent="Walls" unique_id=1777817773]
+[node name="Wall34" type="CollisionShape2D" parent="Walls" unique_id=851767941]
 position = Vector2(360, 152)
 shape = SubResource("RectangleShape2D_fhfbq")
 
-[node name="Wall35" type="CollisionShape2D" parent="Walls" unique_id=136402353]
+[node name="Wall35" type="CollisionShape2D" parent="Walls" unique_id=997031259]
 position = Vector2(408, 152)
 shape = SubResource("RectangleShape2D_e41bg")
 
-[node name="Wall36" type="CollisionShape2D" parent="Walls" unique_id=1550256275]
+[node name="Wall36" type="CollisionShape2D" parent="Walls" unique_id=112237364]
 position = Vector2(624, 152)
 shape = SubResource("RectangleShape2D_sdh1m")
 
-[node name="Wall37" type="CollisionShape2D" parent="Walls" unique_id=1562477318]
+[node name="Wall37" type="CollisionShape2D" parent="Walls" unique_id=742767202]
 position = Vector2(16, 168)
 shape = SubResource("RectangleShape2D_0367r")
 
-[node name="Wall38" type="CollisionShape2D" parent="Walls" unique_id=58348336]
+[node name="Wall38" type="CollisionShape2D" parent="Walls" unique_id=1997587423]
 position = Vector2(216, 168)
 shape = SubResource("RectangleShape2D_ldmik")
 
-[node name="Wall39" type="CollisionShape2D" parent="Walls" unique_id=1147755547]
+[node name="Wall39" type="CollisionShape2D" parent="Walls" unique_id=896119629]
 position = Vector2(328, 168)
 shape = SubResource("RectangleShape2D_quctl")
 
-[node name="Wall40" type="CollisionShape2D" parent="Walls" unique_id=777891985]
+[node name="Wall40" type="CollisionShape2D" parent="Walls" unique_id=1514719166]
 position = Vector2(408, 168)
 shape = SubResource("RectangleShape2D_ryu2p")
 
-[node name="Wall41" type="CollisionShape2D" parent="Walls" unique_id=1960883801]
+[node name="Wall41" type="CollisionShape2D" parent="Walls" unique_id=774276591]
 position = Vector2(624, 168)
 shape = SubResource("RectangleShape2D_w3uq6")
 
-[node name="Wall42" type="CollisionShape2D" parent="Walls" unique_id=1172110163]
+[node name="Wall42" type="CollisionShape2D" parent="Walls" unique_id=1538977473]
 position = Vector2(16, 184)
 shape = SubResource("RectangleShape2D_1ql0v")
 
-[node name="Wall43" type="CollisionShape2D" parent="Walls" unique_id=1330813584]
+[node name="Wall43" type="CollisionShape2D" parent="Walls" unique_id=1676494302]
 position = Vector2(224, 184)
 shape = SubResource("RectangleShape2D_io0s0")
 
-[node name="Wall44" type="CollisionShape2D" parent="Walls" unique_id=602141038]
+[node name="Wall44" type="CollisionShape2D" parent="Walls" unique_id=976166383]
 position = Vector2(376, 184)
 shape = SubResource("RectangleShape2D_akokj")
 
-[node name="Wall45" type="CollisionShape2D" parent="Walls" unique_id=533047512]
+[node name="Wall45" type="CollisionShape2D" parent="Walls" unique_id=1392312292]
 position = Vector2(408, 184)
 shape = SubResource("RectangleShape2D_7me3l")
 
-[node name="Wall46" type="CollisionShape2D" parent="Walls" unique_id=1184947340]
+[node name="Wall46" type="CollisionShape2D" parent="Walls" unique_id=942683023]
 position = Vector2(624, 184)
 shape = SubResource("RectangleShape2D_dhljd")
 
-[node name="Wall47" type="CollisionShape2D" parent="Walls" unique_id=699525382]
+[node name="Wall47" type="CollisionShape2D" parent="Walls" unique_id=1541220252]
 position = Vector2(16, 200)
 shape = SubResource("RectangleShape2D_k8aeh")
 
-[node name="Wall48" type="CollisionShape2D" parent="Walls" unique_id=427630379]
+[node name="Wall48" type="CollisionShape2D" parent="Walls" unique_id=690523598]
 position = Vector2(216, 200)
 shape = SubResource("RectangleShape2D_w8d7n")
 
-[node name="Wall49" type="CollisionShape2D" parent="Walls" unique_id=36118711]
+[node name="Wall49" type="CollisionShape2D" parent="Walls" unique_id=1195600886]
 position = Vector2(408, 200)
 shape = SubResource("RectangleShape2D_63hxf")
 
-[node name="Wall50" type="CollisionShape2D" parent="Walls" unique_id=351201246]
+[node name="Wall50" type="CollisionShape2D" parent="Walls" unique_id=1380311787]
 position = Vector2(624, 200)
 shape = SubResource("RectangleShape2D_o3qop")
 
-[node name="Wall51" type="CollisionShape2D" parent="Walls" unique_id=1366709577]
+[node name="Wall51" type="CollisionShape2D" parent="Walls" unique_id=2127813051]
 position = Vector2(16, 216)
 shape = SubResource("RectangleShape2D_ie475")
 
-[node name="Wall52" type="CollisionShape2D" parent="Walls" unique_id=1399068416]
+[node name="Wall52" type="CollisionShape2D" parent="Walls" unique_id=290221991]
 position = Vector2(224, 216)
 shape = SubResource("RectangleShape2D_gr4ii")
 
-[node name="Wall53" type="CollisionShape2D" parent="Walls" unique_id=884762908]
+[node name="Wall53" type="CollisionShape2D" parent="Walls" unique_id=679428351]
 position = Vector2(408, 216)
 shape = SubResource("RectangleShape2D_bm5vg")
 
-[node name="Wall54" type="CollisionShape2D" parent="Walls" unique_id=999915535]
+[node name="Wall54" type="CollisionShape2D" parent="Walls" unique_id=150956930]
 position = Vector2(624, 216)
 shape = SubResource("RectangleShape2D_bewwm")
 
-[node name="Wall55" type="CollisionShape2D" parent="Walls" unique_id=1653543447]
+[node name="Wall55" type="CollisionShape2D" parent="Walls" unique_id=123654137]
 position = Vector2(16, 232)
 shape = SubResource("RectangleShape2D_bqf3f")
 
-[node name="Wall56" type="CollisionShape2D" parent="Walls" unique_id=2122718328]
+[node name="Wall56" type="CollisionShape2D" parent="Walls" unique_id=747417077]
 position = Vector2(216, 232)
 shape = SubResource("RectangleShape2D_cocrm")
 
-[node name="Wall57" type="CollisionShape2D" parent="Walls" unique_id=659389329]
+[node name="Wall57" type="CollisionShape2D" parent="Walls" unique_id=70407441]
 position = Vector2(408, 232)
 shape = SubResource("RectangleShape2D_el2c1")
 
-[node name="Wall58" type="CollisionShape2D" parent="Walls" unique_id=909259431]
+[node name="Wall58" type="CollisionShape2D" parent="Walls" unique_id=382335845]
 position = Vector2(624, 232)
 shape = SubResource("RectangleShape2D_ljtmh")
 
-[node name="Wall59" type="CollisionShape2D" parent="Walls" unique_id=812540701]
+[node name="Wall59" type="CollisionShape2D" parent="Walls" unique_id=477194399]
 position = Vector2(16, 248)
 shape = SubResource("RectangleShape2D_uh18y")
 
-[node name="Wall60" type="CollisionShape2D" parent="Walls" unique_id=164353288]
+[node name="Wall60" type="CollisionShape2D" parent="Walls" unique_id=2072365734]
 position = Vector2(256, 248)
 shape = SubResource("RectangleShape2D_f1vwg")
 
-[node name="Wall61" type="CollisionShape2D" parent="Walls" unique_id=1306697508]
+[node name="Wall61" type="CollisionShape2D" parent="Walls" unique_id=155733993]
 position = Vector2(368, 248)
 shape = SubResource("RectangleShape2D_pscir")
 
-[node name="Wall62" type="CollisionShape2D" parent="Walls" unique_id=400281239]
+[node name="Wall62" type="CollisionShape2D" parent="Walls" unique_id=1430800355]
 position = Vector2(624, 248)
 shape = SubResource("RectangleShape2D_bqe8n")
 
-[node name="Wall63" type="CollisionShape2D" parent="Walls" unique_id=839931982]
+[node name="Wall63" type="CollisionShape2D" parent="Walls" unique_id=820201422]
 position = Vector2(16, 264)
 shape = SubResource("RectangleShape2D_dvfwj")
 
-[node name="Wall64" type="CollisionShape2D" parent="Walls" unique_id=2129738861]
+[node name="Wall64" type="CollisionShape2D" parent="Walls" unique_id=778493927]
 position = Vector2(624, 264)
 shape = SubResource("RectangleShape2D_6sxvx")
 
-[node name="Wall65" type="CollisionShape2D" parent="Walls" unique_id=1203322971]
+[node name="Wall65" type="CollisionShape2D" parent="Walls" unique_id=1247191748]
 position = Vector2(16, 280)
 shape = SubResource("RectangleShape2D_siaho")
 
-[node name="Wall66" type="CollisionShape2D" parent="Walls" unique_id=1196119977]
+[node name="Wall66" type="CollisionShape2D" parent="Walls" unique_id=938405201]
 position = Vector2(624, 280)
 shape = SubResource("RectangleShape2D_6mlyg")
 
-[node name="Wall67" type="CollisionShape2D" parent="Walls" unique_id=1052657050]
+[node name="Wall67" type="CollisionShape2D" parent="Walls" unique_id=1812882918]
 position = Vector2(16, 296)
 shape = SubResource("RectangleShape2D_4jvcy")
 
-[node name="Wall68" type="CollisionShape2D" parent="Walls" unique_id=122903746]
+[node name="Wall68" type="CollisionShape2D" parent="Walls" unique_id=620068558]
 position = Vector2(624, 296)
 shape = SubResource("RectangleShape2D_ls35w")
 
-[node name="Wall69" type="CollisionShape2D" parent="Walls" unique_id=1645178411]
+[node name="Wall69" type="CollisionShape2D" parent="Walls" unique_id=1303187562]
 position = Vector2(16, 312)
 shape = SubResource("RectangleShape2D_l0lsw")
 
-[node name="Wall70" type="CollisionShape2D" parent="Walls" unique_id=1420166213]
+[node name="Wall70" type="CollisionShape2D" parent="Walls" unique_id=63517226]
 position = Vector2(624, 312)
 shape = SubResource("RectangleShape2D_g6hxe")
 
-[node name="Wall71" type="CollisionShape2D" parent="Walls" unique_id=833080720]
+[node name="Wall71" type="CollisionShape2D" parent="Walls" unique_id=595129917]
 position = Vector2(16, 328)
 shape = SubResource("RectangleShape2D_maluh")
 
-[node name="Wall72" type="CollisionShape2D" parent="Walls" unique_id=367307715]
+[node name="Wall72" type="CollisionShape2D" parent="Walls" unique_id=943441100]
 position = Vector2(624, 328)
 shape = SubResource("RectangleShape2D_3m0d0")
 
-[node name="Wall73" type="CollisionShape2D" parent="Walls" unique_id=517584189]
+[node name="Wall73" type="CollisionShape2D" parent="Walls" unique_id=1829721761]
 position = Vector2(16, 344)
 shape = SubResource("RectangleShape2D_rx26q")
 
-[node name="Wall74" type="CollisionShape2D" parent="Walls" unique_id=1670419238]
+[node name="Wall74" type="CollisionShape2D" parent="Walls" unique_id=1472464883]
 position = Vector2(624, 344)
 shape = SubResource("RectangleShape2D_nl5e6")
 
-[node name="Wall75" type="CollisionShape2D" parent="Walls" unique_id=576501456]
+[node name="Wall75" type="CollisionShape2D" parent="Walls" unique_id=403474052]
 position = Vector2(152, 360)
 shape = SubResource("RectangleShape2D_gjp5v")
 
-[node name="Wall76" type="CollisionShape2D" parent="Walls" unique_id=595086755]
+[node name="Wall76" type="CollisionShape2D" parent="Walls" unique_id=920379830]
 position = Vector2(496, 360)
 shape = SubResource("RectangleShape2D_006hw")
 
-[node name="Wall77" type="CollisionShape2D" parent="Walls" unique_id=551808329]
+[node name="Wall77" type="CollisionShape2D" parent="Walls" unique_id=1934688685]
 position = Vector2(152, 376)
 shape = SubResource("RectangleShape2D_qjgml")
 
-[node name="Wall78" type="CollisionShape2D" parent="Walls" unique_id=731485444]
+[node name="Wall78" type="CollisionShape2D" parent="Walls" unique_id=2106047623]
 position = Vector2(496, 376)
 shape = SubResource("RectangleShape2D_ss74s")
 
