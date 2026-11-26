@@ -264,6 +264,9 @@ size = Vector2(24, 12)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_82326"]
 size = Vector2(64, 4)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tobt1"]
+size = Vector2(128, 4)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_33e6w"]
 atlas = ExtResource("12_5agfv")
 region = Rect2(16, 160, 16, 16)
@@ -290,7 +293,7 @@ region = Rect2(384, 224, 32, 32)
 
 [sub_resource type="Resource" id="Resource_lmfuk"]
 script = ExtResource("22_wxusn")
-lines = Array[String](["The road to Block Town is still being built."])
+lines = Array[String](["North: Block Town."])
 
 [sub_resource type="Resource" id="Resource_n42kl"]
 script = ExtResource("22_wxusn")
@@ -666,6 +669,19 @@ shape = SubResource("RectangleShape2D_82326")
 
 [node name="FromWoods" type="Marker2D" parent="." unique_id=1318736080 groups=["spawn"]]
 position = Vector2(320, 440)
+
+[node name="ExitToBlockTown" type="Area2D" parent="." unique_id=1504865874]
+position = Vector2(320, 18)
+collision_layer = 0
+script = ExtResource("3_cwdw5")
+target_scene = "res://Scenes/block_town/block_town.tscn"
+target_spawn = "FromRoadCarpet"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToBlockTown" unique_id=1057357649]
+shape = SubResource("RectangleShape2D_tobt1")
+
+[node name="FromBlockTown" type="Marker2D" parent="." unique_id=1318736081 groups=["spawn"]]
+position = Vector2(296, 44)
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=1030520602 instance=ExtResource("4_ceeoy")]
 position = Vector2(320, 440)

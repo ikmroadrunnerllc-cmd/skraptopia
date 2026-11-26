@@ -52,3 +52,8 @@ Gate C4:
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.
+
+## Back burner (user ideas, 2026-11-26; after the story is finished)
+- **Harder paths to the bosses.** Right now Iron Jaws is behind one hidden bush and a rock hop. Make each boss path more of a challenge to reach.
+- **Boss reveal cutscene:** the main boss comes down from the roof, then the three bosses drop in one by one, to show the party must beat all three bosses to reach the main boss.
+- **Each boss gets its own section** with a mini quest. Finishing it gives an important quest item, and the items are needed to enter the main puzzle area.
