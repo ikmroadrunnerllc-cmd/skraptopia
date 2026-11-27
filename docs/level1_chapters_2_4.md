@@ -55,7 +55,7 @@ Gate C3b:
 - [x] C3b.1 No errors on import or a game run
 - [x] C3b.2 (405/405) Playtest: clues in either order; clue 3 only after both; the puzzle (right order opens it, wrong order doesn't, reset works, blocks can't be pushed through walls); the tavern door stays shut until clue 3
 - [x] C3b.3 Screenshots (`../skraptopia_dev_tools/screenshots/c3b_*.png`): each clue, the puzzle before and after, the third shrine
-- [ ] C3b.4 The user solved it and said OK
+- [x] C3b.4 The user solved it and said OK (2026-11-27)
 
 
 ## Battle feel, equipment and the new menu (approved by the user 2026-11-27)

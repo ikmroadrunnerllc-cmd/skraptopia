@@ -304,3 +304,12 @@ These override anything above that disagrees with them. Deadline: **about Dec 7,
 - `jj921` re-downloads a fresh copy once. After that, `main` gets cleaned.
 - Teammates send art to Mario. Claude brings it into the project.
 - Work happens on branches, and only playable builds get merged into `main`.
+
+### Battle feel (Phase E1)
+
+- **Bonus move chance (settled 2026-11-27, user picked 35%):** an enemy faster than the slowest living hero has a 35% chance each round to act a second time. It is one constant, tuned after playtesting.
+- **Raging boss moves (settled 2026-11-27, user picked A):** a raging boss acts twice every round. The special keeps its every-other-round pace: one round is special + normal attack, the next is two normal attacks.
+
+### Final dungeon (settled 2026-11-27)
+
+- **Zephyrion's junk lair replaces the tavern fight and the Toy Arena (user said yes, 2026-11-27).** The tavern scene still happens (the thief hands over the SkrapBook, runs and drops the badge), then everyone escapes through a trapdoor. Under it lies a new area stitched together from scraps of the three boss areas: fishbowl water, kiln stone and parade-depot tiles mixed, with enemies from all three. A mixed path leads to a puzzle hub with sockets for blocks A, B and C. Each socket opens a themed ice-slide wing (A water/ice, B kiln cracked tiles, C parade arrow tiles) that ends in a reward room holding one piece of an armor set. A final A-B-C-D ice puzzle opens Zephyrion's lair, the Level 1 final boss. Then the knighting and the ending. Built Dec 2-5; the old alley puzzle stays until then.
