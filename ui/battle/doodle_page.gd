@@ -29,10 +29,12 @@ var _ended_ms: int = 0
 var _cursor: Vector2 = PAGE.get_center()
 var _show_cursor: bool = false
 var _done: bool = false
+var _discount: int = 0
 
 
-func setup(skills: Array[SkillData], mp: int) -> void:
+func setup(skills: Array[SkillData], mp: int, discount := 0) -> void:
 	_skills = skills
+	_discount = discount
 	for s in skills:
 		_shapes[s.id] = DoodleRecognizer.templates(s.doodle)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -54,7 +56,7 @@ func setup(skills: Array[SkillData], mp: int) -> void:
 		pic.draw.connect(_draw_guide.bind(pic, s))
 		box.add_child(pic)
 		var name_label := Label.new()
-		name_label.text = "%s %d" % [s.display_name.get_slice(" ", 0), s.mp_cost]
+		name_label.text = "%s %d" % [s.display_name.get_slice(" ", 0), _cost(s)]
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		name_label.add_theme_font_size_override("font_size", 8)
 		name_label.add_theme_color_override("font_color", INK)
@@ -69,7 +71,11 @@ func setup(skills: Array[SkillData], mp: int) -> void:
 
 func set_mp(mp: int) -> void:
 	for i in _skills.size():
-		_guides[i].modulate.a = 1.0 if _skills[i].mp_cost <= mp else 0.3
+		_guides[i].modulate.a = 1.0 if _cost(_skills[i]) <= mp else 0.3
+
+
+func _cost(s: SkillData) -> int:
+	return maxi(0, s.mp_cost - _discount)
 
 
 func close() -> void:
