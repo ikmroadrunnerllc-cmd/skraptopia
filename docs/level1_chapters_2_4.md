@@ -82,6 +82,18 @@ Gate E1: no errors; playtest (fast foe acts twice sometimes, slow foe once, ragi
 - GameState: equipped pieces per character, stats include gear + set bonus, saved/loaded with the shrine save. Battle: effects (burn, slow, poison, heal on hit, double vs a type, always first, extra turn) with a popup.
 Gate E2: equipping changes stats; set bonus only with all 3; each effect triggers; gear survives save/load; old checks pass.
 
+**E2 build spec (written 2026-11-27, waiting on the user's yes):**
+- `resources/equipment_data.gd` (id, name, slot, users, stat bonuses, effect + chance, bane family, set id, price, unlock flag, icon + tint). One catalog file `data/equipment/catalog.tres`, made by `../skraptopia_dev_tools/build_equipment.gd`. Icons copied to `assets/items/equipment/` (Hedgy sheets cut with AtlasTexture, Kyrise 32x32 armor tinted per set).
+- `GameState`: `equipped[id][slot]`, `owned` gear list, `equip()/unequip()`, stats = level stats + gear + set bonus (in `refresh_stats`), saved/loaded. Nobody starts with gear, so today's balance stays the same until gear is found.
+- Weapon effects when the hero uses **Attack**: burn (new foe status like poison), slow (the foe loses bonus moves; a raging boss moves once), poison, drain (heal 25% of the damage), bane (double damage vs a family; `family` added to EnemyData: clay, bug, paper, machine, boss), first (the party acts first on turn 1), extra (another action). Casimir's sword effect chances are x1.5.
+- Set bonuses (all 3 pieces on one hero). Four planned bonuses need statuses or elements the battles don't have (enemies can't burn, slow or stun heroes), so they change:
+  Cardboard +5 HP. Tin Soldier +10% DEF. Felt Wizard (Asmara) skills cost 1 less MP. Bottle-Cap 15% chance to block a hit.
+  Fishbowl Diver **+3 Speed** (was immune to slow; faster heroes mean fewer enemy bonus moves). Kiln-Fired Clay **boss specials do half damage** (was immune to burn).
+  Parade Captain the party acts first on turn 1. Royal Guard **+4 DEF, +10 HP** (was can't be stunned). Bounty Hunter +25% Buttons and EXP. Dragon-Scale **+15% ATK, +10% DEF** (was halves elemental damage).
+- Weapons: Plain Steel +3, Fine Steel +6, Rose Blade +9 drain, Jeweled Sword +12 extra 15%, Ice Blade +8 slow 30%, Flame Blade +8 burn 30%, Candy-Cane Saber +7 bane machine, Vine Sword +9 poison 30%, Lightning Sword +11 extra 20%, Lemon-Slice Sword +6 drain, Feather Blade +14 first. Asmara: Twig Wand +2 ATK +5 MP, Crayon Staff +4 ATK +10 MP, Star Scepter +6 ATK +15 MP.
+- Accessories: Wind-Up Key +2 SPD, Lucky Button Ring +10% Buttons, Antidote Necklace heal 3 HP each round, Sticky Gloves +20% steal chance, Spare Battery +5 MP.
+- The user's own check for E2 moves into E3 (there's no Equip screen until then); E2 is proven by the playtest.
+
 ### Phase E3: New menu and Equip screen  (target: Dec 1)  status: todo
 - JRPG main menu: party panel (face, Lv, HP/MP) left, commands right (Items, Skills, Equip, Status, Notebook, Quests, Settings, Restart), bottom bar (place, play time, Buttons). Settings toggles move into a Settings page and keep working.
 - Equip screen: slots left, choice list right, ▲/▼ stat compare before confirming, set progress "2/3", effect text.
