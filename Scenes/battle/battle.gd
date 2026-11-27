@@ -37,6 +37,12 @@ const BOSS_RAGE := {
 	},
 }
 const RAGE_ATTACK := 1.3
+const BONUS_MOVE_CHANCE := 0.35
+const RAGE_SPECIAL_EVERY := 4
+const HERO_ARROW_COLOR := Color(1, 0.84, 0.2)
+const TARGET_ARROW_COLOR := Color(1, 0.25, 0.25)
+const TARGET_MARK_TIME := 0.35
+const FOE_STEP := 12.0
 const QUIP_TIME := 1.6
 const RUN_CHANCE := 0.7
 const ENEMY_MAX := Vector2(220, 150)
@@ -119,6 +125,10 @@ var guarding: Dictionary = {}
 var music: AudioStreamPlayer
 var _target: int = 0
 var _arrow: Polygon2D
+var _hero_arrow: Polygon2D
+var _head_room: Dictionary = {}
+var _bonus: Dictionary = {}
+var _moves_left: Dictionary = {}
 var _order: Array[StringName] = []
 var _index: int = 0
 var _menu: String = "main"
@@ -204,12 +214,32 @@ func _setup_view() -> void:
 	# Draw the party in front of the enemies; effects added later still go on top.
 	for id: StringName in _sprites:
 		%Stage.move_child(_sprites[id], -1)
-	_arrow = Polygon2D.new()
-	_arrow.polygon = PackedVector2Array([Vector2(-7, -10), Vector2(7, -10), Vector2(0, 0)])
-	_arrow.color = Color(1, 0.9, 0.3)
-	_arrow.hide()
-	%Stage.add_child(_arrow)
+	_arrow = _make_arrow(Color(1, 0.9, 0.3))
+	_hero_arrow = _make_arrow(HERO_ARROW_COLOR)
+	var bob := _hero_arrow.create_tween().set_loops()
+	bob.tween_property(_hero_arrow, "offset:y", -3.0, 0.3)
+	bob.tween_property(_hero_arrow, "offset:y", 0.0, 0.3)
 	_build_hud()
+
+
+func _make_arrow(color: Color) -> Polygon2D:
+	var arrow := Polygon2D.new()
+	arrow.polygon = PackedVector2Array([Vector2(-7, -10), Vector2(7, -10), Vector2(0, 0)])
+	arrow.color = color
+	arrow.hide()
+	%Stage.add_child(arrow)
+	return arrow
+
+
+func _above(id: StringName) -> Vector2:
+	var spr: AnimatedSprite2D = _sprites[id]
+	if not spr.visible:
+		return Vector2.INF
+	var tex := spr.sprite_frames.get_frame_texture(spr.animation, 0)
+	if not _head_room.has(id):
+		_head_room[id] = tex.get_image().get_used_rect().position.y
+	var top: float = (int(_head_room[id]) - tex.get_height()) * spr.scale.y
+	return spr.position + Vector2(0, top - 4)
 
 
 ## New HUD (res://battle/): party + enemy cards, command menu, turn-order strip.
@@ -355,18 +385,21 @@ func _turn_keys() -> Array[String]:
 	if state == State.ENEMY_TURN:
 		for i in living:
 			if i >= _foe_turn:
-				seq.append("f:%d" % i)
+				for _n in _moves_left.get(i, 1):
+					seq.append("f:%d" % i)
 	else:
 		for k in range(_index, _order.size()):
 			if GameState.get_hp(_order[k]) > 0:
 				seq.append("p:%s" % _order[k])
 		for i in living:
-			seq.append("f:%d" % i)
+			for _n in _move_count(i):
+				seq.append("f:%d" % i)
 	while seq.size() < TURN_SLOTS:
 		for id in party:
 			seq.append("p:%s" % id)
 		for i in living:
-			seq.append("f:%d" % i)
+			for _n in (2 if foes[i].raging else 1):
+				seq.append("f:%d" % i)
 	seq.resize(TURN_SLOTS)
 	var marked := {}
 	for n in seq.size():
@@ -385,7 +418,23 @@ func _rage_next(i: int) -> bool:
 	var f: Dictionary = foes[i]
 	if not BOSS_RAGE.has(f.data.id):
 		return false
-	return f.rage_turns % 2 == 0 if f.raging else f.hp * 2 <= f.data.max_hp
+	return f.rage_turns % RAGE_SPECIAL_EVERY == 0 if f.raging else f.hp * 2 <= f.data.max_hp
+
+
+func _move_count(i: int) -> int:
+	var f: Dictionary = foes[i]
+	var will_rage: bool = BOSS_RAGE.has(f.data.id) and f.hp * 2 <= f.data.max_hp
+	return 2 if _bonus.has(i) or f.raging or will_rage else 1
+
+
+func _roll_bonus() -> void:
+	_bonus = {}
+	var slowest := 1 << 30
+	for id in _alive():
+		slowest = mini(slowest, GameState.member(id).speed)
+	for i in _living():
+		if foes[i].data.speed > slowest and _rng.randf() < BONUS_MOVE_CHANCE:
+			_bonus[i] = true
 
 
 func _turn_entry(key: String) -> Dictionary:
@@ -626,6 +675,10 @@ func _refresh() -> void:
 		_rows[id].name.modulate = GOLD if id == actor and state in [State.PLAYER_TURN, State.TARGETING] else Color.WHITE
 		var spr: AnimatedSprite2D = _sprites[id]
 		spr.modulate = Color(0.45, 0.45, 0.45) if GameState.get_hp(id) <= 0 else Color.WHITE
+	var spot: Vector2 = _above(actor) if _sprites.has(actor) and state in [State.PLAYER_TURN, State.TARGETING] else Vector2.INF
+	_hero_arrow.visible = spot.is_finite()
+	if _hero_arrow.visible:
+		_hero_arrow.position = spot
 	_update_hud()
 
 
@@ -654,6 +707,7 @@ func _start() -> void:
 	for f in foes:
 		fastest = maxi(fastest, f.data.speed)
 	if fastest > GameState.member(&"demari").speed:
+		_roll_bonus()
 		await _enemy_turn()
 	else:
 		_begin_round()
@@ -673,6 +727,7 @@ func _begin_round() -> void:
 		return
 	_order = _alive()
 	_index = 0
+	_roll_bonus()
 	_next_actor()
 
 
@@ -1244,6 +1299,9 @@ func _enemy_turn() -> void:
 	for f in foes:
 		for id in _alive():
 			f.threat.add_low_hp(id, GameState.get_hp(id), GameState.member(id).max_hp)
+	_moves_left = {}
+	for i in _living():
+		_moves_left[i] = _move_count(i)
 	for i in _living():
 		if _alive().is_empty():
 			break
@@ -1251,11 +1309,19 @@ func _enemy_turn() -> void:
 		_sync_turns()
 		if await _foe_status_turn(i):
 			await _foe_attacks(i)
+			_moves_left[i] = 1
+			if _move_count(i) == 2 and foes[i].hp > 0 and not _alive().is_empty():
+				_sync_turns()
+				await _say("%s moves again!" % foes[i].label)
+				await _foe_attacks(i)
+			_moves_left[i] = 0
 		await _phoenix_check()
 		await _foe_status_end(i)
 	if _alive().is_empty():
 		_defeat()
 		return
+	_bonus = {}
+	_moves_left = {}
 	for f in foes:
 		f.threat.decay()
 	if buff_turns > 0:
@@ -1271,9 +1337,10 @@ func _foe_attacks(i: int) -> void:
 	var rage: Dictionary = BOSS_RAGE.get(f.data.id, {})
 	if not rage.is_empty() and not f.raging and f.hp * 2 <= f.data.max_hp:
 		await _enrage(i, rage)
+	await _windup(i)
 	if f.raging:
 		f.rage_turns += 1
-		if f.rage_turns % 2 == 1:
+		if f.rage_turns % RAGE_SPECIAL_EVERY == 1:
 			await _special(i, rage)
 			return
 	var rule := AIRule.choose(f.data.ai_rules, _ai_context(i), _rng)
@@ -1286,6 +1353,7 @@ func _foe_attacks(i: int) -> void:
 		targets = [&"casimir"]
 		shield_up = false
 		blocked = true
+	await _mark_targets(targets, "%s uses %s!" % [f.label, rule.move_name] if rule else "%s attacks!" % f.label)
 	_enemy_anim(i, &"cast")
 	if targets.size() > 1:
 		var parts: Array[String] = []
@@ -1420,6 +1488,8 @@ func _rage_banner(rage: Dictionary) -> void:
 
 func _special(i: int, rage: Dictionary) -> void:
 	var f: Dictionary = foes[i]
+	var target: StringName = &"" if rage.both else _threat_target(i)
+	await _mark_targets(_alive() if rage.both else [target], "%s uses %s!" % [f.label, rage.special])
 	_enemy_anim(i, &"smash")
 	_shake()
 	var hit: Array[StringName] = []
@@ -1430,7 +1500,6 @@ func _special(i: int, rage: Dictionary) -> void:
 			parts.append("%s takes %d" % [GameState.member(id).display_name, _hit_member(i, id, &"na_claw")])
 		await _say("%s uses %s! %s damage." % [f.label, rage.special, ", ".join(PackedStringArray(parts))])
 	else:
-		var target := _threat_target(i)
 		hit.append(target)
 		var total := _hit_member(i, target, &"na_claw")
 		if GameState.get_hp(target) > 0:
@@ -1439,6 +1508,33 @@ func _special(i: int, rage: Dictionary) -> void:
 	for id in hit:
 		if GameState.get_hp(id) <= 0:
 			await _say("%s is knocked out!" % GameState.member(id).display_name)
+
+
+func _windup(i: int) -> void:
+	var spr: AnimatedSprite2D = foes[i].sprite
+	var axis := "position:y" if _front else "position:x"
+	var start: float = spr.position.y if _front else spr.position.x
+	var t := create_tween()
+	t.tween_property(spr, "self_modulate", Color(2, 2, 2), 0.08)
+	t.parallel().tween_property(spr, axis, start + (FOE_STEP if _front else -FOE_STEP), 0.12)
+	t.tween_property(spr, "self_modulate", Color.WHITE, 0.1)
+	t.parallel().tween_property(spr, axis, start, 0.12)
+	await t.finished
+
+
+func _mark_targets(targets: Array, text: String) -> void:
+	_message.text = text
+	var marks: Array[Polygon2D] = []
+	for id: StringName in targets:
+		var spot := _above(id)
+		if spot.is_finite():
+			var m := _make_arrow(TARGET_ARROW_COLOR)
+			m.position = spot
+			m.show()
+			marks.append(m)
+	await get_tree().create_timer(TARGET_MARK_TIME).timeout
+	for m in marks:
+		m.queue_free()
 
 
 func _shake() -> void:
