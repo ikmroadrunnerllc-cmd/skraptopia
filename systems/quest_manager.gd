@@ -17,6 +17,21 @@ func _ready() -> void:
 	GameState.flag_set.connect(func(_id: StringName) -> void: _check_flags())
 
 
+func to_save() -> Dictionary:
+	var defs := {}
+	for id: StringName in _defs:
+		defs[id] = (_defs[id] as QuestData).resource_path
+	return {"defs": defs, "states": _states.duplicate(), "progress": _progress.duplicate()}
+
+
+func load_save(data: Dictionary) -> void:
+	_defs.clear()
+	for id: StringName in data.defs:
+		_defs[id] = load(data.defs[id])
+	_states = data.states.duplicate()
+	_progress = data.progress.duplicate()
+
+
 func get_state(id: StringName) -> State:
 	return _states.get(id, State.NOT_STARTED)
 

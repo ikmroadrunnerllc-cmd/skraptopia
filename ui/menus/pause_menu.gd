@@ -1,6 +1,6 @@
 extends Control
 
-const ITEMS: Array[String] = ["Status", "Quests", "Boss music", "Party in battle", "Items", "Notebook", "Resume"]
+const ITEMS: Array[String] = ["Status", "Quests", "Boss music", "Party in battle", "Items", "Notebook", "Restart", "Resume"]
 
 @onready var _list: ChoiceList = %MenuList
 @onready var _info_panel: PanelContainer = %InfoPanel
@@ -75,6 +75,12 @@ func _close_menu() -> void:
 
 
 func _on_chosen(index: int) -> void:
+	if _mode == "restart":
+		if index == 0:
+			_restart()
+		else:
+			_back_to_list()
+		return
 	if _mode == "notebook":
 		if index >= _monsters.size():
 			_back_to_list()
@@ -114,6 +120,13 @@ func _on_chosen(index: int) -> void:
 		5:
 			_show_notebook()
 		6:
+			_in_submenu = true
+			_mode = "restart"
+			_info.text = "Are you sure? Anything since your last shrine save will be lost." if GameState.has_save() else "Are you sure? There is no save yet, so the game starts over."
+			_info_panel.show()
+			_list.set_choices(["Yes", "No"])
+			_list.focus_first()
+		7:
 			_close_menu()
 
 
@@ -146,6 +159,15 @@ func _show_targets() -> void:
 	_info.text = "%s\n%s\n\nUse it on who?" % [GameState.item(_pick).display_name, GameState.item(_pick).description]
 	_list.set_choices(names)
 	_list.focus_first()
+
+
+func _restart() -> void:
+	await _close_menu()
+	var spot := GameState.load_game()
+	if spot.is_empty():
+		SceneManager.change_to("res://ui/title/title_screen.tscn")
+	else:
+		SceneManager.change_to(spot.scene, "", spot.position)
 
 
 func _show_info(text: String) -> void:
