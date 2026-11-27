@@ -12,7 +12,7 @@ func set_prompt_visible(value: bool) -> void:
 	$Prompt.visible = value
 
 
-func interact(_player: Node2D) -> void:
+func interact(player: Node2D) -> void:
 	var ask := DialogueData.new()
 	ask.lines.append("A little shrine glows softly. Rest and save?")
 	ask.choices.append("Yes")
@@ -22,7 +22,7 @@ func interact(_player: Node2D) -> void:
 	while Dialogue.is_active():
 		await get_tree().process_frame
 	GameState.restore_party()
-	var saved := GameState.save_game(get_tree().current_scene.scene_file_path, global_position + Vector2(0, 20))
+	var saved := GameState.save_game(get_tree().current_scene.scene_file_path, player.global_position)
 	var done := DialogueData.new()
 	done.lines.append("The party feels rested. Game saved." if saved else "The shrine flickers... the game could not be saved.")
 	await Dialogue.play(done, "Shrine")
