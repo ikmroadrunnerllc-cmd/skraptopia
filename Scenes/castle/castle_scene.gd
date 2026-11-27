@@ -72,6 +72,9 @@ func _ready() -> void:
 	var guard := get_node_or_null(guard_path) as Node2D
 	if guard:
 		guard.hide()
+	var asmara := get_node_or_null(asmara_path) as Node2D
+	if asmara:
+		asmara.position = throne_spot
 	_play.call_deferred()
 
 
@@ -81,8 +84,6 @@ func _play() -> void:
 	GameState.lock(&"cutscene")
 	var asmara := get_node_or_null(asmara_path) as Node2D
 	var guard := get_node_or_null(guard_path) as Node2D
-	if asmara:
-		await _walk(asmara, throne_spot, 0.8)
 	for line in TALK:
 		await _say(line[0], line[1])
 	if guard:
@@ -122,6 +123,7 @@ func _reveal() -> void:
 		if row[0] == "" and row[2].begins_with("*CRACK"):
 			_shake()
 		if row[1] == "???" and shadow.get_parent() == null:
+			await _hop_aside()
 			stage.add_child(shadow)
 			await _drop(shadow, top)
 		if row[0] != "":
@@ -145,6 +147,19 @@ func _reveal() -> void:
 		await _say(row[1], row[2])
 	GameState.set_flag(&"bosses_revealed")
 	QuestManager.accept(BLOCKS_QUEST)
+
+
+## Asmara jumps off the throne to the left so the shadow doesn't land on her.
+func _hop_aside() -> void:
+	var asmara := get_node_or_null(asmara_path) as Node2D
+	if asmara == null:
+		return
+	var to := throne_spot + Vector2(-36, 22)
+	var t := create_tween()
+	t.tween_property(asmara, "position", (asmara.position + to) / 2 + Vector2(0, -14), 0.15).set_ease(Tween.EASE_OUT)
+	t.tween_property(asmara, "position", to, 0.15).set_ease(Tween.EASE_IN)
+	await t.finished
+	await _say("Asmara", "Eek!")
 
 
 func _drop(n: Node2D, to: Vector2) -> void:
