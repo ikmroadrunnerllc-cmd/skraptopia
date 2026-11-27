@@ -23,18 +23,39 @@ Gate C2:
 - [ ] C2.3 Screenshots: Block Town and the throne room scene
 - [ ] C2.4 The user walked in, got the quest and said OK
 
-## Chapter 3: Investigation  (target: Dec 1)  status: todo
-Goal: find the thief's messages and work out where the meeting is.
+## Chapter 3: Investigation  (target: Dec 1)
+Goal: find the thief's messages and work out where the meeting is. Split in two phases (2026-11-26) because saving and shrines don't exist yet.
+
+### Phase C3a: Saving and shrines  (target: Nov 28)  status: todo
+Goal: the player can save at a shrine, quit, and pick up where they left off with "Continue".
 Builds:
-- **Clue 1** (train station bench, a torn guard's uniform) and **clue 2** (market wall note, "Sludge kept the tin soldier busy... easy as A, B, C"), in any order.
-- **A-B-C-D block puzzle** blocking the back alley: push blocks one tile at a time, the right order opens the alley, and a reset spot puts them back.
-- **Clue 3** (barrel behind the tavern): "Meet at the tavern when the bells ring. Bring the book." It unlocks the tavern door.
-- **Shrines:** walk up and confirm to save and refill HP/MP. "Continue" on the title screen loads the save (level, items, Buttons, flags, notebook).
-Gate C3:
-- [ ] C3.1 No errors on import or a game run
-- [ ] C3.2 Playtest: clues in either order, clue 3 only after both, the puzzle (right order opens it, wrong order doesn't, reset works), and save/load restores everything
-- [ ] C3.3 Screenshots: each clue, the puzzle, a shrine
-- [ ] C3.4 The user solved it and said OK
+- Save/load in `systems/game_state.gd` and `systems/quest_manager.gd`: party, HP/MP, level, EXP, Buttons, items, key items, flags, notebook, beaten encounters, quests, and the scene + shrine to come back to. One save file (`user://save.json`).
+- `npcs/shrine.tscn` + `npcs/shrine.gd`: walk up, confirm "Rest and save?", HP/MP refill, a chime, "Game saved." Placeholder look: a Ninja Adventure statue.
+- Shrines placed (bible): right after the tutorial clearing (Playroom Woods), near the Block Town entrance/shop, and outside the tavern (placed in C3b with the tavern).
+- Title screen: "Continue" shows only when a save exists, and loads it.
+- Pause menu "Restart": goes back to the last save (bible), still with "Are you sure?".
+Gate C3a:
+- [ ] C3a.1 No errors on import or a game run
+- [ ] C3a.2 Playtest: save at a shrine, change things, load: everything comes back (each field above); HP/MP refill; Continue hidden with no save, shown with one
+- [ ] C3a.3 Screenshots: a shrine, the title with Continue
+- [ ] C3a.4 The user saved, quit, pressed Continue and said OK
+
+### Phase C3b: Clues, the block puzzle and clue 3  (target: Dec 1)  status: todo
+Goal: find clues 1 and 2, solve the A-B-C-D block puzzle, and read clue 3, which opens the tavern.
+Needs: Phase C3a done
+Builds (Block Town builder, `../skraptopia_dev_tools/build_block_town.gd`, added after the rng loops):
+- **Train station** (east side) with the **bench**: clue 1, the torn guard's uniform (flag `clue_uniform`).
+- **Market wall note** (west side): clue 2, "Sludge kept the tin soldier busy... easy as A, B, C" (flag `clue_note`).
+- **Tavern** outside (top left, door locked until clue 3; the interior is Ch4) and the **back alley** behind it.
+- **Block puzzle** at the alley mouth: before `blocks_recovered` only heavy block D stands there with three empty spots and a sign. After it, A, B, C and D stand jumbled; push them (one tile per push) onto 4 marked spots in A-B-C-D order to open the alley. A wrong order does nothing; a reset spot puts the blocks back. `systems/push_block.gd` for the pushing.
+- **Clue 3**: barrel behind the tavern, only after both clues: "Meet at the tavern when the bells ring. Bring the book." Sets `tavern_open`; the tavern door then leads to Ch4.
+- The third shrine outside the tavern. Clue lines are written with the `skraptopia-story` skill (one idea per line).
+Gate C3b:
+- [ ] C3b.1 No errors on import or a game run
+- [ ] C3b.2 Playtest: clues in either order; clue 3 only after both; the puzzle (right order opens it, wrong order doesn't, reset works, blocks can't be pushed through walls); the tavern door stays shut until clue 3
+- [ ] C3b.3 Screenshots: each clue, the puzzle before and after, the third shrine
+- [ ] C3b.4 The user solved it and said OK
+
 
 ## Chapter 4: Climax  (target: Dec 3)  status: todo
 Goal: catch the thief, beat Zephyrion, become a knight, and leave the kingdom.
