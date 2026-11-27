@@ -40,7 +40,7 @@ Gate C3a:
 - [x] C3a.3 Screenshots: a shrine, the title with Continue
 - [x] C3a.4 The user saved, quit, pressed Continue and said OK (2026-11-27, after the Block Town shrine fix)
 
-### Phase C3b: Clues, the block puzzle and clue 3  (target: Dec 1)  status: todo
+### Phase C3b: Clues, the block puzzle and clue 3  (target: Dec 1)  status: gate-check
 Goal: find clues 1 and 2, solve the A-B-C-D block puzzle, and read clue 3, which opens the tavern.
 Needs: Phase C3a done
 Builds (Block Town builder, `../skraptopia_dev_tools/build_block_town.gd`, added after the rng loops):
@@ -50,10 +50,11 @@ Builds (Block Town builder, `../skraptopia_dev_tools/build_block_town.gd`, added
 - **Block puzzle** at the alley mouth: before `blocks_recovered` only heavy block D stands there with three empty spots and a sign. After it, A, B, C and D stand jumbled; push them (one tile per push) onto 4 marked spots in A-B-C-D order to open the alley. A wrong order does nothing; a reset spot puts the blocks back. `systems/push_block.gd` for the pushing.
 - **Clue 3**: barrel behind the tavern, only after both clues: "Meet at the tavern when the bells ring. Bring the book." Sets `tavern_open`; the tavern door then leads to Ch4.
 - The third shrine outside the tavern. Clue lines are written with the `skraptopia-story` skill (one idea per line).
+Built 2026-11-27: tavern placeholder at the top left (cabin from TilesetHouse), alley behind it closed by an iron fence (flag `alley_open`), 4 spots + blocks in the yard below (16 pushes to solve, checked with a solver), reset stone with a "?", bench by the Depot sign, note on the market wall. The tavern door only says "unlocked" until Ch4 adds the interior.
 Gate C3b:
-- [ ] C3b.1 No errors on import or a game run
-- [ ] C3b.2 Playtest: clues in either order; clue 3 only after both; the puzzle (right order opens it, wrong order doesn't, reset works, blocks can't be pushed through walls); the tavern door stays shut until clue 3
-- [ ] C3b.3 Screenshots: each clue, the puzzle before and after, the third shrine
+- [x] C3b.1 No errors on import or a game run
+- [x] C3b.2 (405/405) Playtest: clues in either order; clue 3 only after both; the puzzle (right order opens it, wrong order doesn't, reset works, blocks can't be pushed through walls); the tavern door stays shut until clue 3
+- [x] C3b.3 Screenshots (`../skraptopia_dev_tools/screenshots/c3b_*.png`): each clue, the puzzle before and after, the third shrine
 - [ ] C3b.4 The user solved it and said OK
 
 
