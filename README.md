@@ -20,7 +20,7 @@ then press one of these keys:
 | F1 | Iron Jaws (bonus boss) |
 | F2 | Kilnoxx, the Kiln Phoenix (bonus boss) |
 | F3 | Captain CrackJack (bonus boss) |
-| F4 | Zephyrion, the Dirt Clay Dragon (story boss) |
+| F4 | Zephyrion, the Dirt Clay Mercenary (story boss) |
 | F6 | A random group of 1-3 clay monsters |
 | F7 | Mecha Orc Knight |
 

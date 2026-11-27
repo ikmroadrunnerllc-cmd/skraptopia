@@ -1,9 +1,9 @@
 extends Node
 
 const THIEF_SHEET: Texture2D = preload("res://assets/characters/ninja_adventure/Character/CamouflageGreen/SpriteSheet.png")
-const DRAGON_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
+const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
 const THIEF_SPOT := Vector2(216, 248)
-const DRAGON_SPOT := Vector2(280, 248)
+const ZEPHYRION_SPOT := Vector2(280, 248)
 const TRAPDOOR := Vector2(488, 72)
 const BACK_DOOR := Vector2(600, 330)
 const MEET := [
@@ -12,8 +12,8 @@ const MEET := [
 	["Casimir", "That's no guard. That uniform is missing a sleeve!"],
 	["Asmara", "My SkrapBook!"],
 	["Zephyrion", "Ugh. Customers. I said a QUIET table."],
-	["Demari", "You don't look much like a dragon."],
-	["Zephyrion", "Commissions don't pay for wings."],
+	["Demari", "How many eyes does one guy need?"],
+	["Zephyrion", "All of them. I keep an eye on my money."],
 	["Zephyrion", "Book's mine now, princess. Bought and paid for... well, half paid."],
 ]
 const ESCAPE := [
@@ -23,7 +23,7 @@ const ESCAPE := [
 ]
 const AFTER := [
 	["Asmara", "That's Yalboa's mark. So the witch is behind this."],
-	["Zephyrion", "Gotta run. Fly. Crawl. Whatever."],
+	["Zephyrion", "Gotta run. Roll. Ooze. Whatever."],
 ]
 const GONE := [
 	["", "Zephyrion drops through a trapdoor behind the bar!"],
@@ -31,7 +31,7 @@ const GONE := [
 ]
 
 var _thief: Sprite2D
-var _dragon: Sprite2D
+var _zephyrion: Sprite2D
 
 
 func _ready() -> void:
@@ -43,12 +43,12 @@ func _ready() -> void:
 	_thief.vframes = 7
 	_thief.frame = 0
 	_thief.position = THIEF_SPOT
-	_dragon = Sprite2D.new()
-	_dragon.texture = DRAGON_LOOK
-	_dragon.scale = Vector2.ONE * (56.0 / DRAGON_LOOK.get_height())
-	_dragon.offset.y = -DRAGON_LOOK.get_height() * 0.5
-	_dragon.position = DRAGON_SPOT
-	for actor: Sprite2D in [_thief, _dragon]:
+	_zephyrion = Sprite2D.new()
+	_zephyrion.texture = ZEPHYRION_LOOK
+	_zephyrion.scale = Vector2.ONE * (56.0 / ZEPHYRION_LOOK.get_height())
+	_zephyrion.offset.y = -ZEPHYRION_LOOK.get_height() * 0.5
+	_zephyrion.position = ZEPHYRION_SPOT
+	for actor: Sprite2D in [_thief, _zephyrion]:
 		actor.z_index = 1
 		get_parent().add_child.call_deferred(actor)
 	_play.call_deferred()
@@ -73,10 +73,10 @@ func _play() -> void:
 	for line in AFTER:
 		await _say(line[0], line[1])
 	var t := create_tween()
-	t.tween_property(_dragon, "position", TRAPDOOR, 0.8)
-	t.tween_property(_dragon, "scale", Vector2.ZERO, 0.25)
+	t.tween_property(_zephyrion, "position", TRAPDOOR, 0.8)
+	t.tween_property(_zephyrion, "scale", Vector2.ZERO, 0.25)
 	await t.finished
-	_dragon.queue_free()
+	_zephyrion.queue_free()
 	for line in GONE:
 		await _say(line[0], line[1])
 	GameState.set_flag(&"tavern_seen")

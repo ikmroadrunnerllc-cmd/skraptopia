@@ -16,6 +16,6 @@ speed = 6
 exp_reward = 150
 buttons_reward = 80
 can_run = false
-description = "The Dirt Clay Dragon. Hired help with a lot of eyes and no wings."
+description = "The Dirt Clay Mercenary. Hired help with a lot of eyes and a lot of rent due."
 steal_item = &"bandage_tape"
 steal_chance = 0.25
