@@ -62,11 +62,15 @@ Gate C3b:
 Order: E1 → E2 → E3 → E4 → Chapter 4 (required) → A1 Arena/bounty board (only if on time). Dec 6 spare, Dec 7 presentation.
 UI and feel work follows the project skill `skraptopia-game-ui` (grill → brief in `docs/briefs/` → prompts → build → verify → hand off).
 
-### Phase E1: Battle feel  (target: Nov 28)  status: todo
+### Phase E1: Battle feel  (target: Nov 28)  status: gate-check
 - Active hero: bouncing gold arrow over them, glow on their card, "<name>'s turn" text.
 - Enemy turn: the enemy flashes and steps forward, a banner "<enemy> attacks!", a red arrow on the target before the hit.
 - Speed rule (user picked option A): an enemy faster than the slowest living party member gets a chance at a 2nd action each round; bosses always act twice while raging. The turn strip shows extra turns. The chance is one constant for balancing.
 Gate E1: no errors; playtest (fast foe acts twice sometimes, slow foe once, raging boss twice, old checks pass); screenshot of both arrows; the user fights a few battles and says OK.
+- [x] E1.1 No errors on import or a game run
+- [x] E1.2 (425/425) Playtest: fast foe ~35% bonus moves and acts twice with one, slow foe never, raging boss twice with the special every other round, turn strip shows the bonus move
+- [x] E1.3 Screenshots `../skraptopia_dev_tools/screenshots/e1_*.png` (gold and red arrows, front and side view)
+- [ ] E1.4 The user fights a few battles and says OK
 
 ### Phase E2: Equipment data and effects  (target: Nov 29)  status: todo
 - 6 slots per character: Weapon, Head, Body, Feet, Accessory 1, Accessory 2.

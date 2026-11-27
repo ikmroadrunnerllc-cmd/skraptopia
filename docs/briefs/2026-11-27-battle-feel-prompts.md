@@ -8,7 +8,7 @@ Shared: only `Scenes/battle/battle.gd` changes in the game. No comments in new g
 4. **Enemy wind-up + red arrow (juice).** Before each foe action: white flash, step 12 px toward the party and back, message "<Enemy> attacks!" (or the move name), red arrow over each target for 0.35 s, then the hit. Check: screenshot + playtest still passes (time budget).
 
 Built / verified:
-- 1: 
-- 2: 
-- 3: 
-- 4: 
+- 1: `_roll_bonus`, `_move_count`, `_enemy_turn` in battle.gd; raging special every 4th action (`RAGE_SPECIAL_EVERY`). Playtest E1 + Rage checks (425/425).
+- 2: `_turn_keys` uses `_move_count` / `_moves_left`. Playtest "the turn strip shows the bonus move".
+- 3: `_hero_arrow` placed by `_above` (top of the visible sprite). Screens `e1_hero_arrow_front/side.png`.
+- 4: `_windup` + `_mark_targets`. Screens `e1_target_arrow_front/side.png` (`../skraptopia_dev_tools/shots_e1.gd`).
