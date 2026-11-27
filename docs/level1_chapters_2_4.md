@@ -58,6 +58,42 @@ Gate C3b:
 - [ ] C3b.4 The user solved it and said OK
 
 
+## Battle feel, equipment and the new menu (approved by the user 2026-11-27)
+Order: E1 → E2 → E3 → E4 → Chapter 4 (required) → A1 Arena/bounty board (only if on time). Dec 6 spare, Dec 7 presentation.
+UI and feel work follows the project skill `skraptopia-game-ui` (grill → brief in `docs/briefs/` → prompts → build → verify → hand off).
+
+### Phase E1: Battle feel  (target: Nov 28)  status: todo
+- Active hero: bouncing gold arrow over them, glow on their card, "<name>'s turn" text.
+- Enemy turn: the enemy flashes and steps forward, a banner "<enemy> attacks!", a red arrow on the target before the hit.
+- Speed rule (user picked option A): an enemy faster than the slowest living party member gets a chance at a 2nd action each round; bosses always act twice while raging. The turn strip shows extra turns. The chance is one constant for balancing.
+Gate E1: no errors; playtest (fast foe acts twice sometimes, slow foe once, raging boss twice, old checks pass); screenshot of both arrows; the user fights a few battles and says OK.
+
+### Phase E2: Equipment data and effects  (target: Nov 29)  status: todo
+- 6 slots per character: Weapon, Head, Body, Feet, Accessory 1, Accessory 2.
+- `resources/equipment_data.gd`: slot, who can use it, stat bonuses, effect + chance, set name, price, unlock flag, icon. Data built by a builder script.
+- 10 armor sets (Head + Body + Feet, set bonus for all 3): Cardboard (+5 HP), Tin Soldier (+10% DEF), Felt Wizard/Asmara (skills cost 1 less MP), Bottle-Cap (sometimes blocks a hit), Fishbowl Diver (immune to slow), Kiln-Fired Clay (immune to burn), Parade Captain (acts first on turn 1), Royal Guard (can't be stunned, +DEF), Bounty Hunter (+25% Buttons/EXP), Dragon-Scale (halves elemental damage, +ATK).
+- Weapons: Hedgy swords (`Documents/Skraptopia Sprites Sheet/Hedgys Swords.png` + `Hedgys_Swordtember_2026_File.png`, 30 each, 32x32) for Demari and Casimir (Casimir's sword effects a bit stronger); Kyrise staffs for Asmara. Credit "Swords by Hedgy (Swordtember)" (license not yet checked).
+- Accessories (Kyrise rings, necklaces, gloves): e.g. Wind-Up Key, Lucky Button Ring, Antidote Necklace, Sticky Gloves, Spare Battery.
+- Art: Kyrise chest/boots/helmets in 5 colors (brown → silver → blue → gold → red = rarity) + 5 recolored sets; Ninja Adventure slot icons for empty slots. Copy only used icons into `assets/items/equipment/`.
+- GameState: equipped pieces per character, stats include gear + set bonus, saved/loaded with the shrine save. Battle: effects (burn, slow, poison, heal on hit, double vs a type, always first, extra turn) with a popup.
+Gate E2: equipping changes stats; set bonus only with all 3; each effect triggers; gear survives save/load; old checks pass.
+
+### Phase E3: New menu and Equip screen  (target: Dec 1)  status: todo
+- JRPG main menu: party panel (face, Lv, HP/MP) left, commands right (Items, Skills, Equip, Status, Notebook, Quests, Settings, Restart), bottom bar (place, play time, Buttons). Settings toggles move into a Settings page and keep working.
+- Equip screen: slots left, choice list right, ▲/▼ stat compare before confirming, set progress "2/3", effect text.
+- Items screen with Retro Inventory slots. Keyboard and pad.
+- Full `skraptopia-game-ui` workflow (reference breakdown of 2-3 famous JRPG menus, ideas only).
+Gate E3: every page opens and works in playtest (old menu checks updated); screenshots of every page; the user tries it and says OK.
+
+### Phase E4: Shop and rewards  (target: Dec 1)  status: todo
+- Shop swords: Plain steel 80, Fine steel 200, Rose blade 600 (after `quest_skrapbook`), Jeweled sword 900 (after `blocks_recovered`). Cheap sets and accessories in the shop; stats compare in the shop.
+- Quest-only swords: Ice blade (Iron Jaws quest), Flame blade (Kilnoxx quest), Candy-cane saber (CrackJack quest), Vine sword (all bounties), Lightning sword (Arena Gold), Lemon-slice sword (secret errand), Feather blade (beat Zephyrion).
+- Quest sets: Fishbowl/Kiln/Parade from the 3 boss quests, Royal Guard for finishing Chapter 3.
+Gate E4: buy, locked until the flag, each quest reward arrives.
+
+### Phase A1: Toy Arena + bounty board  (target: Dec 4-5, only if on time)
+Rounds of fights for Bronze/Silver/Gold ranks; bounty notes ("defeat 3 Mecha Orcs"). Rewards: Bounty Hunter set, Dragon-Scale set, Vine and Lightning swords (move them into Ch4/hamlet if the Arena is cut).
+
 ## Chapter 4: Climax  (target: Dec 3)  status: todo
 Goal: catch the thief, beat Zephyrion, become a knight, and leave the kingdom.
 Builds:
