@@ -26,18 +26,18 @@ Gate C2:
 ## Chapter 3: Investigation  (target: Dec 1)
 Goal: find the thief's messages and work out where the meeting is. Split in two phases (2026-11-26) because saving and shrines don't exist yet.
 
-### Phase C3a: Saving and shrines  (target: Nov 28)  status: todo
+### Phase C3a: Saving and shrines  (target: Nov 28)  status: gate-check
 Goal: the player can save at a shrine, quit, and pick up where they left off with "Continue".
 Builds:
-- Save/load in `systems/game_state.gd` and `systems/quest_manager.gd`: party, HP/MP, level, EXP, Buttons, items, key items, flags, notebook, beaten encounters, quests, and the scene + shrine to come back to. One save file (`user://save.json`).
+- Save/load in `systems/game_state.gd` and `systems/quest_manager.gd`: party, HP/MP, level, EXP, Buttons, items, key items, flags, notebook, beaten encounters, quests, and the scene + shrine to come back to. One save file (`user://save.dat`).
 - `npcs/shrine.tscn` + `npcs/shrine.gd`: walk up, confirm "Rest and save?", HP/MP refill, a chime, "Game saved." Placeholder look: a Ninja Adventure statue.
-- Shrines placed (bible): right after the tutorial clearing (Playroom Woods), near the Block Town entrance/shop, and outside the tavern (placed in C3b with the tavern).
+- Shrines placed (bible): right after the tutorial clearing (Playroom Woods), near the Block Town entrance/shop, and outside the tavern (placed in C3b with the tavern). Placeholder look: the lantern post from `TilesetElement.png` (96, 48, 16×32). Woods shrine at tile (18,19) north of the tutorial clearing; Block Town shrine at (26,31) by the south entrance.
 - Title screen: "Continue" shows only when a save exists, and loads it.
 - Pause menu "Restart": goes back to the last save (bible), still with "Are you sure?".
 Gate C3a:
-- [ ] C3a.1 No errors on import or a game run
-- [ ] C3a.2 Playtest: save at a shrine, change things, load: everything comes back (each field above); HP/MP refill; Continue hidden with no save, shown with one
-- [ ] C3a.3 Screenshots: a shrine, the title with Continue
+- [x] C3a.1 No errors on import or a game run
+- [x] C3a.2 Playtest: save at a shrine, change things, load: everything comes back (each field above); HP/MP refill; Continue hidden with no save, shown with one
+- [x] C3a.3 Screenshots: a shrine, the title with Continue
 - [ ] C3a.4 The user saved, quit, pressed Continue and said OK
 
 ### Phase C3b: Clues, the block puzzle and clue 3  (target: Dec 1)  status: todo

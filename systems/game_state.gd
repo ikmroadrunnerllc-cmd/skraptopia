@@ -8,6 +8,7 @@ const HERO: CharacterData = preload("res://data/characters/hero.tres")
 const CASIMIR: CharacterData = preload("res://data/characters/casimir.tres")
 const ASMARA: CharacterData = preload("res://data/characters/asmara.tres")
 const SETTINGS_PATH := "user://settings.cfg"
+const SAVE_PATH := "user://save.dat"
 const SKILLS: Array[SkillData] = [
 	preload("res://data/skills/scribble_strike.tres"),
 	preload("res://data/skills/patch_up.tres"),
@@ -189,6 +190,75 @@ func new_game() -> void:
 	set_member_mp(&"casimir", CASIMIR.max_mp)
 	set_member_hp(&"asmara", ASMARA.max_hp)
 	set_member_mp(&"asmara", ASMARA.max_mp)
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(SAVE_PATH)
+
+
+func save_game(scene_path: String, at: Vector2) -> bool:
+	var book := {}
+	for id: StringName in atlas:
+		var e: Dictionary = atlas[id].duplicate()
+		var path := (e["data"] as Resource).resource_path
+		e["data"] = path if path.begins_with("res://") and not "::" in path else "res://data/enemies/%s.tres" % id
+		book[id] = e
+	var data := {
+		"scene": scene_path,
+		"position": at,
+		"party": Array(party),
+		"level": level,
+		"exp": exp,
+		"buttons": buttons,
+		"hp": {&"demari": [hp, mp], &"casimir": [casimir_hp, casimir_mp], &"asmara": [asmara_hp, asmara_mp]},
+		"inventory": inventory.duplicate(),
+		"key_items": Array(key_items),
+		"flags": flags.keys(),
+		"atlas": book,
+		"defeated": defeated_encounters.keys(),
+		"quests": QuestManager.to_save(),
+	}
+	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_var(data)
+	return true
+
+
+## Restores everything from the save file. Returns where to put the player, or {} if there is no usable save.
+func load_game() -> Dictionary:
+	var f := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if f == null:
+		return {}
+	var data: Variant = f.get_var()
+	if not data is Dictionary or not data.has("scene"):
+		return {}
+	party.assign(data.party)
+	exp = data.exp
+	buttons = data.buttons
+	inventory = data.inventory.duplicate()
+	key_items.assign(data.key_items)
+	flags.clear()
+	for id: StringName in data.flags:
+		flags[id] = true
+	atlas.clear()
+	for id: StringName in data.atlas:
+		var e: Dictionary = data.atlas[id].duplicate()
+		if not ResourceLoader.exists(e["data"]):
+			continue
+		e["data"] = load(e["data"])
+		atlas[id] = e
+	defeated_encounters.clear()
+	for id: String in data.defeated:
+		defeated_encounters[id] = 0
+	pending_battle = {}
+	set_level(data.level)
+	for id: StringName in data.hp:
+		set_member_hp(id, data.hp[id][0])
+		set_member_mp(id, data.hp[id][1])
+	QuestManager.load_save(data.quests)
+	stats_changed.emit()
+	return {"scene": data.scene, "position": data.position}
 
 
 func set_flag(id: StringName) -> void:
