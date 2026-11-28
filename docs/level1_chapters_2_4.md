@@ -269,6 +269,34 @@ Gate P2:
 - [x] P2.3 Screenshots `../skraptopia_dev_tools/screenshots/ba_wide_*.png` show the new look
 - [ ] P2.4 The user walks the three areas and says they look OK
 
+### Phase F+Q: Battle turn order, skill list, hidden quest items  (Nov 28)  status: gate-check  (`5c07544c`)
+- Turns mix heroes and enemies by speed + a random 0-3 roll each round (`battle.gd` `_round_order`, `_queue`, `_foe_act`, `_end_round`). Party-first gear still puts heroes ahead in the opening round.
+- The skill list hides as soon as a skill is picked (it stayed up through the enemy turn).
+- `Pickup.quest`: quest items stay hidden until their quest is accepted (lemon slices, marble, Wind-Up Keys, whistle).
+- [x] Playtest 563/563 twice (random order). [ ] The user fights a few battles and says OK.
+
+## Boss regions (user design, 2026-11-28; replaces the "Ticking Fishbowl" area and its Wind the Rocks quest)
+Each boss area becomes a bigger region with its own story, helper and quest chain. Area 1 is designed by the user (below); Areas 2 and 3 follow once the user writes them. User picked **option A** for enemies: no new enemy art now; the Creek uses Clay Sludge, Pipe Spider and Frost Spider (Paperclip Eels and Bottle-Cap Crabs later if there's time).
+
+### Phase R1: Clay-Bank Creek — Iron Jaws (Block A)  status: todo
+Helper: **Bobber the Wind-Up Frog** (MaskFrog sheet). Goal: oil Bobber's spring so he can lower the drawbridge to Iron Jaws' cove.
+Way in: same as the Fishbowl (the hidden bush gap in Playroom Woods). Maps: `clay_bank_creek.tscn` + `sunken_cove.tscn` (new builder `../skraptopia_dev_tools/build_creek.gd`); the old `fishbowl.tscn` and quest `wind_keys` go away. The gear on `rocks_raised` (Ice Blade + Fishbowl Diver set) moves to the new flag `bridge_down`.
+1. **Entrance & the hook.** A shrine right by the entrance path. Ahead, a wooden toy dock over a shallow clay sea with paper reeds.
+   Cutscene (once): Bobber is stuck at the edge of the dock, his back key going click-clack-grind. Across the water a huge clockwork dorsal fin circles a cove; Block A sits on a tin-can island.
+   - Bobber: "Ribbit—krrrk!—that metal shark took the big A-block and chewed right through the bridge gears! I could jump over and hit the manual lever, krrrk, if my spring wasn't rusted solid!"
+   - Casimir: "A fellow wind-up in distress? Say no more, friend. Tell us what you need."
+   - Asmara: "Make it quick. Every minute we play mechanic is another minute my SkrapBook gets further away."
+   - Demari: (silently sketches Bobber's rusted spring in their notebook and nods)
+   (Iron Jaws stays a clockwork piranha; Bobber calling it a "metal shark" is just a frog who doesn't know fish.)
+2. **The creek bank (mini quest).** A winding bank of bottle-cap stepping stones and paper reeds. 2-3 rustling-bush ambushes. One optional side path behind a bush: a chest with Buttons or a set gear piece. At the far end, inside an overturned toy tackle box: a one-time fight, then the **Tin Oil Can** (key item).
+3. **The bridge.** Back at the dock, cutscene: Demari oils Bobber's key; with a smooth whirrrr Bobber launches across the clay water, lands on the manual lever, and the toy drawbridge slams down. Bobber: "All yours, kids! Watch the teeth!" The party crosses into the **Sunken Cove**; Iron Jaws bursts out of the clay water, Block A snapped in its hinged jaws.
+4. **Boss: Iron Jaws.** Intro line: "KRRK-CHOMP! Shiny block! Shiny scraps! All mine!"
+   - Phase 1 (100-51%): heavy single bites and **Clay Splash** (hits the whole party). Rewards fast 2-3 skill doodle chains.
+   - Rage at 50%: the boss song gets louder; its wind-up key spins until sparks fly off its back. Shaking line: **"CRANK IT TO THE RED! CHOMP 'EM TO SCRAPS!"** (replaces "Its spring winds tighter!"; the party quips stay).
+   - Phase 2: faster, and a **telegraphed Wind-Up Chomp**: a warning turn ("Iron Jaws winds its key back..."), then a big bite; a hero who Defends takes a quarter. (No interrupt system.)
+5. **Aftermath.** Cutscene: Iron Jaws' main spring pops harmlessly out of its back; it shudders, winds down and spits Block A onto the dock. The party gets **Block A**; Bobber hops over with a pouch of Buttons and a healing item. Asmara: "One block down. Two to go. Let's move."
+Build order: R1a maps, R1b quest + cutscenes, R1c boss changes. Each with playtest checks (scenes play once, accept → oil can → bridge, Defend cuts the chomp, Block A and rewards once), screenshots, then the user test.
+
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.
