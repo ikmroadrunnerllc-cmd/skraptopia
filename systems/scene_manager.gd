@@ -49,6 +49,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		for i in randi_range(1, 3):
 			group.append(load("res://data/enemies/%s.tres" % TEST_MONSTERS.pick_random()))
 		start_battle(group, "test_group")
+	elif key == KEY_F8:
+		for e in GameState.CATALOG.items:
+			GameState.give_gear(e.id, 2 if e.slot == "accessory" else 1)
 	else:
 		return
 	get_viewport().set_input_as_handled()
