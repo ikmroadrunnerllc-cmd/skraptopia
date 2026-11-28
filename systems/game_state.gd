@@ -50,6 +50,16 @@ const BOSS_DROPS := {
 }
 const STATS: Array[String] = ["max_hp", "max_mp", "attack", "defense", "speed"]
 const CATALOG: EquipmentCatalog = preload("res://data/equipment/catalog.tres")
+const PLACES := {
+	"res://Scenes/main.tscn": "Toy Box Hamlet",
+	"res://Scenes/woods/playroom_woods.tscn": "Playroom Woods",
+	"res://Scenes/road_carpet/road_carpet.tscn": "Carpet Road",
+	"res://Scenes/block_town/block_town.tscn": "Block Town",
+	"res://Scenes/castle/throne_room.tscn": "Throne Room",
+	"res://Scenes/boss_areas/fishbowl.tscn": "The Ticking Fishbowl",
+	"res://Scenes/boss_areas/kiln_yard.tscn": "The Kiln Yard",
+	"res://Scenes/boss_areas/parade_depot.tscn": "The Parade Depot",
+}
 const EQUIP_SLOTS: Array[StringName] = [&"weapon", &"head", &"body", &"feet", &"acc1", &"acc2"]
 const SET_BONUS := {
 	&"cardboard": {"text": "+5 HP", "add": {"max_hp": 5}},
@@ -88,6 +98,24 @@ var _base: Dictionary = {}
 var equipped: Dictionary = {}
 var gear_bag: Dictionary = {}
 var _gear_index: Dictionary = {}
+var play_time: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if not _locks.has(&"menu"):
+		play_time += delta
+
+
+func place_name() -> String:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return ""
+	return PLACES.get(scene.scene_file_path, scene.name.capitalize())
+
+
+func play_time_text() -> String:
+	var t := int(play_time)
+	return "%d:%02d" % [t / 3600, (t / 60) % 60]
 
 
 func _ready() -> void:
@@ -201,6 +229,7 @@ func new_game() -> void:
 	key_items.clear()
 	equipped.clear()
 	gear_bag.clear()
+	play_time = 0.0
 	buttons = 0
 	exp = 0
 	set_level(1)
@@ -233,6 +262,7 @@ func save_game(scene_path: String, at: Vector2) -> bool:
 		"inventory": inventory.duplicate(),
 		"equipped": equipped.duplicate(true),
 		"gear": gear_bag.duplicate(),
+		"play_time": play_time,
 		"key_items": Array(key_items),
 		"flags": flags.keys(),
 		"atlas": book,
@@ -275,6 +305,7 @@ func load_game() -> Dictionary:
 	pending_battle = {}
 	equipped = data.get("equipped", {}).duplicate(true)
 	gear_bag = data.get("gear", {}).duplicate()
+	play_time = data.get("play_time", 0.0)
 	set_level(data.level)
 	for id: StringName in data.hp:
 		set_member_hp(id, data.hp[id][0])
@@ -347,14 +378,9 @@ func set_level(value: int) -> void:
 
 func refresh_stats() -> void:
 	for m: CharacterData in [HERO, CASIMIR, ASMARA]:
-		var bonus: Dictionary = SET_BONUS.get(full_set(m.id), {})
+		var values := stats_with(m.id, equipped.get(m.id, {}))
 		for k in STATS.size():
-			var value: int = _base[m.id][k] + m.get(GROWTH[k]) * (level - 1)
-			for e in gear_on(m.id):
-				value += e.stats.get(STATS[k], 0)
-			value += bonus.get("add", {}).get(STATS[k], 0)
-			value = roundi(value * (1.0 + bonus.get("mult", {}).get(STATS[k], 0.0)))
-			m.set(STATS[k], value)
+			m.set(STATS[k], values[STATS[k]])
 	for id: StringName in [&"demari", &"casimir", &"asmara"]:
 		set_member_hp(id, get_hp(id))
 		set_member_mp(id, get_mp(id))
@@ -487,9 +513,22 @@ func unequip(who: StringName, slot: StringName) -> void:
 	refresh_stats()
 
 
-func gear_on(who: StringName) -> Array[EquipmentData]:
+func stats_with(who: StringName, worn: Dictionary) -> Dictionary:
+	var m := member(who)
+	var pieces := _pieces(worn)
+	var bonus: Dictionary = SET_BONUS.get(_set_of(pieces), {})
+	var out := {}
+	for k in STATS.size():
+		var value: int = _base[who][k] + m.get(GROWTH[k]) * (level - 1)
+		for e in pieces:
+			value += e.stats.get(STATS[k], 0)
+		value += bonus.get("add", {}).get(STATS[k], 0)
+		out[STATS[k]] = roundi(value * (1.0 + bonus.get("mult", {}).get(STATS[k], 0.0)))
+	return out
+
+
+func _pieces(worn: Dictionary) -> Array[EquipmentData]:
 	var out: Array[EquipmentData] = []
-	var worn: Dictionary = equipped.get(who, {})
 	for slot: StringName in EQUIP_SLOTS:
 		if worn.has(slot):
 			var e := equipment(worn[slot])
@@ -498,9 +537,17 @@ func gear_on(who: StringName) -> Array[EquipmentData]:
 	return out
 
 
+func gear_on(who: StringName) -> Array[EquipmentData]:
+	return _pieces(equipped.get(who, {}))
+
+
 func full_set(who: StringName) -> StringName:
+	return _set_of(gear_on(who))
+
+
+func _set_of(pieces: Array[EquipmentData]) -> StringName:
 	var counts := {}
-	for e in gear_on(who):
+	for e in pieces:
 		if e.set_id != &"":
 			counts[e.set_id] = counts.get(e.set_id, 0) + 1
 	for id: StringName in counts:

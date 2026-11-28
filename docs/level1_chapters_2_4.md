@@ -99,12 +99,17 @@ Built 2026-11-27 (user said yes to the spec). Parade Captain armor uses the gold
 - [x] E2.3 Icon sheet `../skraptopia_dev_tools/screenshots/e2_equipment_icons.png` (`shots_e2.gd`)
 - [ ] E2.4 The user equips gear in E3's Equip screen and says OK
 
-### Phase E3: New menu and Equip screen  (target: Dec 1)  status: todo
+### Phase E3: New menu and Equip screen  (target: Dec 1)  status: gate-check
 - JRPG main menu: party panel (face, Lv, HP/MP) left, commands right (Items, Skills, Equip, Status, Notebook, Quests, Settings, Restart), bottom bar (place, play time, Buttons). Settings toggles move into a Settings page and keep working.
 - Equip screen: slots left, choice list right, ▲/▼ stat compare before confirming, set progress "2/3", effect text.
 - Items screen with Retro Inventory slots. Keyboard and pad.
 - Full `skraptopia-game-ui` workflow (reference breakdown of 2-3 famous JRPG menus, ideas only).
 Gate E3: every page opens and works in playtest (old menu checks updated); screenshots of every page; the user tries it and says OK.
+Built 2026-11-27 (brief `docs/briefs/2026-11-27-menu-equip.md`). Equip is menu, down, down, confirm (4 presses; the menu remembers the last command, so 2 when Equip was used last). Hero switch is left/right or LB/RB (E is confirm, so not Q/E). F8 in a debug run gives one of every gear piece.
+- [x] E3.1 No errors on import or a game run
+- [x] E3.2 (475/475) Playtest: every page opens, old menu checks moved to the new numbers, Equip compare/confirm/Remove/hero switch, preview never changes real HP, play time counts, stops in the menu and is saved
+- [x] E3.3 Screenshots `../skraptopia_dev_tools/screenshots/e3_*.png` (`shots_e3.gd`)
+- [ ] E3.4 The user opens the menu, presses F8, equips gear and says OK (also covers E2.4)
 
 ### Phase E4: Shop and rewards  (target: Dec 1)  status: todo
 - Shop swords: Plain steel 80, Fine steel 200, Rose blade 600 (after `quest_skrapbook`), Jeweled sword 900 (after `blocks_recovered`). Cheap sets and accessories in the shop; stats compare in the shop.
