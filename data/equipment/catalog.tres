@@ -81,6 +81,7 @@ stats = Dictionary[String, int]({
 effect = &"drain"
 chance = 1.0
 price = 600
+unlock_flag = &"quest_skrapbook"
 icon = SubResource("AtlasTexture_3wwq7")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q51c0"]
@@ -99,6 +100,7 @@ stats = Dictionary[String, int]({
 effect = &"extra"
 chance = 0.15
 price = 900
+unlock_flag = &"blocks_recovered"
 icon = SubResource("AtlasTexture_q51c0")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ybmbu"]
