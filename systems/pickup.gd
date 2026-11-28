@@ -3,6 +3,7 @@ extends Area2D
 
 @export var flag: StringName = &""
 @export_multiline var message: String = ""
+@export var item: StringName = &""
 
 
 func _ready() -> void:
@@ -16,6 +17,8 @@ func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player") or GameState.has_flag(flag) or SceneManager.busy:
 		return
 	GameState.set_flag(flag)
+	if item != &"":
+		GameState.add_item(item)
 	hide()
 	var d := DialogueData.new()
 	d.lines.append(message)
