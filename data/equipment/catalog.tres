@@ -1,0 +1,730 @@
+[gd_resource type="Resource" script_class="EquipmentCatalog" format=3]
+
+[ext_resource type="Script" path="res://resources/equipment_data.gd" id="1_44rwj"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/hedgy_swords.png" id="2_8vaj1"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/hedgy_swordtember.png" id="3_b17p7"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/staff_01a.png" id="4_k0xj5"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/staff_02b.png" id="5_3wwq7"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/staff_03c.png" id="6_ktpht"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_01a.png" id="7_q51c0"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/armor_01a.png" id="8_5bcga"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/boots_01a.png" id="9_ybmbu"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_01b.png" id="10_jqjkj"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/armor_01b.png" id="11_65b8h"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/boots_01b.png" id="12_4m1ue"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_02c.png" id="13_rprjm"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/armor_01c.png" id="14_bffe8"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/boots_01c.png" id="15_3hn7y"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_01d.png" id="16_7vqlo"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/armor_01d.png" id="17_72t2b"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/boots_01d.png" id="18_dpeti"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_01c.png" id="19_lwc7k"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_01e.png" id="20_bujfb"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/armor_01e.png" id="21_xobsy"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/boots_01e.png" id="22_nl6a6"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_02e.png" id="23_8l2ro"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_02b.png" id="24_xc6oo"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_02a.png" id="25_bag08"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/helmet_02d.png" id="26_ro682"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/key_01a.png" id="27_njyxh"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/ring_01a.png" id="28_4c6jj"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/necklace_01a.png" id="29_twund"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/gloves_01a.png" id="30_ystkt"]
+[ext_resource type="Texture2D" path="res://assets/items/equipment/crystal_01a.png" id="31_bdfb2"]
+[ext_resource type="Script" path="res://resources/equipment_catalog.gd" id="32_1rh6x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44rwj"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(0, 128, 32, 32)
+
+[sub_resource type="Resource" id="Resource_8vaj1"]
+script = ExtResource("1_44rwj")
+id = &"plain_steel"
+display_name = "Plain Steel"
+description = "+3 ATK."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 3
+})
+price = 80
+icon = SubResource("AtlasTexture_44rwj")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b17p7"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_k0xj5"]
+script = ExtResource("1_44rwj")
+id = &"fine_steel"
+display_name = "Fine Steel"
+description = "+6 ATK."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 6
+})
+price = 200
+icon = SubResource("AtlasTexture_b17p7")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3wwq7"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="Resource" id="Resource_ktpht"]
+script = ExtResource("1_44rwj")
+id = &"rose_blade"
+display_name = "Rose Blade"
+description = "+9 ATK. Heals the wielder for a quarter of the damage."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 9
+})
+effect = &"drain"
+chance = 1.0
+price = 600
+icon = SubResource("AtlasTexture_3wwq7")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q51c0"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="Resource" id="Resource_5bcga"]
+script = ExtResource("1_44rwj")
+id = &"jeweled_sword"
+display_name = "Jeweled Sword"
+description = "+12 ATK. 15% chance to act again."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 12
+})
+effect = &"extra"
+chance = 0.15
+price = 900
+icon = SubResource("AtlasTexture_q51c0")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybmbu"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_jqjkj"]
+script = ExtResource("1_44rwj")
+id = &"ice_blade"
+display_name = "Ice Blade"
+description = "+8 ATK. 30% chance to slow the foe (no extra moves)."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 8
+})
+effect = &"slow"
+chance = 0.3
+icon = SubResource("AtlasTexture_ybmbu")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65b8h"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_4m1ue"]
+script = ExtResource("1_44rwj")
+id = &"flame_blade"
+display_name = "Flame Blade"
+description = "+8 ATK. 30% chance to burn the foe."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 8
+})
+effect = &"burn"
+chance = 0.3
+icon = SubResource("AtlasTexture_65b8h")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rprjm"]
+atlas = ExtResource("3_b17p7")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_bffe8"]
+script = ExtResource("1_44rwj")
+id = &"candy_cane_saber"
+display_name = "Candy-Cane Saber"
+description = "+7 ATK. Double damage to machine foes."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 7
+})
+effect = &"bane"
+chance = 1.0
+bane = &"machine"
+icon = SubResource("AtlasTexture_rprjm")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hn7y"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="Resource" id="Resource_7vqlo"]
+script = ExtResource("1_44rwj")
+id = &"vine_sword"
+display_name = "Vine Sword"
+description = "+9 ATK. 30% chance to poison the foe."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 9
+})
+effect = &"poison"
+chance = 0.3
+icon = SubResource("AtlasTexture_3hn7y")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72t2b"]
+atlas = ExtResource("3_b17p7")
+region = Rect2(64, 128, 32, 32)
+
+[sub_resource type="Resource" id="Resource_dpeti"]
+script = ExtResource("1_44rwj")
+id = &"lightning_sword"
+display_name = "Lightning Sword"
+description = "+11 ATK. 20% chance to act again."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 11
+})
+effect = &"extra"
+chance = 0.2
+icon = SubResource("AtlasTexture_72t2b")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwc7k"]
+atlas = ExtResource("3_b17p7")
+region = Rect2(96, 128, 32, 32)
+
+[sub_resource type="Resource" id="Resource_bujfb"]
+script = ExtResource("1_44rwj")
+id = &"lemon_slice_sword"
+display_name = "Lemon-Slice Sword"
+description = "+6 ATK. Heals the wielder for a quarter of the damage."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 6
+})
+effect = &"drain"
+chance = 1.0
+icon = SubResource("AtlasTexture_lwc7k")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xobsy"]
+atlas = ExtResource("2_8vaj1")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="Resource" id="Resource_nl6a6"]
+script = ExtResource("1_44rwj")
+id = &"feather_blade"
+display_name = "Feather Blade"
+description = "+14 ATK. The party acts first on turn 1."
+users = Array[StringName]([&"demari", &"casimir"])
+stats = Dictionary[String, int]({
+"attack": 14
+})
+effect = &"first"
+chance = 1.0
+icon = SubResource("AtlasTexture_xobsy")
+
+[sub_resource type="Resource" id="Resource_8l2ro"]
+script = ExtResource("1_44rwj")
+id = &"twig_wand"
+display_name = "Twig Wand"
+description = "+2 ATK +5 MP."
+users = Array[StringName]([&"asmara"])
+stats = Dictionary[String, int]({
+"attack": 2,
+"max_mp": 5
+})
+price = 60
+icon = ExtResource("4_k0xj5")
+
+[sub_resource type="Resource" id="Resource_xc6oo"]
+script = ExtResource("1_44rwj")
+id = &"crayon_staff"
+display_name = "Crayon Staff"
+description = "+4 ATK +10 MP."
+users = Array[StringName]([&"asmara"])
+stats = Dictionary[String, int]({
+"attack": 4,
+"max_mp": 10
+})
+price = 250
+icon = ExtResource("5_3wwq7")
+
+[sub_resource type="Resource" id="Resource_bag08"]
+script = ExtResource("1_44rwj")
+id = &"star_scepter"
+display_name = "Star Scepter"
+description = "+6 ATK +15 MP."
+users = Array[StringName]([&"asmara"])
+stats = Dictionary[String, int]({
+"attack": 6,
+"max_mp": 15
+})
+icon = ExtResource("6_ktpht")
+
+[sub_resource type="Resource" id="Resource_ro682"]
+script = ExtResource("1_44rwj")
+id = &"cardboard_head"
+display_name = "Cardboard Helm"
+description = "+1 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 1
+})
+set_id = &"cardboard"
+price = 30
+icon = ExtResource("7_q51c0")
+
+[sub_resource type="Resource" id="Resource_njyxh"]
+script = ExtResource("1_44rwj")
+id = &"cardboard_body"
+display_name = "Cardboard Armor"
+description = "+1 DEF +3 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 1,
+"max_hp": 3
+})
+set_id = &"cardboard"
+price = 30
+icon = ExtResource("8_5bcga")
+
+[sub_resource type="Resource" id="Resource_4c6jj"]
+script = ExtResource("1_44rwj")
+id = &"cardboard_feet"
+display_name = "Cardboard Boots"
+description = "+1 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 1
+})
+set_id = &"cardboard"
+price = 30
+icon = ExtResource("9_ybmbu")
+
+[sub_resource type="Resource" id="Resource_twund"]
+script = ExtResource("1_44rwj")
+id = &"tin_soldier_head"
+display_name = "Tin Soldier Helm"
+description = "+2 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 2
+})
+set_id = &"tin_soldier"
+price = 70
+icon = ExtResource("10_jqjkj")
+
+[sub_resource type="Resource" id="Resource_ystkt"]
+script = ExtResource("1_44rwj")
+id = &"tin_soldier_body"
+display_name = "Tin Soldier Armor"
+description = "+2 DEF +6 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 2,
+"max_hp": 6
+})
+set_id = &"tin_soldier"
+price = 70
+icon = ExtResource("11_65b8h")
+
+[sub_resource type="Resource" id="Resource_bdfb2"]
+script = ExtResource("1_44rwj")
+id = &"tin_soldier_feet"
+display_name = "Tin Soldier Boots"
+description = "+2 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 2
+})
+set_id = &"tin_soldier"
+price = 70
+icon = ExtResource("12_4m1ue")
+
+[sub_resource type="Resource" id="Resource_1rh6x"]
+script = ExtResource("1_44rwj")
+id = &"felt_wizard_head"
+display_name = "Felt Wizard Helm"
+description = "+1 DEF +3 MP."
+slot = "head"
+users = Array[StringName]([&"asmara"])
+stats = Dictionary[String, int]({
+"defense": 1,
+"max_mp": 3
+})
+set_id = &"felt_wizard"
+price = 90
+icon = ExtResource("13_rprjm")
+tint = Color(0.85, 0.6, 1, 1)
+
+[sub_resource type="Resource" id="Resource_r1jaa"]
+script = ExtResource("1_44rwj")
+id = &"felt_wizard_body"
+display_name = "Felt Wizard Armor"
+description = "+1 DEF +3 HP +3 MP."
+slot = "body"
+users = Array[StringName]([&"asmara"])
+stats = Dictionary[String, int]({
+"defense": 1,
+"max_hp": 3,
+"max_mp": 3
+})
+set_id = &"felt_wizard"
+price = 90
+icon = ExtResource("14_bffe8")
+tint = Color(0.85, 0.6, 1, 1)
+
+[sub_resource type="Resource" id="Resource_4048c"]
+script = ExtResource("1_44rwj")
+id = &"felt_wizard_feet"
+display_name = "Felt Wizard Boots"
+description = "+1 DEF +3 MP."
+slot = "feet"
+users = Array[StringName]([&"asmara"])
+stats = Dictionary[String, int]({
+"defense": 1,
+"max_mp": 3
+})
+set_id = &"felt_wizard"
+price = 90
+icon = ExtResource("15_3hn7y")
+tint = Color(0.85, 0.6, 1, 1)
+
+[sub_resource type="Resource" id="Resource_8s0vi"]
+script = ExtResource("1_44rwj")
+id = &"bottle_cap_head"
+display_name = "Bottle-Cap Helm"
+description = "+2 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 2
+})
+set_id = &"bottle_cap"
+price = 110
+icon = ExtResource("16_7vqlo")
+
+[sub_resource type="Resource" id="Resource_tah83"]
+script = ExtResource("1_44rwj")
+id = &"bottle_cap_body"
+display_name = "Bottle-Cap Armor"
+description = "+2 DEF +6 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 2,
+"max_hp": 6
+})
+set_id = &"bottle_cap"
+price = 110
+icon = ExtResource("17_72t2b")
+
+[sub_resource type="Resource" id="Resource_b3saw"]
+script = ExtResource("1_44rwj")
+id = &"bottle_cap_feet"
+display_name = "Bottle-Cap Boots"
+description = "+2 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 2
+})
+set_id = &"bottle_cap"
+price = 110
+icon = ExtResource("18_dpeti")
+
+[sub_resource type="Resource" id="Resource_42kmb"]
+script = ExtResource("1_44rwj")
+id = &"fishbowl_diver_head"
+display_name = "Fishbowl Diver Helm"
+description = "+2 DEF +1 SPD."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 2,
+"speed": 1
+})
+set_id = &"fishbowl_diver"
+icon = ExtResource("19_lwc7k")
+
+[sub_resource type="Resource" id="Resource_fe770"]
+script = ExtResource("1_44rwj")
+id = &"fishbowl_diver_body"
+display_name = "Fishbowl Diver Armor"
+description = "+2 DEF +6 HP +1 SPD."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 2,
+"max_hp": 6,
+"speed": 1
+})
+set_id = &"fishbowl_diver"
+icon = ExtResource("14_bffe8")
+
+[sub_resource type="Resource" id="Resource_supaw"]
+script = ExtResource("1_44rwj")
+id = &"fishbowl_diver_feet"
+display_name = "Fishbowl Diver Boots"
+description = "+2 DEF +1 SPD."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 2,
+"speed": 1
+})
+set_id = &"fishbowl_diver"
+icon = ExtResource("15_3hn7y")
+
+[sub_resource type="Resource" id="Resource_7a1fj"]
+script = ExtResource("1_44rwj")
+id = &"kiln_fired_clay_head"
+display_name = "Kiln-Fired Clay Helm"
+description = "+3 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 3
+})
+set_id = &"kiln_fired_clay"
+icon = ExtResource("20_bujfb")
+
+[sub_resource type="Resource" id="Resource_w1dup"]
+script = ExtResource("1_44rwj")
+id = &"kiln_fired_clay_body"
+display_name = "Kiln-Fired Clay Armor"
+description = "+3 DEF +9 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 3,
+"max_hp": 9
+})
+set_id = &"kiln_fired_clay"
+icon = ExtResource("21_xobsy")
+
+[sub_resource type="Resource" id="Resource_rvyvc"]
+script = ExtResource("1_44rwj")
+id = &"kiln_fired_clay_feet"
+display_name = "Kiln-Fired Clay Boots"
+description = "+3 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 3
+})
+set_id = &"kiln_fired_clay"
+icon = ExtResource("22_nl6a6")
+
+[sub_resource type="Resource" id="Resource_i3su1"]
+script = ExtResource("1_44rwj")
+id = &"parade_captain_head"
+display_name = "Parade Captain Helm"
+description = "+3 DEF +1 ATK."
+slot = "head"
+stats = Dictionary[String, int]({
+"attack": 1,
+"defense": 3
+})
+set_id = &"parade_captain"
+icon = ExtResource("23_8l2ro")
+tint = Color(1, 0.7, 0.5, 1)
+
+[sub_resource type="Resource" id="Resource_bvkr6"]
+script = ExtResource("1_44rwj")
+id = &"parade_captain_body"
+display_name = "Parade Captain Armor"
+description = "+3 DEF +9 HP +1 ATK."
+slot = "body"
+stats = Dictionary[String, int]({
+"attack": 1,
+"defense": 3,
+"max_hp": 9
+})
+set_id = &"parade_captain"
+icon = ExtResource("17_72t2b")
+tint = Color(1, 0.7, 0.5, 1)
+
+[sub_resource type="Resource" id="Resource_rqnve"]
+script = ExtResource("1_44rwj")
+id = &"parade_captain_feet"
+display_name = "Parade Captain Boots"
+description = "+3 DEF +1 ATK."
+slot = "feet"
+stats = Dictionary[String, int]({
+"attack": 1,
+"defense": 3
+})
+set_id = &"parade_captain"
+icon = ExtResource("18_dpeti")
+tint = Color(1, 0.7, 0.5, 1)
+
+[sub_resource type="Resource" id="Resource_6emba"]
+script = ExtResource("1_44rwj")
+id = &"royal_guard_head"
+display_name = "Royal Guard Helm"
+description = "+4 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 4
+})
+set_id = &"royal_guard"
+icon = ExtResource("24_xc6oo")
+tint = Color(1, 0.95, 0.7, 1)
+
+[sub_resource type="Resource" id="Resource_odqnr"]
+script = ExtResource("1_44rwj")
+id = &"royal_guard_body"
+display_name = "Royal Guard Armor"
+description = "+4 DEF +12 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 4,
+"max_hp": 12
+})
+set_id = &"royal_guard"
+icon = ExtResource("11_65b8h")
+tint = Color(1, 0.95, 0.7, 1)
+
+[sub_resource type="Resource" id="Resource_qpebp"]
+script = ExtResource("1_44rwj")
+id = &"royal_guard_feet"
+display_name = "Royal Guard Boots"
+description = "+4 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 4
+})
+set_id = &"royal_guard"
+icon = ExtResource("12_4m1ue")
+tint = Color(1, 0.95, 0.7, 1)
+
+[sub_resource type="Resource" id="Resource_mt5v0"]
+script = ExtResource("1_44rwj")
+id = &"bounty_hunter_head"
+display_name = "Bounty Hunter Helm"
+description = "+3 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 3
+})
+set_id = &"bounty_hunter"
+icon = ExtResource("25_bag08")
+tint = Color(0.75, 0.7, 0.65, 1)
+
+[sub_resource type="Resource" id="Resource_rc828"]
+script = ExtResource("1_44rwj")
+id = &"bounty_hunter_body"
+display_name = "Bounty Hunter Armor"
+description = "+3 DEF +9 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 3,
+"max_hp": 9
+})
+set_id = &"bounty_hunter"
+icon = ExtResource("8_5bcga")
+tint = Color(0.75, 0.7, 0.65, 1)
+
+[sub_resource type="Resource" id="Resource_rq4pg"]
+script = ExtResource("1_44rwj")
+id = &"bounty_hunter_feet"
+display_name = "Bounty Hunter Boots"
+description = "+3 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 3
+})
+set_id = &"bounty_hunter"
+icon = ExtResource("9_ybmbu")
+tint = Color(0.75, 0.7, 0.65, 1)
+
+[sub_resource type="Resource" id="Resource_xd8sf"]
+script = ExtResource("1_44rwj")
+id = &"dragon_scale_head"
+display_name = "Dragon-Scale Helm"
+description = "+5 DEF."
+slot = "head"
+stats = Dictionary[String, int]({
+"defense": 5
+})
+set_id = &"dragon_scale"
+icon = ExtResource("26_ro682")
+tint = Color(0.6, 1, 0.6, 1)
+
+[sub_resource type="Resource" id="Resource_1pr6x"]
+script = ExtResource("1_44rwj")
+id = &"dragon_scale_body"
+display_name = "Dragon-Scale Armor"
+description = "+5 DEF +15 HP."
+slot = "body"
+stats = Dictionary[String, int]({
+"defense": 5,
+"max_hp": 15
+})
+set_id = &"dragon_scale"
+icon = ExtResource("17_72t2b")
+tint = Color(0.6, 1, 0.6, 1)
+
+[sub_resource type="Resource" id="Resource_p5xef"]
+script = ExtResource("1_44rwj")
+id = &"dragon_scale_feet"
+display_name = "Dragon-Scale Boots"
+description = "+5 DEF."
+slot = "feet"
+stats = Dictionary[String, int]({
+"defense": 5
+})
+set_id = &"dragon_scale"
+icon = ExtResource("18_dpeti")
+tint = Color(0.6, 1, 0.6, 1)
+
+[sub_resource type="Resource" id="Resource_q2keh"]
+script = ExtResource("1_44rwj")
+id = &"wind_up_key"
+display_name = "Wind-Up Key"
+description = "+2 SPD."
+slot = "accessory"
+stats = Dictionary[String, int]({
+"speed": 2
+})
+price = 150
+icon = ExtResource("27_njyxh")
+
+[sub_resource type="Resource" id="Resource_mix1g"]
+script = ExtResource("1_44rwj")
+id = &"lucky_button_ring"
+display_name = "Lucky Button Ring"
+description = "+10% Buttons from battles."
+slot = "accessory"
+effect = &"buttons"
+chance = 0.1
+price = 200
+icon = ExtResource("28_4c6jj")
+
+[sub_resource type="Resource" id="Resource_asth7"]
+script = ExtResource("1_44rwj")
+id = &"antidote_necklace"
+display_name = "Antidote Necklace"
+description = "Heals 3 HP every round."
+slot = "accessory"
+effect = &"regen"
+chance = 3.0
+price = 180
+icon = ExtResource("29_twund")
+
+[sub_resource type="Resource" id="Resource_f17wk"]
+script = ExtResource("1_44rwj")
+id = &"sticky_gloves"
+display_name = "Sticky Gloves"
+description = "+20% steal chance."
+slot = "accessory"
+effect = &"steal"
+chance = 0.2
+price = 160
+icon = ExtResource("30_ystkt")
+
+[sub_resource type="Resource" id="Resource_u6tu6"]
+script = ExtResource("1_44rwj")
+id = &"spare_battery"
+display_name = "Spare Battery"
+description = "+5 MP."
+slot = "accessory"
+stats = Dictionary[String, int]({
+"max_mp": 5
+})
+price = 120
+icon = ExtResource("31_bdfb2")
+
+[resource]
+script = ExtResource("32_1rh6x")
+items = Array[ExtResource("1_44rwj")]([SubResource("Resource_8vaj1"), SubResource("Resource_k0xj5"), SubResource("Resource_ktpht"), SubResource("Resource_5bcga"), SubResource("Resource_jqjkj"), SubResource("Resource_4m1ue"), SubResource("Resource_bffe8"), SubResource("Resource_7vqlo"), SubResource("Resource_dpeti"), SubResource("Resource_bujfb"), SubResource("Resource_nl6a6"), SubResource("Resource_8l2ro"), SubResource("Resource_xc6oo"), SubResource("Resource_bag08"), SubResource("Resource_ro682"), SubResource("Resource_njyxh"), SubResource("Resource_4c6jj"), SubResource("Resource_twund"), SubResource("Resource_ystkt"), SubResource("Resource_bdfb2"), SubResource("Resource_1rh6x"), SubResource("Resource_r1jaa"), SubResource("Resource_4048c"), SubResource("Resource_8s0vi"), SubResource("Resource_tah83"), SubResource("Resource_b3saw"), SubResource("Resource_42kmb"), SubResource("Resource_fe770"), SubResource("Resource_supaw"), SubResource("Resource_7a1fj"), SubResource("Resource_w1dup"), SubResource("Resource_rvyvc"), SubResource("Resource_i3su1"), SubResource("Resource_bvkr6"), SubResource("Resource_rqnve"), SubResource("Resource_6emba"), SubResource("Resource_odqnr"), SubResource("Resource_qpebp"), SubResource("Resource_mt5v0"), SubResource("Resource_rc828"), SubResource("Resource_rq4pg"), SubResource("Resource_xd8sf"), SubResource("Resource_1pr6x"), SubResource("Resource_p5xef"), SubResource("Resource_q2keh"), SubResource("Resource_mix1g"), SubResource("Resource_asth7"), SubResource("Resource_f17wk"), SubResource("Resource_u6tu6")])

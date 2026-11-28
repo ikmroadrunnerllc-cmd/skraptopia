@@ -42,6 +42,7 @@ conditions = Array[ExtResource("ai_cond")]([SubResource("AICondition_1_0"), SubR
 
 [resource]
 script = ExtResource("2_script")
+family = &"boss"
 id = &"iron_jaws"
 display_name = "Iron Jaws"
 frames = ExtResource("1_frames")

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_pjlhj")
+family = &"boss"
 id = &"zephyrion"
 display_name = "Zephyrion"
 frames = ExtResource("1_seewk")
