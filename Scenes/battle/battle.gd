@@ -1120,7 +1120,7 @@ func _open_doodle() -> void:
 	get_viewport().gui_release_focus()
 	_page = DoodlePage.new()
 	add_child(_page)
-	_page.setup(skills, GameState.get_mp(actor))
+	_page.setup(skills, GameState.get_mp(actor), 1 if GameState.full_set(actor) == &"felt_wizard" else 0)
 	_message.text = "Draw a skill! (Esc: back)"
 	while true:
 		var r: Dictionary = await _page.finished
