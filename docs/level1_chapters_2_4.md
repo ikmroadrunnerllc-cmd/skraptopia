@@ -135,7 +135,7 @@ Story lines below are **drafts waiting on the user's OK**.
 - `Scenes/junk_lair/` built by `../skraptopia_dev_tools/build_lair.gd`, 5 rooms (40x24 tiles each):
   - **Scrap Path**: arrive from the trapdoor; three bands (fishbowl blue, kiln orange, parade cream) with bushes of all 6 boss-area enemies; shrine.
   - **Block Hub**: sockets A, B, C. Setting a block (key items `block_a/b/c`) opens that wing's door. A fourth door (D) opens when all 3 wings are done.
-  - **Wings A/B/C**: one ice room each (A water ice, B cracked kiln tiles, C parade arrow tiles): slide the block onto the plate to open the reward room. Chests: A Vine Sword + Bounty Hunter set, B Lightning Sword + Dragon-Scale set, C Star Scepter.
+  - **Wings A/B/C**: one ice room each, getting harder (fewest pushes: A 3, B 5, C 7; final room 10; user OK 2026-11-28; boss order stays free) (A water ice, B cracked kiln tiles, C parade arrow tiles): slide the block onto the plate to open the reward room. Chests: A Vine Sword + Bounty Hunter set, B Lightning Sword + Dragon-Scale set, C Star Scepter.
   - **Final room**: slide blocks A, B, C, D into A-B-C-D order on ice to open Zephyrion's den.
 - Every ice room was designed with a breadth-first solver and the playtest plays each solution in the game.
 - Built early so the lair can be reached: a plain tavern room (`tavern.tscn`, no cutscene yet) behind Block Town's tavern door, with the trapdoor behind the bar. Sockets read the block and give it back (it pops back out), so the blocks are free for the final room.
