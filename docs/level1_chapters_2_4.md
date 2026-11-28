@@ -145,9 +145,14 @@ Gate C4a:
 - [x] C4a.3 Screenshots `../skraptopia_dev_tools/screenshots/c4a_*.png` (`shots_c4a.gd`)
 - [ ] C4a.4 The user plays through the lair and says OK
 
-### Phase C4b: Tavern scene and trapdoor  (target: Dec 3)
+### Phase C4b: Tavern scene and trapdoor  (target: Dec 3)  status: gate-check
 - `Scenes/junk_lair/tavern.tscn`: Block Town's tavern door (after `tavern_open`) leads inside. Cutscene once (flag `tavern_seen`): the thief (in a guard uniform, placeholder CamouflageGreen) hands the SkrapBook to Zephyrion, Zephyrion causes a scene, the thief escapes and drops the needle badge (key item `needle_badge`), Zephyrion drops through a trapdoor. The trapdoor leads to the Scrap Path.
-Gate C4b: no errors; playtest (door opens only after `tavern_open`, cutscene once, badge given, trapdoor works); screenshot; user test.
+Built 2026-11-28 (user OK'd the story drafts). `Scenes/junk_lair/tavern_scene.gd` (thief and Zephyrion are sprites made in code, Table4 is flipped), `systems/story_once.gd` for the hub's first-visit talk, key item `needle_badge` (Stamp icon placeholder).
+Gate C4b:
+- [x] C4b.1 No errors on import or a game run
+- [x] C4b.2 (521/521) Playtest: the scene starts on the first visit, ends with the badge and the player free, plays only once; the hub talk plays once
+- [x] C4b.3 Screenshots `../skraptopia_dev_tools/screenshots/c4b_*.png` (`shots_c4b.gd`)
+- [ ] C4b.4 The user watches the tavern scene and says OK
 
 ### Phase C4c: Zephyrion, the SkrapBook, knighting, ending  (target: Dec 4-5)
 - **Den**: Zephyrion talks (his side of the story), boss fight. After the win: last line, he crumbles into dirt, the notebook pages fly into the SkrapBook (flag `skrapbook_recovered`, Feather Blade reward), the SkrapBook quest completes.
@@ -158,7 +163,7 @@ Gate C4c:
 - [ ] C4c.3 Screenshots: tavern, den, knighting, ending
 - [ ] C4c.4 The user played Level 1 start to finish and said OK
 
-### Chapter 4 story drafts (waiting on the user's OK)
+### Chapter 4 story (user OK 2026-11-28)
 **Tavern** (Demari, Casimir, Asmara walk in; the room goes quiet):
 - "": A palace guard sits in the corner booth, sliding a book across the table.
 - Casimir: That's no guard. That uniform is missing a sleeve!
