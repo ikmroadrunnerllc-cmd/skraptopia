@@ -226,6 +226,20 @@ Gate P1:
 - [x] P1.3 Screenshots `../skraptopia_dev_tools/screenshots/c4a_*.png` show the new look
 - [ ] P1.4 The user walks through the lair and says it looks OK
 
+### Phase H1: Toy Box Hamlet errand  (target: Dec 4)  status: gate-check
+Goal: the quiet side village has its own small errand that gives the Lemon-Slice Sword (user OK 2026-11-28).
+Needs: nothing (side content).
+Builds:
+- `data/npcs/lemonade_kid.tres` (Child sprite) and `data/quests/lemonade_stand.tres`: find 3 lemon slices (flags `lemon_slice_1..3`), completion flag `lemonade_done`.
+- `Scenes/main.tscn` (text splice, uid kept): the Lemonade Kid and a stand sign on the top road, 3 sparkling lemon slices (by the pond, below the mossy house, by the frog statue).
+- `assets/items/hamlet/lemon_slice.png` (16x16, drawn for the game).
+- `systems/game_state.gd` FLAG_GEAR: `lemonade_done` gives the Lemon-Slice Sword.
+Gate H1:
+- [x] H1.1 No errors on import or a game run
+- [x] H1.2 (538/538) Playtest: the kid gives the quest, 3 slices make it ready, finishing it gives the Lemon-Slice Sword once
+- [x] H1.3 Screenshot of the hamlet with the kid and a slice
+- [ ] H1.4 The user does the errand and says OK
+
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.

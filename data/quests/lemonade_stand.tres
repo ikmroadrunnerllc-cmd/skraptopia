@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_lemon"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_lemon"]
+
+[sub_resource type="Resource" id="Resource_accept"]
+script = ExtResource("1_lemon")
+lines = Array[String](["Yay! One by the pond, one by the old mossy house, one down by the frog statue. I think!"])
+
+[sub_resource type="Resource" id="Resource_active"]
+script = ExtResource("1_lemon")
+lines = Array[String](["Did you check the pond? And the mossy house? And the frog statue?"])
+
+[sub_resource type="Resource" id="Resource_done"]
+script = ExtResource("1_lemon")
+lines = Array[String](["Lemonade! One Button a cup! ...You get yours free, forever."])
+
+[sub_resource type="Resource" id="Resource_declined"]
+script = ExtResource("1_lemon")
+lines = Array[String](["Okay... the lemonade stand is closed until further notice."])
+
+[sub_resource type="Resource" id="Resource_offer"]
+script = ExtResource("1_lemon")
+lines = Array[String](["My lemonade stand is ruined! A gust of wind blew my lemon slices all over the hamlet.", "I need 3 slices to open again. Will you find them?"])
+choices = Array[String](["I'll do it.", "Not right now."])
+
+[sub_resource type="Resource" id="Resource_ready"]
+script = ExtResource("1_lemon")
+lines = Array[String](["All three! Squeeze, squeeze, squeeze...", "Here, take this. My big sister made it at camp. It's a sword. It's also a lemon."])
+
+[resource]
+script = ExtResource("2_lemon")
+id = &"lemonade_stand"
+title = "Lemonade Stand"
+description = "Find the Lemonade Kid's 3 lemon slices around the Toy Box Hamlet."
+required_count = 3
+required_flags = Array[StringName]([&"lemon_slice_1", &"lemon_slice_2", &"lemon_slice_3"])
+completion_flag = &"lemonade_done"
+reward_exp = 30
+offer_dialogue = SubResource("Resource_offer")
+accepted_dialogue = SubResource("Resource_accept")
+declined_dialogue = SubResource("Resource_declined")
+active_dialogue = SubResource("Resource_active")
+ready_dialogue = SubResource("Resource_ready")
+completed_dialogue = SubResource("Resource_done")
