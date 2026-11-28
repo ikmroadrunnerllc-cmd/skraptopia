@@ -111,11 +111,16 @@ Built 2026-11-27 (brief `docs/briefs/2026-11-27-menu-equip.md`). Equip is menu, 
 - [x] E3.3 Screenshots `../skraptopia_dev_tools/screenshots/e3_*.png` (`shots_e3.gd`)
 - [ ] E3.4 The user opens the menu, presses F8, equips gear and says OK (also covers E2.4)
 
-### Phase E4: Shop and rewards  (target: Dec 1)  status: todo
+### Phase E4: Shop and rewards  (target: Dec 1)  status: gate-check
 - Shop swords: Plain steel 80, Fine steel 200, Rose blade 600 (after `quest_skrapbook`), Jeweled sword 900 (after `blocks_recovered`). Cheap sets and accessories in the shop; stats compare in the shop.
 - Quest-only swords: Ice blade (Iron Jaws quest), Flame blade (Kilnoxx quest), Candy-cane saber (CrackJack quest), Vine sword (all bounties), Lightning sword (Arena Gold), Lemon-slice sword (secret errand), Feather blade (beat Zephyrion).
 - Quest sets: Fishbowl/Kiln/Parade from the 3 boss quests, Royal Guard for finishing Chapter 3.
 Gate E4: buy, locked until the flag, each quest reward arrives.
+Built 2026-11-28: every merchant sells the catalog gear that has a price (swords, staffs, Cardboard/Tin Soldier/Felt Wizard/Bottle-Cap pieces, accessories) under the items, with a stat line for each hero who can use the piece. Rose Blade shows after `quest_skrapbook`, Jeweled Sword after `blocks_recovered`. Rewards are given once when a flag is first set: `rocks_raised` Ice Blade + Fishbowl Diver set, `kiln_cooled` Flame Blade + Kiln-Fired Clay set, `platform_open` Candy-Cane Saber + Parade Captain set, `tavern_open` (end of Chapter 3) Royal Guard set, with a "Reward:" note. Feather Blade comes with Chapter 4 (beat Zephyrion); Lemon-Slice Sword waits for a secret errand; Vine, Lightning, Star Scepter, Bounty Hunter and Dragon-Scale go into the junk lair chests (Ch4).
+- [x] E4.1 No errors on import or a game run
+- [x] E4.2 (494/494) Playtest: what's for sale, locked swords hidden and refused until their flag, not enough Buttons, buying from the shop screen, per-hero compare, each quest reward once, no repeat after loading
+- [x] E4.3 Screenshots `../skraptopia_dev_tools/screenshots/e4_*.png` (`shots_e4.gd`)
+- [ ] E4.4 The user buys a sword and armor at the Block Town merchant and says OK
 
 ### Phase A1: Toy Arena + bounty board  (target: Dec 4-5, only if on time)
 Rounds of fights for Bronze/Silver/Gold ranks; bounty notes ("defeat 3 Mecha Orcs"). Rewards: Bounty Hunter set, Dragon-Scale set, Vine and Lightning swords (move them into Ch4/hamlet if the Arena is cut).

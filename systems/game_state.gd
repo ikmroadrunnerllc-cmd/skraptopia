@@ -3,6 +3,7 @@ extends Node
 signal stats_changed
 signal enemy_defeated(enemy_id: StringName)
 signal flag_set(id: StringName)
+signal gear_received(names: Array[String])
 
 const HERO: CharacterData = preload("res://data/characters/hero.tres")
 const CASIMIR: CharacterData = preload("res://data/characters/casimir.tres")
@@ -50,6 +51,12 @@ const BOSS_DROPS := {
 }
 const STATS: Array[String] = ["max_hp", "max_mp", "attack", "defense", "speed"]
 const CATALOG: EquipmentCatalog = preload("res://data/equipment/catalog.tres")
+const FLAG_GEAR := {
+	&"rocks_raised": [&"ice_blade", &"fishbowl_diver_head", &"fishbowl_diver_body", &"fishbowl_diver_feet"],
+	&"kiln_cooled": [&"flame_blade", &"kiln_fired_clay_head", &"kiln_fired_clay_body", &"kiln_fired_clay_feet"],
+	&"platform_open": [&"candy_cane_saber", &"parade_captain_head", &"parade_captain_body", &"parade_captain_feet"],
+	&"tavern_open": [&"royal_guard_head", &"royal_guard_body", &"royal_guard_feet"],
+}
 const PLACES := {
 	"res://Scenes/main.tscn": "Toy Box Hamlet",
 	"res://Scenes/woods/playroom_woods.tscn": "Playroom Woods",
@@ -320,6 +327,15 @@ func set_flag(id: StringName) -> void:
 		return
 	flags[id] = true
 	flag_set.emit(id)
+	if FLAG_GEAR.has(id):
+		var names: Array[String] = []
+		for g: StringName in FLAG_GEAR[id]:
+			give_gear(g)
+			var e := equipment(g)
+			var label := e.display_name if e.set_id == &"" else e.display_name.rsplit(" ", true, 1)[0] + " set"
+			if label not in names:
+				names.append(label)
+		gear_received.emit(names)
 
 
 func has_flag(id: StringName) -> bool:
@@ -478,6 +494,23 @@ func equipment(id: StringName) -> EquipmentData:
 		for e in CATALOG.items:
 			_gear_index[e.id] = e
 	return _gear_index.get(id)
+
+
+func gear_for_sale() -> Array[EquipmentData]:
+	var out: Array[EquipmentData] = []
+	for e in CATALOG.items:
+		if e.price > 0 and (e.unlock_flag == &"" or has_flag(e.unlock_flag)):
+			out.append(e)
+	return out
+
+
+func buy_gear(id: StringName) -> bool:
+	var e := equipment(id)
+	if e == null or e.price <= 0 or buttons < e.price or (e.unlock_flag != &"" and not has_flag(e.unlock_flag)):
+		return false
+	add_buttons(-e.price)
+	give_gear(id)
+	return true
 
 
 func slot_kind(slot: StringName) -> String:
