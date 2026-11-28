@@ -62,6 +62,7 @@ const FLAG_GEAR := {
 	&"chest_wing_b": [&"lightning_sword", &"dragon_scale_head", &"dragon_scale_body", &"dragon_scale_feet"],
 	&"chest_wing_c": [&"star_scepter"],
 	&"skrapbook_recovered": [&"feather_blade"],
+	&"lemonade_done": [&"lemon_slice_sword"],
 }
 const PLACES := {
 	"res://Scenes/main.tscn": "Toy Box Hamlet",

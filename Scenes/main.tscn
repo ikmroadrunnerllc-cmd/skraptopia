@@ -6,9 +6,21 @@
 [ext_resource type="Resource" uid="uid://cfdrkpo62j652" path="res://data/npcs/elder.tres" id="6_d1ilt"]
 [ext_resource type="Resource" uid="uid://kq1d8hefmxy8" path="res://data/npcs/merchant.tres" id="7_6iyac"]
 [ext_resource type="Script" uid="uid://wadhtgdbdvic" path="res://systems/scene_exit.gd" id="8_fdnlq"]
+[ext_resource type="Resource" path="res://data/npcs/lemonade_kid.tres" id="20_lemon"]
+[ext_resource type="Script" path="res://systems/pickup.gd" id="21_lemon"]
+[ext_resource type="Texture2D" path="res://assets/items/hamlet/lemon_slice.png" id="22_lemon"]
+[ext_resource type="PackedScene" path="res://npcs/signpost.tscn" id="23_lemon"]
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="24_lemon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jkdf5"]
 size = Vector2(112, 8)
+
+[sub_resource type="Resource" id="Resource_standsign"]
+script = ExtResource("24_lemon")
+lines = Array[String](["LEMONADE - 1 Button. (Closed: out of lemons.)"])
+
+[sub_resource type="CircleShape2D" id="Lemon_circle"]
+radius = 8.0
 
 [node name="Main" type="Node2D" unique_id=2044780576]
 y_sort_enabled = true
@@ -42,3 +54,77 @@ position = Vector2(244, 172)
 
 [node name="FromField" type="Marker2D" parent="." unique_id=1929619114 groups=["spawn"]]
 position = Vector2(248, 280)
+
+[node name="LemonadeKid" parent="." instance=ExtResource("4_ynf5e")]
+position = Vector2(296, 126)
+data = ExtResource("20_lemon")
+
+[node name="LemonadeSign" parent="." instance=ExtResource("23_lemon")]
+position = Vector2(272, 130)
+message = SubResource("Resource_standsign")
+
+[node name="LemonSlice1" type="Area2D" parent="."]
+position = Vector2(394, 156)
+collision_layer = 0
+script = ExtResource("21_lemon")
+flag = &"lemon_slice_1"
+message = "You found a lemon slice!"
+
+[node name="Sprite2D" type="Sprite2D" parent="LemonSlice1"]
+texture = ExtResource("22_lemon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LemonSlice1"]
+shape = SubResource("Lemon_circle")
+
+[node name="Sparkle" type="CPUParticles2D" parent="LemonSlice1"]
+amount = 6
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector2(0, -12)
+scale_amount_max = 2.0
+color = Color(1, 0.95, 0.5, 1)
+
+[node name="LemonSlice2" type="Area2D" parent="."]
+position = Vector2(76, 244)
+collision_layer = 0
+script = ExtResource("21_lemon")
+flag = &"lemon_slice_2"
+message = "You found a lemon slice!"
+
+[node name="Sprite2D" type="Sprite2D" parent="LemonSlice2"]
+texture = ExtResource("22_lemon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LemonSlice2"]
+shape = SubResource("Lemon_circle")
+
+[node name="Sparkle" type="CPUParticles2D" parent="LemonSlice2"]
+amount = 6
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector2(0, -12)
+scale_amount_max = 2.0
+color = Color(1, 0.95, 0.5, 1)
+
+[node name="LemonSlice3" type="Area2D" parent="."]
+position = Vector2(188, 258)
+collision_layer = 0
+script = ExtResource("21_lemon")
+flag = &"lemon_slice_3"
+message = "You found a lemon slice!"
+
+[node name="Sprite2D" type="Sprite2D" parent="LemonSlice3"]
+texture = ExtResource("22_lemon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LemonSlice3"]
+shape = SubResource("Lemon_circle")
+
+[node name="Sparkle" type="CPUParticles2D" parent="LemonSlice3"]
+amount = 6
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector2(0, -12)
+scale_amount_max = 2.0
+color = Color(1, 0.95, 0.5, 1)
