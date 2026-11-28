@@ -53,6 +53,15 @@ const REVEAL := [
 	["", "Asmara", "Exactly. Now go!"],
 	["", "", "New quest: The Three Blocks."],
 ]
+const KNIGHTING := [
+	["Asmara", "Kneel, Demari."],
+	["Asmara", "For returning the SkrapBook, I name you my personal knight, Knight of the Toy Box Kingdom."],
+	["Asmara", "(The one person who can use the SkrapBook... I'll keep you close.)"],
+	["Asmara", "As promised: a royal pass. The border to the Paper Kingdom will open for you."],
+	["Asmara", "Casimir, go with them. Keep my knight in one piece."],
+	["Casimir", "Polished and ready, Your Highness!"],
+]
+const ENDING := "res://ui/title/ending.tscn"
 const BOSS_SPOTS: Array[Vector2] = [Vector2(-70, 50), Vector2(0, 62), Vector2(70, 50)]
 
 @export var asmara_path: NodePath
@@ -63,6 +72,15 @@ const BOSS_SPOTS: Array[Vector2] = [Vector2(-70, 50), Vector2(0, 62), Vector2(70
 
 
 func _ready() -> void:
+	if GameState.has_flag(&"skrapbook_recovered") and not GameState.has_flag(&"knighted"):
+		var g := get_node_or_null(guard_path)
+		if g:
+			g.queue_free()
+		var a := get_node_or_null(asmara_path) as Node2D
+		if a:
+			a.position = throne_spot
+		_knight.call_deferred()
+		return
 	if GameState.has_flag(&"quest_skrapbook"):
 		for p: NodePath in [asmara_path, guard_path]:
 			var n := get_node_or_null(p)
@@ -106,6 +124,17 @@ func _play() -> void:
 		await _walk(asmara, door_spot, 0.8)
 		asmara.queue_free()
 	GameState.unlock(&"cutscene")
+
+
+func _knight() -> void:
+	while SceneManager.busy:
+		await get_tree().process_frame
+	GameState.lock(&"cutscene")
+	for line in KNIGHTING:
+		await _say(line[0], line[1])
+	GameState.set_flag(&"knighted")
+	GameState.unlock(&"cutscene")
+	SceneManager.change_to(ENDING)
 
 
 ## The shadow (Zephyrion, kept as a silhouette) and the three bosses drop through the roof.

@@ -59,7 +59,7 @@ theme_override_constants/separation = 0
 script = ExtResource("2_ojlok")
 
 [node name="Panel" type="PanelContainer" parent="DialogueRoot/Box" unique_id=652938122]
-custom_minimum_size = Vector2(0, 74)
+custom_minimum_size = Vector2(0, 92)
 layout_mode = 2
 
 [node name="Inner" type="VBoxContainer" parent="DialogueRoot/Box/Panel" unique_id=935108094]
