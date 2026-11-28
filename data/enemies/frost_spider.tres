@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("2_m331g")
+family = &"bug"
 id = &"frost_spider"
 display_name = "Frost Spider"
 frames = ExtResource("1_c34yk")

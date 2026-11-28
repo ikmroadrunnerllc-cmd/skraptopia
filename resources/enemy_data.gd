@@ -3,6 +3,7 @@ extends Resource
 
 @export var id: StringName = &"slime"
 @export var display_name: String = "Slime"
+@export var family: StringName = &""
 @export var frames: SpriteFrames
 @export var hue_shift: float = 0.0
 @export var saturation: float = 1.0

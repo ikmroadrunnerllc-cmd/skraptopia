@@ -22,6 +22,7 @@ conditions = Array[ExtResource("ai_cond")]([SubResource("AICondition_0_0")])
 
 [resource]
 script = ExtResource("2_jhnhs")
+family = &"paper"
 id = &"paper_dactyl"
 display_name = "Paper-Dactyl"
 frames = ExtResource("1_mr0sl")

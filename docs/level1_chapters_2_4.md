@@ -72,7 +72,7 @@ Gate E1: no errors; playtest (fast foe acts twice sometimes, slow foe once, ragi
 - [x] E1.3 Screenshots `../skraptopia_dev_tools/screenshots/e1_*.png` (gold and red arrows, front and side view)
 - [ ] E1.4 The user fights a few battles and says OK
 
-### Phase E2: Equipment data and effects  (target: Nov 29)  status: todo
+### Phase E2: Equipment data and effects  (target: Nov 29)  status: gate-check
 - 6 slots per character: Weapon, Head, Body, Feet, Accessory 1, Accessory 2.
 - `resources/equipment_data.gd`: slot, who can use it, stat bonuses, effect + chance, set name, price, unlock flag, icon. Data built by a builder script.
 - 10 armor sets (Head + Body + Feet, set bonus for all 3): Cardboard (+5 HP), Tin Soldier (+10% DEF), Felt Wizard/Asmara (skills cost 1 less MP), Bottle-Cap (sometimes blocks a hit), Fishbowl Diver (immune to slow), Kiln-Fired Clay (immune to burn), Parade Captain (acts first on turn 1), Royal Guard (can't be stunned, +DEF), Bounty Hunter (+25% Buttons/EXP), Dragon-Scale (halves elemental damage, +ATK).
@@ -93,6 +93,11 @@ Gate E2: equipping changes stats; set bonus only with all 3; each effect trigger
 - Weapons: Plain Steel +3, Fine Steel +6, Rose Blade +9 drain, Jeweled Sword +12 extra 15%, Ice Blade +8 slow 30%, Flame Blade +8 burn 30%, Candy-Cane Saber +7 bane machine, Vine Sword +9 poison 30%, Lightning Sword +11 extra 20%, Lemon-Slice Sword +6 drain, Feather Blade +14 first. Asmara: Twig Wand +2 ATK +5 MP, Crayon Staff +4 ATK +10 MP, Star Scepter +6 ATK +15 MP.
 - Accessories: Wind-Up Key +2 SPD, Lucky Button Ring +10% Buttons, Antidote Necklace heal 3 HP each round, Sticky Gloves +20% steal chance, Spare Battery +5 MP.
 - The user's own check for E2 moves into E3 (there's no Equip screen until then); E2 is proven by the playtest.
+Built 2026-11-27 (user said yes to the spec). Parade Captain armor uses the gold pieces tinted orange so it doesn't look like Kiln-Fired Clay.
+- [x] E2.1 No errors on import or a game run
+- [x] E2.2 (456/456) Playtest: catalog 49 pieces / 10 sets; equip and unequip change stats; wrong user or slot refused; set bonus only with all 3; every weapon effect, set bonus and accessory triggers; gear survives save/load
+- [x] E2.3 Icon sheet `../skraptopia_dev_tools/screenshots/e2_equipment_icons.png` (`shots_e2.gd`)
+- [ ] E2.4 The user equips gear in E3's Equip screen and says OK
 
 ### Phase E3: New menu and Equip screen  (target: Dec 1)  status: todo
 - JRPG main menu: party panel (face, Lv, HP/MP) left, commands right (Items, Skills, Equip, Status, Notebook, Quests, Settings, Restart), bottom bar (place, play time, Buttons). Settings toggles move into a Settings page and keep working.
