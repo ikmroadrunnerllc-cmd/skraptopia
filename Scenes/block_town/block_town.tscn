@@ -32,6 +32,8 @@
 [ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetNature.png" id="30_bqgw1"]
 [ext_resource type="Script" path="res://npcs/clue.gd" id="31_pjsks"]
 [ext_resource type="Theme" path="res://ui/themes/jrpg_theme.tres" id="32_7184l"]
+[ext_resource type="Script" path="res://systems/pickup.gd" id="40_h2pk"]
+[ext_resource type="Texture2D" path="res://assets/items/hamlet/marble.png" id="41_h2mb"]
 [ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetElement.png" id="33_83qml"]
 [ext_resource type="Script" path="res://systems/block_puzzle.gd" id="34_vfh36"]
 [ext_resource type="Script" path="res://systems/push_block.gd" id="35_ynqer"]
@@ -802,6 +804,9 @@ size = Vector2(12, 6)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bak1f"]
 radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2mb"]
+radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0vom"]
 size = Vector2(24, 54)
@@ -2438,3 +2443,189 @@ autoplay = true
 
 [node name="FromTavern" type="Marker2D" parent="." groups=["spawn"]]
 position = Vector2(80, 138)
+
+[node name="SoldierDoor" type="StaticBody2D" parent="."]
+position = Vector2(264, 324)
+script = ExtResource("31_pjsks")
+lines = [["", "You knock, and someone calls \"Come in!\""]]
+target_scene = "res://Scenes/block_town/house_soldier.tscn"
+target_spawn = "FromTown"
+
+[node name="Sprite2D" type="Sprite2D" parent="SoldierDoor"]
+visible = false
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoldierDoor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_x7ayo")
+
+[node name="InteractionZone" type="Area2D" parent="SoldierDoor"]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SoldierDoor/InteractionZone"]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_bak1f")
+
+[node name="Prompt" type="PanelContainer" parent="SoldierDoor"]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("32_7184l")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="SoldierDoor/Prompt"]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="FromSoldier" type="Marker2D" parent="." groups=["spawn"]]
+position = Vector2(264, 346)
+
+[node name="TeaDoor" type="StaticBody2D" parent="."]
+position = Vector2(472, 324)
+script = ExtResource("31_pjsks")
+lines = [["", "You knock, and someone calls \"Come in!\""]]
+target_scene = "res://Scenes/block_town/house_tea.tscn"
+target_spawn = "FromTown"
+
+[node name="Sprite2D" type="Sprite2D" parent="TeaDoor"]
+visible = false
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TeaDoor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_x7ayo")
+
+[node name="InteractionZone" type="Area2D" parent="TeaDoor"]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TeaDoor/InteractionZone"]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_bak1f")
+
+[node name="Prompt" type="PanelContainer" parent="TeaDoor"]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("32_7184l")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="TeaDoor/Prompt"]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="FromTea" type="Marker2D" parent="." groups=["spawn"]]
+position = Vector2(472, 346)
+
+[node name="MarbleDoor" type="StaticBody2D" parent="."]
+position = Vector2(184, 468)
+script = ExtResource("31_pjsks")
+lines = [["", "You knock, and someone calls \"Come in!\""]]
+target_scene = "res://Scenes/block_town/house_marble.tscn"
+target_spawn = "FromTown"
+
+[node name="Sprite2D" type="Sprite2D" parent="MarbleDoor"]
+visible = false
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MarbleDoor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_x7ayo")
+
+[node name="InteractionZone" type="Area2D" parent="MarbleDoor"]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MarbleDoor/InteractionZone"]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_bak1f")
+
+[node name="Prompt" type="PanelContainer" parent="MarbleDoor"]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("32_7184l")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="MarbleDoor/Prompt"]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="FromMarble" type="Marker2D" parent="." groups=["spawn"]]
+position = Vector2(184, 490)
+
+[node name="DancerDoor" type="StaticBody2D" parent="."]
+position = Vector2(456, 468)
+script = ExtResource("31_pjsks")
+lines = [["", "You knock, and someone calls \"Come in!\""]]
+target_scene = "res://Scenes/block_town/house_dancer.tscn"
+target_spawn = "FromTown"
+
+[node name="Sprite2D" type="Sprite2D" parent="DancerDoor"]
+visible = false
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DancerDoor"]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_x7ayo")
+
+[node name="InteractionZone" type="Area2D" parent="DancerDoor"]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DancerDoor/InteractionZone"]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_bak1f")
+
+[node name="Prompt" type="PanelContainer" parent="DancerDoor"]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("32_7184l")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="DancerDoor/Prompt"]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="FromDancer" type="Marker2D" parent="." groups=["spawn"]]
+position = Vector2(456, 490)
+
+[node name="Marble" type="Area2D" parent="."]
+position = Vector2(600, 470)
+collision_layer = 0
+script = ExtResource("40_h2pk")
+flag = &"marble_found"
+message = "You found a blue marble with an orange swirl!"
+
+[node name="Sprite2D" type="Sprite2D" parent="Marble"]
+texture = ExtResource("41_h2mb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Marble"]
+shape = SubResource("CircleShape2D_h2mb")
+
+[node name="Sparkle" type="CPUParticles2D" parent="Marble"]
+amount = 6
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 8.0
+gravity = Vector2(0, -12)
+scale_amount_max = 2.0
+color = Color(0.7, 0.85, 1, 1)

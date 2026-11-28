@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_d"]
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="2_n"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja_adventure/Character/EggGirl/SpriteSheet.png" id="3_s"]
+
+[sub_resource type="Resource" id="Resource_hello"]
+script = ExtResource("1_d")
+lines = Array[String](["Hello! I'd stop to chat, but I can't stop spinning.", "Someone wound me up three days ago. Three days!", "Take whatever's in my chest, would you? I'm too dizzy to reach it."])
+
+[resource]
+script = ExtResource("2_n")
+id = &"dancer"
+display_name = "Music-Box Dancer"
+sprite_sheet = ExtResource("3_s")
+dialogue = SubResource("Resource_hello")

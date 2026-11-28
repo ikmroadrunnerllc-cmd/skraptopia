@@ -63,6 +63,7 @@ func complete(id: StringName) -> void:
 	_states[id] = State.COMPLETED
 	var quest: QuestData = _defs[id]
 	GameState.add_exp(quest.reward_exp)
+	GameState.add_buttons(quest.reward_buttons)
 	quest_completed.emit(quest)
 	if quest.completion_flag != &"":
 		GameState.set_flag(quest.completion_flag)
