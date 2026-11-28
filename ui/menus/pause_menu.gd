@@ -327,7 +327,7 @@ func _skills_text() -> String:
 		var skills := GameState.skills_for(id)
 		var names: Array[String] = []
 		for s in skills:
-			names.append("%s (%d MP)" % [s.display_name, s.mp_cost])
+			names.append("%s (%d MP)" % [s.display_name, maxi(0, s.mp_cost - (1 if GameState.full_set(id) == &"felt_wizard" else 0))])
 		out += "%s\n%s\n\n" % [GameState.member(id).display_name, ", ".join(PackedStringArray(names)) if not names.is_empty() else "No skills yet."]
 	return out.strip_edges()
 
