@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_d"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_q"]
+
+[sub_resource type="Resource" id="Resource_offer"]
+script = ExtResource("1_d")
+lines = Array[String](["I lost my best marble! The blue one with the orange swirl.", "It rolled out the door and down the street. Can you find it?"])
+choices = Array[String](["I'll find it.", "Not right now."])
+
+[sub_resource type="Resource" id="Resource_accept"]
+script = ExtResource("1_d")
+lines = Array[String](["It rolls a long way. Try the far corner of town, past the last house!"])
+
+[sub_resource type="Resource" id="Resource_declined"]
+script = ExtResource("1_d")
+lines = Array[String](["Okay... I'll look under the bed again."])
+
+[sub_resource type="Resource" id="Resource_active"]
+script = ExtResource("1_d")
+lines = Array[String](["Did you look in the far corner of town? Past the last house?"])
+
+[sub_resource type="Resource" id="Resource_ready"]
+script = ExtResource("1_d")
+lines = Array[String](["My marble! You found it!", "Here, take my savings. 50 Buttons! I was saving for a new marble anyway."])
+
+[sub_resource type="Resource" id="Resource_done"]
+script = ExtResource("1_d")
+lines = Array[String](["I'm keeping this one in my pocket. Forever."])
+
+[resource]
+script = ExtResource("2_q")
+id = &"lost_marble"
+title = "The Lost Marble"
+description = "Find the Marble Kid's blue marble somewhere in Block Town."
+required_count = 1
+required_flags = Array[StringName]([&"marble_found"])
+completion_flag = &"marble_done"
+reward_exp = 20
+reward_buttons = 50
+offer_dialogue = SubResource("Resource_offer")
+accepted_dialogue = SubResource("Resource_accept")
+declined_dialogue = SubResource("Resource_declined")
+active_dialogue = SubResource("Resource_active")
+ready_dialogue = SubResource("Resource_ready")
+completed_dialogue = SubResource("Resource_done")

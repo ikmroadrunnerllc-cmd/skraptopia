@@ -13,6 +13,7 @@ extends Resource
 ## Set when the quest is completed, so the world can react (a gate opens, rocks rise).
 @export var completion_flag: StringName = &""
 @export var reward_exp: int = 0
+@export var reward_buttons: int = 0
 @export var offer_dialogue: DialogueData
 @export var accepted_dialogue: DialogueData
 @export var declined_dialogue: DialogueData

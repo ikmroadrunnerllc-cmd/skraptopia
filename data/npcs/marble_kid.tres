@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_d"]
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="2_n"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja_adventure/Character/Boy/SpriteSheet.png" id="3_s"]
+[ext_resource type="Resource" path="res://data/quests/lost_marble.tres" id="4_q"]
+
+[sub_resource type="Resource" id="Resource_hello"]
+script = ExtResource("1_d")
+lines = Array[String](["Marbles are the best toy. They roll. That's it. That's why."])
+
+[resource]
+script = ExtResource("2_n")
+id = &"marble_kid"
+display_name = "Marble Kid"
+sprite_sheet = ExtResource("3_s")
+dialogue = SubResource("Resource_hello")
+quest = ExtResource("4_q")

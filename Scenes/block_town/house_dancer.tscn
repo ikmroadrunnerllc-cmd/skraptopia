@@ -1,0 +1,248 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/Interior/TilesetInteriorFloor.png" id="1_v0qrq"]
+[ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetHouse.png" id="2_f1rja"]
+[ext_resource type="Texture2D" path="res://assets/items/toys/toyset_32.png" id="3_nvudl"]
+[ext_resource type="Script" path="res://systems/pickup.gd" id="4_hqif3"]
+[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Treasure/LittleTreasureChest.png" id="5_y5me2"]
+[ext_resource type="PackedScene" path="res://npcs/npc.tscn" id="6_2ob63"]
+[ext_resource type="Script" path="res://npcs/npc.gd" id="7_r6lup"]
+[ext_resource type="Resource" path="res://data/npcs/dancer.tres" id="8_wxcnh"]
+[ext_resource type="Script" path="res://systems/scene_exit.gd" id="9_n6u6d"]
+[ext_resource type="PackedScene" path="res://PlayerScene.tscn" id="10_ug6dm"]
+[ext_resource type="Script" path="res://Scripts/player_scene.gd" id="11_7kpan"]
+[ext_resource type="AudioStream" path="res://assets/audio/game/music/area_block_town.ogg" id="12_8dv7s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tyyid"]
+atlas = ExtResource("1_v0qrq")
+region = Rect2(192, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jhdr"]
+atlas = ExtResource("1_v0qrq")
+region = Rect2(176, 192, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_220wu"]
+size = Vector2(320, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bgk4q"]
+size = Vector2(16, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8r3n"]
+size = Vector2(16, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7g4c2"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t5ivg"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0l7a0"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hg2oc"]
+size = Vector2(48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pej6"]
+atlas = ExtResource("2_f1rja")
+region = Rect2(304, 256, 48, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5yg8v"]
+atlas = ExtResource("2_f1rja")
+region = Rect2(272, 240, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_opymp"]
+size = Vector2(12, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmha3"]
+atlas = ExtResource("3_nvudl")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ae7ps"]
+size = Vector2(28, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsfhl"]
+atlas = ExtResource("5_y5me2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ftg52"]
+radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tu0fk"]
+size = Vector2(32, 4)
+
+[node name="HouseDancer" type="Node2D" unique_id=1864250711]
+y_sort_enabled = true
+metadata/camera_limits = Rect2i(0, 0, 320, 192)
+
+[node name="Room" type="Node2D" parent="." unique_id=158164545]
+z_index = -2
+
+[node name="Floor" type="TextureRect" parent="Room" unique_id=483778042]
+offset_left = 16.0
+offset_top = 48.0
+offset_right = 304.0
+offset_bottom = 176.0
+texture = SubResource("AtlasTexture_tyyid")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="WallLook0" type="TextureRect" parent="Room" unique_id=665545438]
+offset_right = 320.0
+offset_bottom = 48.0
+texture = SubResource("AtlasTexture_1jhdr")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="WallLook1" type="TextureRect" parent="Room" unique_id=1059595906]
+offset_right = 16.0
+offset_bottom = 192.0
+texture = SubResource("AtlasTexture_1jhdr")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="WallLook2" type="TextureRect" parent="Room" unique_id=955699753]
+offset_left = 304.0
+offset_right = 320.0
+offset_bottom = 192.0
+texture = SubResource("AtlasTexture_1jhdr")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="WallLook3" type="TextureRect" parent="Room" unique_id=1152259045]
+offset_top = 176.0
+offset_right = 144.0
+offset_bottom = 192.0
+texture = SubResource("AtlasTexture_1jhdr")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="WallLook4" type="TextureRect" parent="Room" unique_id=1930648568]
+offset_left = 176.0
+offset_top = 176.0
+offset_right = 320.0
+offset_bottom = 192.0
+texture = SubResource("AtlasTexture_1jhdr")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rug" type="ColorRect" parent="Room" unique_id=563948750]
+offset_left = 96.0
+offset_top = 80.0
+offset_right = 224.0
+offset_bottom = 144.0
+color = Color(0.85, 0.7, 0.3, 1)
+
+[node name="RugTrim" type="ColorRect" parent="Room" unique_id=334757346]
+offset_left = 100.0
+offset_top = 84.0
+offset_right = 220.0
+offset_bottom = 140.0
+color = Color(0.90250003, 0.805, 0.545, 1)
+
+[node name="RugInner" type="ColorRect" parent="Room" unique_id=2056976330]
+offset_left = 102.0
+offset_top = 86.0
+offset_right = 218.0
+offset_bottom = 138.0
+color = Color(0.85, 0.7, 0.3, 1)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=336241630]
+
+[node name="Wall0" type="CollisionShape2D" parent="Walls" unique_id=2114769008]
+position = Vector2(160, 24)
+shape = SubResource("RectangleShape2D_220wu")
+
+[node name="Wall1" type="CollisionShape2D" parent="Walls" unique_id=1928904717]
+position = Vector2(8, 96)
+shape = SubResource("RectangleShape2D_bgk4q")
+
+[node name="Wall2" type="CollisionShape2D" parent="Walls" unique_id=1245139406]
+position = Vector2(312, 96)
+shape = SubResource("RectangleShape2D_b8r3n")
+
+[node name="Wall3" type="CollisionShape2D" parent="Walls" unique_id=1855287408]
+position = Vector2(72, 184)
+shape = SubResource("RectangleShape2D_7g4c2")
+
+[node name="Wall4" type="CollisionShape2D" parent="Walls" unique_id=786159374]
+position = Vector2(248, 184)
+shape = SubResource("RectangleShape2D_t5ivg")
+
+[node name="Wall5" type="CollisionShape2D" parent="Walls" unique_id=935380732]
+position = Vector2(160, 200)
+shape = SubResource("RectangleShape2D_0l7a0")
+
+[node name="Vanity" type="StaticBody2D" parent="." unique_id=1928980091]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Vanity" unique_id=1070507193]
+position = Vector2(72, 64)
+shape = SubResource("RectangleShape2D_hg2oc")
+
+[node name="Look0" type="Sprite2D" parent="Vanity" unique_id=1803037166]
+z_index = -1
+position = Vector2(48, 48)
+texture = SubResource("AtlasTexture_2pej6")
+centered = false
+
+[node name="Pot0" type="StaticBody2D" parent="." unique_id=757013684]
+position = Vector2(280, 64)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pot0" unique_id=1235639627]
+texture = SubResource("AtlasTexture_5yg8v")
+offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pot0" unique_id=1796161742]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_opymp")
+
+[node name="Toy0" type="StaticBody2D" parent="." unique_id=2049699702]
+position = Vector2(64, 128)
+
+[node name="Sprite2D" type="Sprite2D" parent="Toy0" unique_id=2051632709]
+texture = SubResource("AtlasTexture_gmha3")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Toy0" unique_id=74337328]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_ae7ps")
+
+[node name="Chest" type="Area2D" parent="." unique_id=1575461236]
+position = Vector2(264, 104)
+collision_layer = 0
+script = ExtResource("4_hqif3")
+flag = &"chest_dancer"
+message = "You found a Juice Box!"
+item = &"juice_box"
+
+[node name="Sprite2D" type="Sprite2D" parent="Chest" unique_id=816663292]
+texture = SubResource("AtlasTexture_wsfhl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chest" unique_id=1548313429]
+shape = SubResource("CircleShape2D_ftg52")
+
+[node name="Host" type="CharacterBody2D" parent="." unique_id=834891758 instance=ExtResource("6_2ob63")]
+position = Vector2(160, 104)
+script = ExtResource("7_r6lup")
+data = ExtResource("8_wxcnh")
+
+[node name="ExitToTown" type="Area2D" parent="." unique_id=77592729]
+position = Vector2(160, 190)
+collision_layer = 0
+script = ExtResource("9_n6u6d")
+target_scene = "res://Scenes/block_town/block_town.tscn"
+target_spawn = "FromDancer"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToTown" unique_id=510235181]
+shape = SubResource("RectangleShape2D_tu0fk")
+
+[node name="FromTown" type="Marker2D" parent="." unique_id=156613021 groups=["spawn"]]
+position = Vector2(160, 160)
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1030520602 instance=ExtResource("10_ug6dm")]
+position = Vector2(160, 160)
+script = ExtResource("11_7kpan")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1696569467]
+stream = ExtResource("12_8dv7s")
+volume_db = -10.0
+autoplay = true

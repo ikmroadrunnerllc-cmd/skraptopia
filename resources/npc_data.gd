@@ -9,3 +9,4 @@ extends Resource
 @export var dialogue: DialogueData
 @export var quest: QuestData
 @export var sells: Array[ItemData] = []
+@export var heals: bool = false

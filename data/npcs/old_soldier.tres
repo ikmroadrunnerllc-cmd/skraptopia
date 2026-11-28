@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPCData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_d"]
+[ext_resource type="Script" path="res://resources/npc_data.gd" id="2_n"]
+[ext_resource type="Texture2D" path="res://assets/characters/ninja_adventure/Character/CamouflageRed/SpriteSheet.png" id="3_s"]
+
+[sub_resource type="Resource" id="Resource_hello"]
+script = ExtResource("1_d")
+lines = Array[String](["At ease, kids. I fought in the Great Sock War, you know.", "Thousands of socks marched into the dryer. Only half came back.", "We never found the others. Not one. War is terrible.", "One more thing. Cold air comes up through the tavern floorboards at night.", "Smells like wet clay. A soldier notices these things."])
+
+[resource]
+script = ExtResource("2_n")
+id = &"old_soldier"
+display_name = "Old Toy Soldier"
+sprite_sheet = ExtResource("3_s")
+dialogue = SubResource("Resource_hello")

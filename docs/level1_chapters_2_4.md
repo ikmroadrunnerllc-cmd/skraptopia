@@ -240,6 +240,22 @@ Gate H1:
 - [x] H1.3 Screenshot of the hamlet with the kid and a slice
 - [ ] H1.4 The user does the errand and says OK
 
+### Phase H2: Enterable Block Town houses  (target: Dec 5)  status: gate-check
+Goal: four Block Town houses can be entered, each with something to find (user OK 2026-11-28).
+Needs: nothing (side content).
+Builds:
+- `../skraptopia_dev_tools/build_houses.gd` writes `Scenes/block_town/house_*.tscn` from one room template (8x6 wood floor, walls, a rug, door back out). Each room has a door marker `FromTown` and an exit to its `From<House>` marker in town.
+- `Scenes/block_town/block_town.tscn` (text splice): 4 door spots (like `TavernDoor`) and 4 `From<House>` markers.
+- Soldier house (orange roof, middle row): the Old Toy Soldier, a Great Sock War joke and a hint about cold air under the tavern floor.
+- Tea house (beige, middle right): the Doll Family; talking heals the party (`NPCData.heals`).
+- Marble house (red roof, bottom left): the Marble Kid; quest `lost_marble` (flag `marble_found`, completion `marble_done`, 50 Buttons via `QuestData.reward_buttons`); the marble sparkles in the far bottom-right corner of town.
+- Dancer house (orange, bottom right): the Music-Box Dancer and a chest with a Juice Box (`Pickup.item`, flag `chest_dancer`).
+Gate H2:
+- [x] H2.1 No errors on import or a game run
+- [x] H2.2 (558/558) Playtest: each door leads in and back out to the right spot, the tea heals, the marble pays 50 Buttons once, the chest gives the Juice Box once
+- [x] H2.3 Screenshots `../skraptopia_dev_tools/screenshots/h2_*.png`
+- [ ] H2.4 The user walks into the houses and says OK
+
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.
