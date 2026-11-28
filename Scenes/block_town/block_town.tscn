@@ -2001,6 +2001,8 @@ script = ExtResource("31_pjsks")
 needs_flags = Array[StringName]([&"tavern_open"])
 lines = [["", "The door is unlocked."]]
 locked_lines = [["", "CLOSED. Opens when the bells ring."]]
+target_scene = "res://Scenes/junk_lair/tavern.tscn"
+target_spawn = "FromTown"
 
 [node name="Sprite2D" type="Sprite2D" parent="TavernDoor" unique_id=1012342972]
 visible = false
@@ -2433,3 +2435,6 @@ script = ExtResource("10_x2aoc")
 stream = ExtResource("37_opgnm")
 volume_db = -6.0
 autoplay = true
+
+[node name="FromTavern" type="Marker2D" parent="." groups=["spawn"]]
+position = Vector2(80, 138)

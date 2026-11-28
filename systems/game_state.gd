@@ -56,6 +56,9 @@ const FLAG_GEAR := {
 	&"kiln_cooled": [&"flame_blade", &"kiln_fired_clay_head", &"kiln_fired_clay_body", &"kiln_fired_clay_feet"],
 	&"platform_open": [&"candy_cane_saber", &"parade_captain_head", &"parade_captain_body", &"parade_captain_feet"],
 	&"tavern_open": [&"royal_guard_head", &"royal_guard_body", &"royal_guard_feet"],
+	&"chest_wing_a": [&"vine_sword", &"bounty_hunter_head", &"bounty_hunter_body", &"bounty_hunter_feet"],
+	&"chest_wing_b": [&"lightning_sword", &"dragon_scale_head", &"dragon_scale_body", &"dragon_scale_feet"],
+	&"chest_wing_c": [&"star_scepter"],
 }
 const PLACES := {
 	"res://Scenes/main.tscn": "Toy Box Hamlet",
@@ -65,6 +68,13 @@ const PLACES := {
 	"res://Scenes/castle/throne_room.tscn": "Throne Room",
 	"res://Scenes/boss_areas/fishbowl.tscn": "The Ticking Fishbowl",
 	"res://Scenes/boss_areas/kiln_yard.tscn": "The Kiln Yard",
+	"res://Scenes/junk_lair/scrap_path.tscn": "Scrap Path",
+	"res://Scenes/junk_lair/block_hub.tscn": "Block Hub",
+	"res://Scenes/junk_lair/wing_a.tscn": "Ice Wing A",
+	"res://Scenes/junk_lair/wing_b.tscn": "Ice Wing B",
+	"res://Scenes/junk_lair/wing_c.tscn": "Ice Wing C",
+	"res://Scenes/junk_lair/final_room.tscn": "Letter Vault",
+	"res://Scenes/junk_lair/den.tscn": "Zephyrion's Den",
 	"res://Scenes/boss_areas/parade_depot.tscn": "The Parade Depot",
 }
 const EQUIP_SLOTS: Array[StringName] = [&"weapon", &"head", &"body", &"feet", &"acc1", &"acc2"]

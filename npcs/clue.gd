@@ -6,6 +6,8 @@ extends Signpost
 @export var lines: Array = []
 @export var locked_lines: Array = []
 @export var done_lines: Array = []
+@export_file("*.tscn") var target_scene: String = ""
+@export var target_spawn: String = ""
 
 
 func is_ready() -> bool:
@@ -29,3 +31,5 @@ func interact(_player: Node2D) -> void:
 	GameState.unlock(&"clue")
 	if talk == lines and flag != &"":
 		GameState.set_flag(flag)
+	if talk != locked_lines and target_scene != "":
+		SceneManager.change_to(target_scene, target_spawn)

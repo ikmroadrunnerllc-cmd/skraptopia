@@ -122,21 +122,90 @@ Built 2026-11-28: every merchant sells the catalog gear that has a price (swords
 - [x] E4.3 Screenshots `../skraptopia_dev_tools/screenshots/e4_*.png` (`shots_e4.gd`)
 - [ ] E4.4 The user buys a sword and armor at the Block Town merchant and says OK
 
-### Phase A1: Toy Arena + bounty board  (target: Dec 4-5, only if on time)
-Rounds of fights for Bronze/Silver/Gold ranks; bounty notes ("defeat 3 Mecha Orcs"). Rewards: Bounty Hunter set, Dragon-Scale set, Vine and Lightning swords (move them into Ch4/hamlet if the Arena is cut).
+### Phase A1: Toy Arena + bounty board  (dropped 2026-11-27)
+Replaced by Zephyrion's junk lair. Its rewards (Vine Sword, Lightning Sword, Star Scepter, Bounty Hunter set, Dragon-Scale set) go into the lair's chests.
 
-## Chapter 4: Climax  (target: Dec 3)  status: todo
-Goal: catch the thief, beat Zephyrion, become a knight, and leave the kingdom.
-Builds:
-- **Tavern interior:** the thief hands the SkrapBook to Zephyrion, Zephyrion causes a scene, and the thief escapes and drops the Yalboa sewing-needle badge. Then the dragon joke and the **boss fight**.
-- After the win: his last line, he crumbles into dirt, the notebook pages fly into the SkrapBook, and Demari can use it (the reversal).
-- **Knighting** in the throne room: Asmara is surprised and makes Demari her personal knight, then grants passage.
-- **Ending** text screens: Demari leaves the Toy Box Kingdom with Casimir. Then back to the title.
-Gate C4:
-- [ ] C4.1 No errors on import or a game run
-- [ ] C4.2 Playtest: the story flags happen in order (tutorial → castle → clues → boss → knighting → ending)
-- [ ] C4.3 Screenshots: tavern, boss, knighting, ending
-- [ ] C4.4 The user played Level 1 start to finish and said OK
+## Chapter 4: Climax  (target: Dec 2-5)  status: building
+Goal: catch the thief, chase Zephyrion through his junk lair, beat him, become a knight, and leave the kingdom.
+Replaces the old plan (boss fight inside the tavern). Decision: bible, "Final dungeon (settled 2026-11-27)".
+Story lines below are **drafts waiting on the user's OK**.
+
+### Phase C4a: Junk lair rooms and ice puzzles  (target: Dec 2)  status: gate-check
+- `systems/push_block.gd`: `slide` option. On ice a pushed block keeps going until it hits something.
+- `Scenes/junk_lair/` built by `../skraptopia_dev_tools/build_lair.gd`, 5 rooms (40x24 tiles each):
+  - **Scrap Path**: arrive from the trapdoor; three bands (fishbowl blue, kiln orange, parade cream) with bushes of all 6 boss-area enemies; shrine.
+  - **Block Hub**: sockets A, B, C. Setting a block (key items `block_a/b/c`) opens that wing's door. A fourth door (D) opens when all 3 wings are done.
+  - **Wings A/B/C**: one ice room each (A water ice, B cracked kiln tiles, C parade arrow tiles): slide the block onto the plate to open the reward room. Chests: A Vine Sword + Bounty Hunter set, B Lightning Sword + Dragon-Scale set, C Star Scepter.
+  - **Final room**: slide blocks A, B, C, D into A-B-C-D order on ice to open Zephyrion's den.
+- Every ice room was designed with a breadth-first solver and the playtest plays each solution in the game.
+- Built early so the lair can be reached: a plain tavern room (`tavern.tscn`, no cutscene yet) behind Block Town's tavern door, with the trapdoor behind the bar. Sockets read the block and give it back (it pops back out), so the blocks are free for the final room.
+Gate C4a:
+- [x] C4a.1 No errors on import or a game run
+- [x] C4a.2 (517/517) Playtest: slide stops at walls and blocks; each socket opens its wing; each plate opens its reward room; chests give their gear once; A-B-C-D opens the den; a solver finds every ice room solvable
+- [x] C4a.3 Screenshots `../skraptopia_dev_tools/screenshots/c4a_*.png` (`shots_c4a.gd`)
+- [ ] C4a.4 The user plays through the lair and says OK
+
+### Phase C4b: Tavern scene and trapdoor  (target: Dec 3)
+- `Scenes/junk_lair/tavern.tscn`: Block Town's tavern door (after `tavern_open`) leads inside. Cutscene once (flag `tavern_seen`): the thief (in a guard uniform, placeholder CamouflageGreen) hands the SkrapBook to Zephyrion, Zephyrion causes a scene, the thief escapes and drops the needle badge (key item `needle_badge`), Zephyrion drops through a trapdoor. The trapdoor leads to the Scrap Path.
+Gate C4b: no errors; playtest (door opens only after `tavern_open`, cutscene once, badge given, trapdoor works); screenshot; user test.
+
+### Phase C4c: Zephyrion, the SkrapBook, knighting, ending  (target: Dec 4-5)
+- **Den**: Zephyrion talks (his side of the story), boss fight. After the win: last line, he crumbles into dirt, the notebook pages fly into the SkrapBook (flag `skrapbook_recovered`, Feather Blade reward), the SkrapBook quest completes.
+- **Throne room**: knighting cutscene, then the ending text screens, then the title.
+Gate C4c:
+- [ ] C4c.1 No errors on import or a game run
+- [ ] C4c.2 Playtest: the story flags happen in order (tutorial, castle, blocks, clues, tavern, lair, boss, knighting, ending)
+- [ ] C4c.3 Screenshots: tavern, den, knighting, ending
+- [ ] C4c.4 The user played Level 1 start to finish and said OK
+
+### Chapter 4 story drafts (waiting on the user's OK)
+**Tavern** (Demari, Casimir, Asmara walk in; the room goes quiet):
+- "": A palace guard sits in the corner booth, sliding a book across the table.
+- Casimir: That's no guard. That uniform is missing a sleeve!
+- Asmara: My SkrapBook!
+- Zephyrion: Ugh. Customers. I said a QUIET table.
+- Demari: You don't look much like a dragon.
+- Zephyrion: Commissions don't pay for wings.
+- Zephyrion: Book's mine now, princess. Bought and paid for... well, half paid.
+- "": Zephyrion flips the table! Mugs and plates fly everywhere!
+- "": In the mess, the fake guard bolts out the back door.
+- "": Something small and shiny clinks on the floor.
+- "": It's a badge shaped like a sewing needle. (key item: Needle Badge, "Dropped by the thief. A sewing needle... Yalboa's mark?")
+- Asmara: That's Yalboa's mark. So the witch is behind this.
+- Zephyrion: Gotta run. Fly. Crawl. Whatever.
+- "": Zephyrion drops through a trapdoor behind the bar!
+- Casimir: After him!
+**Block Hub** (first visit):
+- Casimir: Three holes in the wall... shaped like letter blocks.
+- Demari: Good thing we pulled the blocks back out of the alley.
+- Asmara: He built his whole hideout around those blocks. He planned this for a long time.
+**Den** (before the fight):
+- Zephyrion: You followed me through all that junk? Fine. Let's talk business.
+- Zephyrion: Yalboa pays in gold. Your princess pays in "thank yous".
+- Zephyrion: I'm a clay dragon in a kingdom of toys. Nobody hires clay. I take the jobs I get.
+- Asmara: You could have come to the castle.
+- Zephyrion: And stood in line behind the tin soldiers? No thanks, Your Highness.
+- Zephyrion: The book stays with me. Come and get it.
+**After the win:**
+- Zephyrion: You think I wanted this? Clay doesn't pay rent, kid...
+- "": Zephyrion crumbles into a pile of dirt.
+- "": The SkrapBook drops into the dust... and Demari's notebook starts to glow.
+- "": The notebook's pages tear free and fly into the SkrapBook!
+- Asmara: It... opened for you. Nobody has ever been able to open it.
+- Demari: It feels like it remembers everything. Every page we wrote.
+- Casimir: Well! I suppose it's found its owner.
+**Knighting** (throne room):
+- Asmara: Kneel, Demari.
+- Asmara: For returning the SkrapBook, I name you my personal knight, Knight of the Toy Box Kingdom.
+- Asmara: (to herself) The one person who can use the SkrapBook... I'll keep you close.
+- Asmara: As promised: a royal pass. The border to the Paper Kingdom will open for you.
+- Asmara: Casimir, go with them. Keep my knight in one piece.
+- Casimir: Polished and ready, Your Highness!
+**Ending text screens:**
+1. "With the SkrapBook in hand and a royal pass in their pocket, Demari set out from the Toy Box Kingdom."
+2. "Casimir marched beside them, humming a battalion song, a little off key."
+3. "Somewhere far to the south, Yalboa the Arts n' Krafts Witch was waiting."
+4. "End of Level 1. Thank you for playing!"
 
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.

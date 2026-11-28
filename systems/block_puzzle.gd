@@ -6,6 +6,7 @@ extends Node2D
 @export var hidden_until: StringName = &"blocks_recovered"
 @export var always_shown: int = 3
 @export var flag: StringName = &"alley_open"
+@export var solved_text: String = "Click! The alley gate swings open."
 
 
 func _ready() -> void:
@@ -19,7 +20,7 @@ func _ready() -> void:
 
 
 func _apply() -> void:
-	var on := GameState.has_flag(hidden_until)
+	var on := hidden_until == &"" or GameState.has_flag(hidden_until)
 	for i in blocks.size():
 		if i == always_shown:
 			continue
@@ -42,9 +43,9 @@ func reset() -> void:
 
 
 func _check() -> void:
-	if GameState.has_flag(flag) or not GameState.has_flag(hidden_until) or not is_solved():
+	if GameState.has_flag(flag) or (hidden_until != &"" and not GameState.has_flag(hidden_until)) or not is_solved():
 		return
 	GameState.set_flag(flag)
 	var d := DialogueData.new()
-	d.lines.append("Click! The alley gate swings open.")
+	d.lines.append(solved_text)
 	await Dialogue.play(d)
