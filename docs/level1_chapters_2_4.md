@@ -125,7 +125,7 @@ Built 2026-11-28: every merchant sells the catalog gear that has a price (swords
 ### Phase A1: Toy Arena + bounty board  (dropped 2026-11-27)
 Replaced by Zephyrion's junk lair. Its rewards (Vine Sword, Lightning Sword, Star Scepter, Bounty Hunter set, Dragon-Scale set) go into the lair's chests.
 
-## Chapter 4: Climax  (target: Dec 2-5)  status: building
+## Chapter 4: Climax  (target: Dec 2-5)  status: gate-check
 Goal: catch the thief, chase Zephyrion through his junk lair, beat him, become a knight, and leave the kingdom.
 Replaces the old plan (boss fight inside the tavern). Decision: bible, "Final dungeon (settled 2026-11-27)".
 Story lines below are **drafts waiting on the user's OK**.
@@ -154,13 +154,14 @@ Gate C4b:
 - [x] C4b.3 Screenshots `../skraptopia_dev_tools/screenshots/c4b_*.png` (`shots_c4b.gd`)
 - [ ] C4b.4 The user watches the tavern scene and says OK
 
-### Phase C4c: Zephyrion, the SkrapBook, knighting, ending  (target: Dec 4-5)
+### Phase C4c: Zephyrion, the SkrapBook, knighting, ending  (target: Dec 4-5)  status: gate-check
 - **Den**: Zephyrion talks (his side of the story), boss fight. After the win: last line, he crumbles into dirt, the notebook pages fly into the SkrapBook (flag `skrapbook_recovered`, Feather Blade reward), the SkrapBook quest completes.
 - **Throne room**: knighting cutscene, then the ending text screens, then the title.
 Gate C4c:
-- [ ] C4c.1 No errors on import or a game run
-- [ ] C4c.2 Playtest: the story flags happen in order (tutorial, castle, blocks, clues, tavern, lair, boss, knighting, ending)
-- [ ] C4c.3 Screenshots: tavern, den, knighting, ending
+Built 2026-11-28: `Scenes/junk_lair/den_scene.gd` (talk on the first visit, flag `den_talk`; after the win: last words, crumble, pages fly, key item `skrapbook`, flag `skrapbook_recovered` gives the Feather Blade, quest done, then the throne room), `castle_scene.gd` knighting (flag `knighted`), `ui/title/ending.tscn` (4 pages, credits music, back to the title). The dialogue box is taller (text fits two lines; it used to cut the second line off).
+- [x] C4c.1 No errors on import or a game run
+- [x] C4c.2 (530/530) Playtest: den talk once, win readies the quest, after-win scene gives the SkrapBook + Feather Blade and completes the quest, knighting in the throne room, ending, back to the title; all story flags set by the end
+- [x] C4c.3 Screenshots `../skraptopia_dev_tools/screenshots/c4c_*.png` (`shots_c4c.gd`)
 - [ ] C4c.4 The user played Level 1 start to finish and said OK
 
 ### Chapter 4 story (user OK 2026-11-28)
