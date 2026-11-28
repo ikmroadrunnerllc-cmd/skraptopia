@@ -38,6 +38,7 @@ const BOSS_RAGE := {
 }
 const RAGE_ATTACK := 1.3
 const BONUS_MOVE_CHANCE := 0.35
+const SPEED_JITTER := 3
 const RAGE_SPECIAL_EVERY := 4
 const HERO_ARROW_COLOR := Color(1, 0.84, 0.2)
 const TARGET_ARROW_COLOR := Color(1, 0.25, 0.25)
@@ -136,7 +137,8 @@ var _head_room: Dictionary = {}
 var _bonus: Dictionary = {}
 var _moves_left: Dictionary = {}
 var _extra_turn: bool = false
-var _order: Array[StringName] = []
+var _queue: Array = []
+var _opening: bool = true
 var _index: int = 0
 var _menu: String = "main"
 var _menu_skills: Array[SkillData] = []
@@ -381,7 +383,7 @@ func _card_statuses(key: String, c: BattlerPanel, marks: Array, category: int) -
 	c.SetStatuses(list)
 
 
-## Who acts next, as turn-strip keys: the rest of this round, then whole rounds (party, then enemies).
+## Who acts next, as turn-strip keys: the rest of this round, then whole rounds in plain speed order.
 ## "*" marks Casimir's charged attack; "!" marks an enemy whose next move is its rage special.
 func _turn_keys() -> Array[String]:
 	var seq: Array[String] = []
@@ -389,24 +391,23 @@ func _turn_keys() -> Array[String]:
 	var living := _living()
 	if state in [State.VICTORY, State.DEFEAT] or party.is_empty() or living.is_empty():
 		return seq
-	if state == State.ENEMY_TURN:
-		for i in living:
-			if i >= _foe_turn:
-				for _n in _moves_left.get(i, 1):
-					seq.append("f:%d" % i)
-	else:
-		for k in range(_index, _order.size()):
-			if GameState.get_hp(_order[k]) > 0:
-				seq.append("p:%s" % _order[k])
-		for i in living:
-			for _n in _move_count(i):
-				seq.append("f:%d" % i)
+	for k in range(_index, _queue.size()):
+		var who: Variant = _queue[k]
+		if who is int:
+			if foes[who].hp > 0:
+				var moves: int = _moves_left.get(who, 1) if state == State.ENEMY_TURN and k == _index else _move_count(who)
+				for _n in moves:
+					seq.append("f:%d" % who)
+		elif GameState.get_hp(who) > 0:
+			seq.append("p:%s" % who)
+	var preview := _round_order(false)
 	while seq.size() < TURN_SLOTS:
-		for id in party:
-			seq.append("p:%s" % id)
-		for i in living:
-			for _n in (2 if foes[i].raging else 1):
-				seq.append("f:%d" % i)
+		for who: Variant in preview:
+			if who is int:
+				for _n in (2 if foes[who].raging else 1):
+					seq.append("f:%d" % who)
+			else:
+				seq.append("p:%s" % who)
 	seq.resize(TURN_SLOTS)
 	var marked := {}
 	for n in seq.size():
@@ -712,14 +713,7 @@ func _start() -> void:
 	_set_commands([0, 1, 2, 3, 4])
 	_disarm_commands()
 	await _say(_intro_text())
-	var fastest := 0
-	for f in foes:
-		fastest = maxi(fastest, f.data.speed)
-	if fastest > GameState.member(&"demari").speed and not _party_first():
-		_roll_bonus()
-		await _enemy_turn()
-	else:
-		_begin_round()
+	_begin_round()
 
 
 func _party_first() -> bool:
@@ -748,10 +742,28 @@ func _intro_text() -> String:
 func _begin_round() -> void:
 	if state == State.VICTORY or state == State.DEFEAT:
 		return
-	_order = _alive()
-	_index = 0
 	_roll_bonus()
+	_queue = _round_order(true)
+	_opening = false
+	_index = 0
+	for f in foes:
+		for id in _alive():
+			f.threat.add_low_hp(id, GameState.get_hp(id), GameState.member(id).max_hp)
 	_next_actor()
+
+
+## Everyone who acts this round, fastest first: hero ids and foe indexes mixed together.
+## With `jitter`, each gets a small random speed roll so the order changes from round to round.
+## Gear that lets the party strike first puts every hero ahead in the opening round.
+func _round_order(jitter: bool) -> Array:
+	var keyed: Array = []
+	var head_start := _opening and _party_first()
+	for id in _alive():
+		keyed.append([GameState.member(id).speed + (_rng.randi_range(0, SPEED_JITTER) if jitter else 0) + (1000 if head_start else 0), id])
+	for i in _living():
+		keyed.append([foes[i].data.speed + (_rng.randi_range(0, SPEED_JITTER) if jitter else 0), i])
+	keyed.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	return keyed.map(func(k: Array) -> Variant: return k[1])
 
 
 func _next_actor() -> void:
@@ -760,10 +772,20 @@ func _next_actor() -> void:
 	if _living().is_empty():
 		_victory()
 		return
-	if _index >= _order.size():
-		await _enemy_turn()
+	if _alive().is_empty():
+		_defeat()
 		return
-	actor = _order[_index]
+	if _index >= _queue.size():
+		await _end_round()
+		return
+	var who: Variant = _queue[_index]
+	if who is int:
+		if foes[who].hp > 0:
+			await _foe_act(who)
+		_index += 1
+		_next_actor()
+		return
+	actor = who
 	if GameState.get_hp(actor) <= 0:
 		_index += 1
 		_next_actor()
@@ -917,6 +939,7 @@ func _on_command(index: int) -> void:
 				_show_skill_menu()
 				return
 		state = State.ACTION_RESOLUTION
+		_skill_panel.hide()
 		await _use_skill(s, t)
 		_end_action()
 		return
@@ -1352,32 +1375,28 @@ func _try_run() -> void:
 		_end_action()
 
 
-func _enemy_turn() -> void:
+func _foe_act(i: int) -> void:
 	state = State.ENEMY_TURN
 	actor = &""
-	_foe_turn = -1
+	_foe_turn = i
+	_skill_panel.hide()
 	_refresh()
-	for f in foes:
-		for id in _alive():
-			f.threat.add_low_hp(id, GameState.get_hp(id), GameState.member(id).max_hp)
-	_moves_left = {}
-	for i in _living():
-		_moves_left[i] = _move_count(i)
-	for i in _living():
-		if _alive().is_empty():
-			break
-		_foe_turn = i
-		_sync_turns()
-		if await _foe_status_turn(i):
+	_moves_left[i] = _move_count(i)
+	_sync_turns()
+	if await _foe_status_turn(i):
+		await _foe_attacks(i)
+		_moves_left[i] = 1
+		if _move_count(i) == 2 and foes[i].hp > 0 and not _alive().is_empty():
+			_sync_turns()
+			await _say("%s moves again!" % foes[i].label)
 			await _foe_attacks(i)
-			_moves_left[i] = 1
-			if _move_count(i) == 2 and foes[i].hp > 0 and not _alive().is_empty():
-				_sync_turns()
-				await _say("%s moves again!" % foes[i].label)
-				await _foe_attacks(i)
-			_moves_left[i] = 0
-		await _phoenix_check()
-		await _foe_status_end(i)
+		_moves_left[i] = 0
+	await _phoenix_check()
+	await _foe_status_end(i)
+	_foe_turn = -1
+
+
+func _end_round() -> void:
 	if _alive().is_empty():
 		_defeat()
 		return

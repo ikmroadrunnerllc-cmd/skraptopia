@@ -68,6 +68,7 @@ position = Vector2(394, 156)
 collision_layer = 0
 script = ExtResource("21_lemon")
 flag = &"lemon_slice_1"
+quest = &"lemonade_stand"
 message = "You found a lemon slice!"
 
 [node name="Sprite2D" type="Sprite2D" parent="LemonSlice1"]
@@ -90,6 +91,7 @@ position = Vector2(76, 244)
 collision_layer = 0
 script = ExtResource("21_lemon")
 flag = &"lemon_slice_2"
+quest = &"lemonade_stand"
 message = "You found a lemon slice!"
 
 [node name="Sprite2D" type="Sprite2D" parent="LemonSlice2"]
@@ -112,6 +114,7 @@ position = Vector2(188, 258)
 collision_layer = 0
 script = ExtResource("21_lemon")
 flag = &"lemon_slice_3"
+quest = &"lemonade_stand"
 message = "You found a lemon slice!"
 
 [node name="Sprite2D" type="Sprite2D" parent="LemonSlice3"]
