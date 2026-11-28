@@ -768,7 +768,7 @@ dialogue = SubResource("Resource_k1lc0")
 
 [sub_resource type="Resource" id="Resource_1u0gh"]
 script = ExtResource("8_svpca")
-lines = Array[String](["I saw a clay dragon fly over the castle once! ...Or maybe it was a cloud."])
+lines = Array[String](["I saw a big clay monster with lots of eyes by the castle once! ...Or maybe it was a cloud."])
 
 [sub_resource type="Resource" id="Resource_u1qd2"]
 script = ExtResource("15_mhvrg")
