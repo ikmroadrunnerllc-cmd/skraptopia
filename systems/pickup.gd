@@ -4,6 +4,7 @@ extends Area2D
 @export var flag: StringName = &""
 @export_multiline var message: String = ""
 @export var item: StringName = &""
+@export var quest: StringName = &""
 
 
 func _ready() -> void:
@@ -11,6 +12,17 @@ func _ready() -> void:
 		queue_free()
 		return
 	body_entered.connect(_on_body_entered)
+	if quest != &"" and QuestManager.get_state(quest) == QuestManager.State.NOT_STARTED:
+		hide()
+		set_deferred("monitoring", false)
+		QuestManager.quest_started.connect(_on_quest_started)
+
+
+func _on_quest_started(q: QuestData) -> void:
+	if q.id != quest:
+		return
+	show()
+	set_deferred("monitoring", true)
 
 
 func _on_body_entered(body: Node) -> void:
