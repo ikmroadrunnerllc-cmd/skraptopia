@@ -213,6 +213,19 @@ Built 2026-11-28: `Scenes/junk_lair/den_scene.gd` (talk on the first visit, flag
 3. "Somewhere far to the south, Yalboa the Arts n' Krafts Witch was waiting."
 4. "End of Level 1. Thank you for playing!"
 
+### Phase P1: Lair look  (target: Dec 4)  status: gate-check
+Goal: the junk lair looks like a junk lair instead of tinted grass.
+Needs: Phase C4a built (only the look changes, no layout or puzzle changes).
+Builds (all in `../skraptopia_dev_tools/build_lair.gd`, then rebuild `Scenes/junk_lair/*.tscn`):
+- Real floor tiles per room: tavern wood boards, dark cobblestone in the Scrap Path, hub and final room, orange brick in wing B, yellow stone in wing C, dark dirt in the den.
+- Ice fields drawn with ice tiles (wing A and the final room) and orange "kiln" tiles (wing B); wing C keeps its cream checker.
+- Junk piles (toy bricks, boxes, books, dice, cards, a teddy bear) on top of the rock walls in every room.
+Gate P1:
+- [x] P1.1 No errors on import or a game run
+- [x] P1.2 (530/530) Playtest still passes (every ice room is still solved in the engine, the tavern scene and den still play)
+- [x] P1.3 Screenshots `../skraptopia_dev_tools/screenshots/c4a_*.png` show the new look
+- [ ] P1.4 The user walks through the lair and says it looks OK
+
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.
