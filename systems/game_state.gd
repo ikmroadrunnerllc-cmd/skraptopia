@@ -42,6 +42,7 @@ const KEY_ITEMS := {
 	&"star_medal": ["Star Medal", "The party takes 15% less damage.", "res://assets/ui/kyrise/necklace_02d.png"],
 	&"block_a": ["Block A", "A wooden letter block. Iron Jaws was guarding it.", "res://assets/items/toys/toyset_32.png"],
 	&"block_b": ["Block B", "A wooden letter block, still warm from the kiln.", "res://assets/items/toys/toyset_32.png"],
+	&"needle_badge": ["Needle Badge", "Dropped by the thief. A badge shaped like a sewing needle: Yalboa's mark.", "res://assets/items/ninja_adventure/Other/Stamp.png"],
 	&"block_c": ["Block C", "A wooden letter block with a parade ribbon tied on.", "res://assets/items/toys/toyset_32.png"],
 }
 const BOSS_DROPS := {
