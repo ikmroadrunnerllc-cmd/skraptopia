@@ -33,7 +33,7 @@ In SkrapTopia everything and everyone is made of scrap: grassy plains of constru
 | **Level title** | Toy Box Kingdom |
 | **Grabber** | Demari gets trapped in the game world. |
 | **Bump** | The sacred item, the **SkrapBook**, is stolen from Asmara's castle chambers. |
-| **Climax** | Fighting the dirt clay dragon **Zephyrion** and taking back the SkrapBook. |
+| **Climax** | Fighting the dirt clay mercenary **Zephyrion** and taking back the SkrapBook. |
 | **Resolution** | Princess Asmara makes Demari her knight and grants them passage to the next kingdom. |
 | **Grand conflict** | Travel to the Arts n' Krafts Witch's castle and defeat the witch to escape the game world. |
 | **Immediate conflict** | Find the thief who stole the SkrapBook and return it to Asmara. That earns Demari passage to the next kingdom. |
@@ -75,7 +75,7 @@ Money · Magic · Status · Knowledge/intelligence · Memories · Mental stabili
 | **Demari** (player, they/them) | Undergrad student trapped in the game | Starts scared and confused. Ends self-assured, named Asmara's knight, and the user of the SkrapBook. |
 | **Casimir** | Tin soldier, Asmara's royal attendant | Little change. Becomes slightly more trusting of Demari and used to them. Leaves the kingdom with Demari at the end. |
 | **Princess Asmara** | Doll, ruler of the Toy Box Kingdom | Grows more confident in her plan against the witch once she finds out Demari can use the SkrapBook. Sees Demari as a pawn and a tool. |
-| **Zephyrion** | Dirt clay dragon, hired help, level boss | Is defeated and doesn't change ("dies as he was"). He's a character, not just a boss: he took the job for a commission because he needs money and stability, and he should get a convincing argument for his side. |
+| **Zephyrion** | Dirt clay mercenary (a many-eyed, ogre-like clay creature), hired help, level boss | Is defeated and doesn't change ("dies as he was"). He's a character, not just a boss: he took the job for a commission because he needs money and stability, and he should get a convincing argument for his side. |
 | **The thief ("Person A")** | Disguises themselves as a palace guard | Steals the SkrapBook and hands it to Zephyrion. |
 | **The Arts n' Krafts Witch** | Main villain, lives in a castle in the far south | Doesn't appear in this level, but their influence is felt through characters' dialogue. Uses memory-manipulation magic. |
 
@@ -88,7 +88,7 @@ Money · Magic · Status · Knowledge/intelligence · Memories · Mental stabili
 | Paper-Dactyl | Regular enemy | `.../paper_terodactyl` |
 | Mecha Orc | Regular enemy | `.../mecha_orc_knight`, `.../mecha_orc_lancer` |
 | Amfurrbians | Regular enemy | No art yet |
-| **Zephyrion**, the dirt clay dragon | **Level boss** | `.../zephyrion` |
+| **Zephyrion**, the dirt clay mercenary | **Level boss** | `.../zephyrion` |
 | Nappin Susa | Not in the design doc | `.../nappin_susa` (idle only) |
 
 ## Lore
@@ -146,7 +146,7 @@ These override anything above that disagrees with them. Deadline: **about Dec 7,
 ### Story
 
 - The witch is **Yalboa, the Arts n' Krafts Witch** (he/him). He doesn't appear in Level 1.
-- **Zephyrion** keeps his clay model (a multi-eyed clay creature) and the title "the Dirt Clay Dragon". The joke: *"You don't look much like a dragon." / "Commissions don't pay for wings."*
+- **Zephyrion** keeps his clay model (a multi-eyed, ogre-like clay creature). He is **not a dragon** and nothing calls him one (settled 2026-11-28): the model was meant to be a dragon, but it couldn't be sculpted. Title: "the Dirt Clay Mercenary". The tavern joke: *"How many eyes does one guy need?" / "All of them. I keep an eye on my money."*
 - Casimir is a **tin soldier**. His opening line becomes *"Oh goodness, great heavens! My arm! My freshly polished arm!"*
 - The tutorial enemy is the **Clay Sludge**, and it is **Person B**. A clue reveals this.
 - **The thief (Person A)** escapes while Zephyrion causes a scene, and drops a **Yalboa sewing-needle badge**. Their identity stays a mystery for later levels.

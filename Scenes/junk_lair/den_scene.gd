@@ -1,13 +1,13 @@
 extends Node
 
-const DRAGON_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
+const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
 const BOOK_LOOK: Texture2D = preload("res://assets/items/ninja_adventure/Object/Book.png")
 const THRONE_ROOM := "res://Scenes/castle/throne_room.tscn"
 const BOSS_SPOT := Vector2(312, 256)
 const TALK := [
 	["Zephyrion", "You followed me through all that junk? Fine. Let's talk business."],
 	["Zephyrion", "Yalboa pays in gold. Your princess pays in \"thank yous\"."],
-	["Zephyrion", "I'm a clay dragon in a kingdom of toys. Nobody hires clay."],
+	["Zephyrion", "I'm a lump of dirt clay in a kingdom of toys. Nobody hires clay."],
 	["Zephyrion", "I take the jobs I get."],
 	["Asmara", "You could have come to the castle."],
 	["Zephyrion", "And stood in line behind the tin soldiers? No thanks, Your Highness."],
@@ -46,21 +46,21 @@ func _talk() -> void:
 
 
 func _after_win() -> void:
-	var dragon := Sprite2D.new()
-	dragon.texture = DRAGON_LOOK
-	dragon.scale = Vector2.ONE * (56.0 / DRAGON_LOOK.get_height())
-	dragon.offset.y = -DRAGON_LOOK.get_height() * 0.5
-	dragon.position = BOSS_SPOT
-	get_parent().add_child(dragon)
+	var zephyrion := Sprite2D.new()
+	zephyrion.texture = ZEPHYRION_LOOK
+	zephyrion.scale = Vector2.ONE * (56.0 / ZEPHYRION_LOOK.get_height())
+	zephyrion.offset.y = -ZEPHYRION_LOOK.get_height() * 0.5
+	zephyrion.position = BOSS_SPOT
+	get_parent().add_child(zephyrion)
 	await _wait_ready()
 	GameState.lock(&"cutscene")
 	for line in LAST_WORDS:
 		await _say(line[0], line[1])
 	var t := create_tween().set_parallel()
-	t.tween_property(dragon, "scale:y", 0.0, 0.8)
-	t.tween_property(dragon, "modulate", Color(0.45, 0.3, 0.2), 0.8)
+	t.tween_property(zephyrion, "scale:y", 0.0, 0.8)
+	t.tween_property(zephyrion, "modulate", Color(0.45, 0.3, 0.2), 0.8)
 	await t.finished
-	dragon.queue_free()
+	zephyrion.queue_free()
 	var dirt := ColorRect.new()
 	dirt.color = Color(0.4, 0.28, 0.18)
 	dirt.size = Vector2(28, 6)

@@ -170,15 +170,15 @@ Built 2026-11-28: `Scenes/junk_lair/den_scene.gd` (talk on the first visit, flag
 - Casimir: That's no guard. That uniform is missing a sleeve!
 - Asmara: My SkrapBook!
 - Zephyrion: Ugh. Customers. I said a QUIET table.
-- Demari: You don't look much like a dragon.
-- Zephyrion: Commissions don't pay for wings.
+- Demari: How many eyes does one guy need?
+- Zephyrion: All of them. I keep an eye on my money.
 - Zephyrion: Book's mine now, princess. Bought and paid for... well, half paid.
 - "": Zephyrion flips the table! Mugs and plates fly everywhere!
 - "": In the mess, the fake guard bolts out the back door.
 - "": Something small and shiny clinks on the floor.
 - "": It's a badge shaped like a sewing needle. (key item: Needle Badge, "Dropped by the thief. A sewing needle... Yalboa's mark?")
 - Asmara: That's Yalboa's mark. So the witch is behind this.
-- Zephyrion: Gotta run. Fly. Crawl. Whatever.
+- Zephyrion: Gotta run. Roll. Ooze. Whatever.
 - "": Zephyrion drops through a trapdoor behind the bar!
 - Casimir: After him!
 **Block Hub** (first visit):
@@ -188,7 +188,7 @@ Built 2026-11-28: `Scenes/junk_lair/den_scene.gd` (talk on the first visit, flag
 **Den** (before the fight):
 - Zephyrion: You followed me through all that junk? Fine. Let's talk business.
 - Zephyrion: Yalboa pays in gold. Your princess pays in "thank yous".
-- Zephyrion: I'm a clay dragon in a kingdom of toys. Nobody hires clay. I take the jobs I get.
+- Zephyrion: I'm a lump of dirt clay in a kingdom of toys. Nobody hires clay. I take the jobs I get.
 - Asmara: You could have come to the castle.
 - Zephyrion: And stood in line behind the tin soldiers? No thanks, Your Highness.
 - Zephyrion: The book stays with me. Come and get it.

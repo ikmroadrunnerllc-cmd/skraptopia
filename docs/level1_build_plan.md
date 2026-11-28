@@ -215,7 +215,7 @@ Builds:
 - Tutorial scene: Casimir vs. the Clay Sludge (the script in the story doc), the tutorial battle, then Casimir joins.
 - Castle: talking with Asmara, the guard's interruption, the quest, and starting Buttons.
 - Clues 1 and 2 (any order), then clue 3, which unlocks the tavern.
-- Tavern: the thief escapes and drops the badge, Zephyrion's dialogue (including the dragon joke), the boss, his last line, and he crumbles into dirt.
+- Tavern: the thief escapes and drops the badge, Zephyrion's dialogue (including the many-eyes joke), the boss, his last line, and he crumbles into dirt.
 - Notebook pages for each new enemy; after the boss, the pages fly into the SkrapBook. Each bonus boss gets its own page. The notebook/SkrapBook uses the Paper UI pack.
 - The knighting at the castle, then the ending text screens.
 - Shrines: walk up, press confirm, save (and refill HP/MP); load from the title screen.
