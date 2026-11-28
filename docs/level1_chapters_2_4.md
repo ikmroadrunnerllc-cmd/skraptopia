@@ -256,6 +256,19 @@ Gate H2:
 - [x] H2.3 Screenshots `../skraptopia_dev_tools/screenshots/h2_*.png`
 - [ ] H2.4 The user walks into the houses and says OK
 
+### Phase P2: Boss area look  (target: Dec 5)  status: gate-check
+Goal: the three boss areas look like their themes instead of tinted grass (user asked to continue with the boss areas, 2026-11-28; the looks are the ones in the bible's boss-area table).
+Needs: nothing (only the look changes: no layout, quest, puzzle or fight changes).
+Builds (all in `../skraptopia_dev_tools/build_boss_areas.gd`, then rebuild `Scenes/boss_areas/*.tscn`):
+- The Ticking Fishbowl: marble-gravel floor, the bowl's water and edge drawn with real tiles, a sunken toy castle, seaweed and wind-up toys along the edges.
+- The Kiln Yard: a scorched floor, a real fire wall (orange kiln tiles and flames instead of colored boxes), a brick kiln behind Kilnoxx, clay pots and melted crayons.
+- The Parade Depot: a cobblestone yard, train tracks drawn as rails and ties, a parade gate made of a fence with red/white/blue bunting, a red-carpet stage, crates and barrels.
+Gate P2:
+- [x] P2.1 No errors on import or a game run
+- [x] P2.2 (559/559) Playtest still passes (keys, rocks, fire wall, whistle, all three boss fights)
+- [x] P2.3 Screenshots `../skraptopia_dev_tools/screenshots/ba_wide_*.png` show the new look
+- [ ] P2.4 The user walks the three areas and says they look OK
+
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.
 - Polish and balance, then battle phase B3 (jobs + passives) if there's time, then B4 and B5.
