@@ -313,3 +313,7 @@ These override anything above that disagrees with them. Deadline: **about Dec 7,
 ### Final dungeon (settled 2026-11-27)
 
 - **Zephyrion's junk lair replaces the tavern fight and the Toy Arena (user said yes, 2026-11-27).** The tavern scene still happens (the thief hands over the SkrapBook, runs and drops the badge), then everyone escapes through a trapdoor. Under it lies a new area stitched together from scraps of the three boss areas: fishbowl water, kiln stone and parade-depot tiles mixed, with enemies from all three. A mixed path leads to a puzzle hub with sockets for blocks A, B and C. Each socket opens a themed ice-slide wing (A water/ice, B kiln cracked tiles, C parade arrow tiles) that ends in a reward room holding one piece of an armor set. A final A-B-C-D ice puzzle opens Zephyrion's lair, the Level 1 final boss. Then the knighting and the ending. Built Dec 2-5; the old alley puzzle stays until then.
+
+### Menu (Phase E3)
+
+- **Menu layout (settled 2026-11-27, user picked A, classic):** party panel on the left (face, level, HP/MP), commands on the right, a bottom bar with the place, play time and Buttons. Not chosen: stacked pop-up windows (B), full-screen pages with big art (C).
