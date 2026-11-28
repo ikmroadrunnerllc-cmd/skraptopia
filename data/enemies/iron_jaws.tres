@@ -20,11 +20,6 @@ pick = 0
 effect = &"na_claw"
 conditions = Array[ExtResource("ai_cond")]([SubResource("AICondition_0_0")])
 
-[sub_resource type="Resource" id="AICondition_1_0"]
-script = ExtResource("ai_cond")
-check = 0
-value = 75
-
 [sub_resource type="Resource" id="AICondition_1_1"]
 script = ExtResource("ai_cond")
 check = 4
@@ -32,13 +27,13 @@ value = 30
 
 [sub_resource type="Resource" id="AIRule_1"]
 script = ExtResource("ai_rule")
-move_name = "Tidal Thrash"
+move_name = "Clay Splash"
 power = 0.6
 priority = 1
 weight = 10
 pick = 3
 effect = &"sp_impact"
-conditions = Array[ExtResource("ai_cond")]([SubResource("AICondition_1_0"), SubResource("AICondition_1_1")])
+conditions = Array[ExtResource("ai_cond")]([SubResource("AICondition_1_1")])
 
 [resource]
 script = ExtResource("2_script")
