@@ -89,7 +89,7 @@ Gate E2: equipping changes stats; set bonus only with all 3; each effect trigger
 - Set bonuses (all 3 pieces on one hero). Four planned bonuses need statuses or elements the battles don't have (enemies can't burn, slow or stun heroes), so they change:
   Cardboard +5 HP. Tin Soldier +10% DEF. Felt Wizard (Asmara) skills cost 1 less MP. Bottle-Cap 15% chance to block a hit.
   Fishbowl Diver **+3 Speed** (was immune to slow; faster heroes mean fewer enemy bonus moves). Kiln-Fired Clay **boss specials do half damage** (was immune to burn).
-  Parade Captain the party acts first on turn 1. Royal Guard **+4 DEF, +10 HP** (was can't be stunned). Bounty Hunter +25% Buttons and EXP. Dragon-Scale **+15% ATK, +10% DEF** (was halves elemental damage).
+  Parade Captain the party acts first on turn 1. Royal Guard **+4 DEF, +10 HP** (was can't be stunned). Bounty Hunter +25% Buttons and EXP. Dragon-Scale **+15% ATK, +10% DEF** (was halves elemental damage). Balance 2026-11-28: Dragon-Scale pieces give 3 DEF each (was 5; the full set nearly tripled a hero's DEF right before Zephyrion).
 - Weapons: Plain Steel +3, Fine Steel +6, Rose Blade +9 drain, Jeweled Sword +12 extra 15%, Ice Blade +8 slow 30%, Flame Blade +8 burn 30%, Candy-Cane Saber +7 bane machine, Vine Sword +9 poison 30%, Lightning Sword +11 extra 20%, Lemon-Slice Sword +6 drain, Feather Blade +14 first. Asmara: Twig Wand +2 ATK +5 MP, Crayon Staff +4 ATK +10 MP, Star Scepter +6 ATK +15 MP.
 - Accessories: Wind-Up Key +2 SPD, Lucky Button Ring +10% Buttons, Antidote Necklace heal 3 HP each round, Sticky Gloves +20% steal chance, Spare Battery +5 MP.
 - The user's own check for E2 moves into E3 (there's no Equip screen until then); E2 is proven by the playtest.

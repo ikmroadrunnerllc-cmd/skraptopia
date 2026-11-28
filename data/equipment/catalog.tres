@@ -634,10 +634,10 @@ tint = Color(0.75, 0.7, 0.65, 1)
 script = ExtResource("1_44rwj")
 id = &"dragon_scale_head"
 display_name = "Dragon-Scale Helm"
-description = "+5 DEF."
+description = "+3 DEF."
 slot = "head"
 stats = Dictionary[String, int]({
-"defense": 5
+"defense": 3
 })
 set_id = &"dragon_scale"
 icon = ExtResource("26_ro682")
@@ -647,10 +647,10 @@ tint = Color(0.6, 1, 0.6, 1)
 script = ExtResource("1_44rwj")
 id = &"dragon_scale_body"
 display_name = "Dragon-Scale Armor"
-description = "+5 DEF +15 HP."
+description = "+3 DEF +15 HP."
 slot = "body"
 stats = Dictionary[String, int]({
-"defense": 5,
+"defense": 3,
 "max_hp": 15
 })
 set_id = &"dragon_scale"
@@ -661,10 +661,10 @@ tint = Color(0.6, 1, 0.6, 1)
 script = ExtResource("1_44rwj")
 id = &"dragon_scale_feet"
 display_name = "Dragon-Scale Boots"
-description = "+5 DEF."
+description = "+3 DEF."
 slot = "feet"
 stats = Dictionary[String, int]({
-"defense": 5
+"defense": 3
 })
 set_id = &"dragon_scale"
 icon = ExtResource("18_dpeti")
