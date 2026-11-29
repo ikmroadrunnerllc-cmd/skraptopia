@@ -1,6 +1,8 @@
 class_name BlockPuzzle
 extends Node2D
 
+signal was_reset
+
 @export var blocks: Array[NodePath] = []
 @export var spots: Array[Vector2] = []
 @export var hidden_until: StringName = &"blocks_recovered"
@@ -43,6 +45,7 @@ func reset() -> void:
 	for p in blocks:
 		var b := get_node(p) as PushBlock
 		b.position = b.start
+	was_reset.emit()
 
 
 func _check() -> void:
