@@ -14,6 +14,8 @@ const BRIDGE := [
 	["", "Bobber launches across the clay water and lands right on the lever!"],
 ]
 const LEVER_SPOT := Vector2(360, 54)
+const HOP_STEP := 14.0
+const CLANK_SOUND := preload("res://assets/audio/game/sfx/world/step_wood.wav")
 
 var _bobber: Node2D
 var _fin: Node2D
@@ -47,13 +49,50 @@ func _circle_fin() -> void:
 func _hook() -> void:
 	await _wait_ready()
 	GameState.lock(&"cutscene")
-	for line in HOOK:
-		await _say(line[0], line[1])
+	var player := get_parent().get_node_or_null("player") as Node2D
+	var home := _bobber.position if _bobber else Vector2.ZERO
+	await _say(HOOK[0][0], HOOK[0][1])
+	if _bobber and player:
+		await _clank_to(player.position + Vector2(0, -24))
+	for i in range(1, HOOK.size()):
+		await _say(HOOK[i][0], HOOK[i][1])
 	GameState.set_flag(&"creek_intro")
 	GameState.unlock(&"cutscene")
-	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if _bobber and player:
 		await _bobber.interact(player)
+		while Dialogue.is_active():
+			await get_tree().process_frame
+		GameState.lock(&"cutscene")
+		await _clank_to(home)
+		GameState.unlock(&"cutscene")
+
+
+func _clank_to(target: Vector2) -> void:
+	var steps := maxi(1, ceili(_bobber.position.distance_to(target) / HOP_STEP))
+	var start := _bobber.position
+	for i in steps:
+		var from := _bobber.position
+		var to := start.lerp(target, float(i + 1) / steps)
+		_sound(CLANK_SOUND, -6.0, randf_range(1.2, 1.5))
+		var t := create_tween()
+		t.tween_method(func(k: float) -> void: _bobber.position = from.lerp(to, k) + Vector2(0, -6.0 * sin(k * PI)), 0.0, 1.0, 0.2)
+		if i % 3 == 2:
+			t.tween_property(_bobber, "rotation", 0.15, 0.06)
+			t.tween_property(_bobber, "rotation", -0.15, 0.06)
+			t.tween_property(_bobber, "rotation", 0.0, 0.06)
+		else:
+			t.tween_interval(0.08)
+		await t.finished
+
+
+func _sound(stream: AudioStream, db: float, pitch: float) -> void:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = db
+	p.pitch_scale = pitch
+	add_child(p)
+	p.play()
+	p.finished.connect(p.queue_free)
 
 
 func _on_flag(id: StringName) -> void:
