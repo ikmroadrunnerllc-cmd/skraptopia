@@ -5,11 +5,11 @@
 
 [sub_resource type="Resource" id="Resource_ns8ge"]
 script = ExtResource("1_kmtrr")
-lines = Array[String](["Follow the bottle caps up the bank. Mind the bushes, krrrk!"])
+lines = Array[String](["The Clay Bank's past the east gap. Mind the clay, krrrk!"])
 
 [sub_resource type="Resource" id="Resource_4081l"]
 script = ExtResource("1_kmtrr")
-lines = Array[String](["The tackle box is at the top of the bank. Krrk... hurry..."])
+lines = Array[String](["A spring from the Clay Bank, oil from the tackle box. Krrk... hurry..."])
 
 [sub_resource type="Resource" id="Resource_qsn10"]
 script = ExtResource("1_kmtrr")
@@ -21,7 +21,7 @@ lines = Array[String](["Ribbit... I'll just stand here. Rusting. Krrrk."])
 
 [sub_resource type="Resource" id="Resource_scrrm"]
 script = ExtResource("1_kmtrr")
-lines = Array[String](["Krrrk... there's a Tin Oil Can in my old tackle box, way up the creek bank.", "Something nasty moved into that box. Will you fetch the can for me?"])
+lines = Array[String](["Krrrk... my spring's rusted solid. I need a brand-new spring and a can of oil.", "The new spring washed down to the Clay Bank, through the gap east of the dock. The oil can's in my old tackle box, up the creek bank.", "Will you fetch them for me?"])
 choices = Array[String](["I'll do it.", "Not right now."])
 
 [sub_resource type="Resource" id="Resource_6s5cy"]
@@ -31,9 +31,10 @@ lines = Array[String](["You found it! Quick, quick, right on my key!"])
 [resource]
 script = ExtResource("2_0f4w1")
 id = &"oil_spring"
-title = "Oil the Spring"
-description = "Fetch the Tin Oil Can from the old tackle box at the top of the creek bank, so Bobber can lower the drawbridge."
-required_flags = Array[StringName]([&"oil_can_found"])
+title = "Fix Bobber"
+description = "Bring Bobber a New Spring from the Clay Bank and the Tin Oil Can from his old tackle box, so he can lower the drawbridge."
+required_count = 2
+required_flags = Array[StringName]([&"spring_found", &"oil_can_found"])
 completion_flag = &"bridge_down"
 reward_exp = 30
 offer_dialogue = SubResource("Resource_scrrm")

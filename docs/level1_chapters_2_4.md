@@ -278,7 +278,7 @@ Gate P2:
 ## Boss regions (user design, 2026-11-28; replaces the "Ticking Fishbowl" area and its Wind the Rocks quest)
 Each boss area becomes a bigger region with its own story, helper and quest chain. Area 1 is designed by the user (below); Areas 2 and 3 follow once the user writes them. User picked **option A** for enemies: no new enemy art now; the Creek uses Clay Sludge, Pipe Spider and Frost Spider (Paperclip Eels and Bottle-Cap Crabs later if there's time).
 
-### Phase R1: Clay-Bank Creek — Iron Jaws (Block A)  status: todo
+### Phase R1: Clay-Bank Creek — Iron Jaws (Block A)  status: done (user OK 2026-11-29)
 Helper: **Bobber the Wind-Up Frog** (MaskFrog sheet). Goal: oil Bobber's spring so he can lower the drawbridge to Iron Jaws' cove.
 Way in: same as the Fishbowl (the hidden bush gap in Playroom Woods). Maps: `clay_bank_creek.tscn` + `sunken_cove.tscn` (new builder `../skraptopia_dev_tools/build_creek.gd`); the old `fishbowl.tscn` and quest `wind_keys` go away. The gear on `rocks_raised` (Ice Blade + Fishbowl Diver set) moves to the new flag `bridge_down`.
 1. **Entrance & the hook.** A shrine right by the entrance path. Ahead, a wooden toy dock over a shallow clay sea with paper reeds.
@@ -296,6 +296,27 @@ Way in: same as the Fishbowl (the hidden bush gap in Playroom Woods). Maps: `cla
    - Phase 2: faster, and a **telegraphed Wind-Up Chomp**: a warning turn ("Iron Jaws winds its key back..."), then a big bite; a hero who Defends takes a quarter. (No interrupt system.)
 5. **Aftermath.** Cutscene: Iron Jaws' main spring pops harmlessly out of its back; it shudders, winds down and spits Block A onto the dock. The party gets **Block A**; Bobber hops over with a pouch of Buttons and a healing item. Asmara: "One block down. Two to go. Let's move."
 Build order: R1a maps, R1b quest + cutscenes, R1c boss changes. Each with playtest checks (scenes play once, accept → oil can → bridge, Defend cuts the chomp, Block A and rewards once), screenshots, then the user test.
+
+### Phase R2: Three puzzle areas on the way to Iron Jaws  (user design, 2026-11-29)
+Replaces the single creek bank and the one-item oil quest. Bobber needs **3 pieces**: New Spring, Tin Oil Can, Wind-Up Key. Each area has one puzzle; solving it gives that piece and opens a path to the next area. Sunken Cove and the Iron Jaws fight stay as built in R1.
+Route: Playroom Woods (hidden bush gap) → **Bobber's Dock** (the current `clay_bank_creek.tscn`, cut down: shrine, dock, Bobber, bridge to the Cove) → **Area 1 Clay Bank** → **Area 2 Oil Pit** → **Area 3 Drift Channel** → one-way shortcut back to the Dock → give Bobber all 3 → bridge → Sunken Cove.
+Quest `oil_spring` becomes **"Fix Bobber"**: flags `spring_found`, `oil_can_found`, `wind_key_found`; done `bridge_down` (gear on `bridge_down` unchanged). Key items `new_spring`, `tin_oil_can`, `wind_up_key`. Pieces only appear after the quest is accepted (CONTENT_RULES). The Bottle-Cap Helm side chest moves to Area 1.
+Art: existing tiles first. User's new `tiles/` pack (mud, murky water, shores, reeds, lily pads) waits until its source/license is known. Lantern Pond (red bobber = cork, bucket = tin can, ripple) and Pixel Splash FX (tinted dark = oil splash) are OK to ship.
+
+#### R2a: Bobber's Dock + Area 1 Clay Bank  (target: Nov 30)  status: todo
+- Dock cut down; new exit Dock → Clay Bank. Hook scene + quest offer stay ("I need 3 things: a new spring, oil, and my wind-up key").
+- `clay_bank.tscn`: a muddy bank with a clay stream cutting across it. Push 3 clay blocks into the gaps of a dam (`push_block.gd` + `block_puzzle.gd`); when all 3 are in, the stream dries up (flag `bank_dammed`) and a path opens. **New Spring** on the far side. Side chest (Bottle-Cap Helm). 1-2 bush fights.
+- Gate: G R2a.1 import + run no errors; .2 playtest: quest → dam 3 blocks → `bank_dammed` → spring gives `spring_found`, path to Area 2 open only after; .3 screenshot; .4 user tries it.
+
+#### R2b: Area 2 Oil Pit  (target: Dec 1)  status: todo
+- `oil_pit.tscn`: a dark oil pit with the Tin Oil Can on a center rock. New `systems/hop_grid.gd`: hop between stones in any direction (always 1-2 tiles apart, bright rim on safe stones); **sinking stones** (tin cans, rotten planks) go under about 1 s after you land; falling in oil = dark splash, back on the last safe stone.
+- Step 1: push a boulder/crate into the oil edge, it becomes the first stone. Step 2: hop to the center. Grabbing the can starts the tackle-box ambush (one time), then hop back out; the path to Area 3 opens (`oil_can_found`).
+- Gate: .1 no errors; .2 playtest: boulder makes a stone, sinking stone drops you back to the last safe one, can → ambush once, path opens; .3 screenshot; .4 user tries it.
+
+#### R2c: Area 3 Drift Channel + hand-in  (target: Dec 2)  status: todo
+- `drift_channel.tscn`: clay water flowing toward the Cove; red cork bobbers drift along fixed loops. Stand on a cork and it carries you; time hops cork to cork (Frogger style). Fall in = back on the bank. **Wind-Up Key** on the far island; then a one-way shortcut back to the Dock.
+- Dock: with all 3 pieces, cutscene: Demari fits the spring, oils it, winds the key; Bobber launches onto the lever, bridge slams down (existing scene), `bridge_down`.
+- Gate: .1 no errors; .2 playtest: corks move and carry the player, falling resets, key → shortcut, hand-in needs all 3 then `bridge_down`, Cove + boss still work (old BA1 checks updated); .3 screenshot; .4 user plays all 3 areas through to Iron Jaws.
 
 ## After the story (Dec 4–6)
 - **Target length: about 1 hour of play for Level 1** (user, 2026-11-26). The story chapters come first. Then add in-between content (side areas, extra fights, townsfolk errands) until a playthrough takes about an hour. Nothing extra goes in before the story is finished. First in-between item (settled 2026-11-26): rework the old village (`Scenes/main.tscn`) into a Toy Box hamlet side area with its own mini quest and a shop. Second (settled 2026-11-26): every Block Town building enterable, from one reusable room template, each house with a hint, joke, small item or errand.
