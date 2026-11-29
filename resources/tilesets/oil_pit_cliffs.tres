@@ -1,0 +1,18 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/tiles/mana_seed/seasonal sample (autumn).png" id="1_0kf0b"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oh3e7"]
+texture = ExtResource("1_0kf0b")
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+
+[resource]
+sources/0 = SubResource("TileSetAtlasSource_oh3e7")

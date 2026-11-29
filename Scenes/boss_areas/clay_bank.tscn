@@ -1,56 +1,46 @@
 [gd_scene format=4]
 
-[ext_resource type="TileSet" path="res://resources/tilesets/creek_swamp.tres" id="1_7juqr"]
-[ext_resource type="Texture2D" path="res://assets/tiles/creek_swamp/mangrove_roots_01.png" id="2_vnt4b"]
-[ext_resource type="Texture2D" path="res://assets/tiles/creek_swamp/mangrove_roots_02.png" id="3_2jsja"]
-[ext_resource type="Texture2D" path="res://assets/items/creek/pond_dace.png" id="4_fam5r"]
-[ext_resource type="Texture2D" path="res://assets/items/creek/whisker_catfish.png" id="5_qki5w"]
-[ext_resource type="Texture2D" path="res://assets/items/creek/ripple.png" id="6_miwi6"]
-[ext_resource type="Texture2D" path="res://assets/items/creek/rose_crab.png" id="7_xbgbv"]
-[ext_resource type="TileSet" path="res://resources/tilesets/ninja_adventure.tres" id="8_x3q37"]
-[ext_resource type="Script" path="res://systems/scene_exit.gd" id="9_5fp4v"]
-[ext_resource type="PackedScene" path="res://PlayerScene.tscn" id="10_v34fq"]
-[ext_resource type="Script" path="res://Scripts/player_scene.gd" id="11_be0mq"]
-[ext_resource type="Script" path="res://systems/block_puzzle.gd" id="12_frud5"]
-[ext_resource type="Script" path="res://systems/push_block.gd" id="13_53xh4"]
-[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Object/CrateEmpty.png" id="14_gwsbe"]
-[ext_resource type="Theme" path="res://ui/themes/jrpg_theme.tres" id="15_3wrx5"]
-[ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetNature.png" id="16_p4ecm"]
-[ext_resource type="Script" path="res://systems/pickup.gd" id="17_rtm3w"]
-[ext_resource type="Texture2D" path="res://assets/items/creek/new_spring.png" id="18_xybgs"]
-[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Treasure/LittleTreasureChest.png" id="19_fi87n"]
-[ext_resource type="PackedScene" path="res://npcs/signpost.tscn" id="20_itp68"]
-[ext_resource type="Script" path="res://npcs/signpost.gd" id="21_mjcpy"]
-[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="22_88e31"]
-[ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="23_es4e6"]
-[ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="24_53ing"]
-[ext_resource type="Resource" path="res://data/enemies/clay_sludge.tres" id="25_eh65q"]
-[ext_resource type="Script" path="res://resources/enemy_data.gd" id="26_ycviq"]
-[ext_resource type="Resource" path="res://data/enemies/pipe_spider.tres" id="27_ifya6"]
-[ext_resource type="Resource" path="res://data/enemies/frost_spider.tres" id="28_0pt7u"]
-[ext_resource type="AudioStream" path="res://assets/audio/game/music/area_fishbowl.ogg" id="29_1klvm"]
-[ext_resource type="Script" path="res://Scenes/boss_areas/clay_bank_scene.gd" id="30_bxr3a"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mp6ti"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_685pj"]
-size = Vector2(48, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4aeal"]
-size = Vector2(96, 304)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6jopy"]
-size = Vector2(16, 16)
+[ext_resource type="TileSet" path="res://resources/tilesets/creek_swamp.tres" id="1_2jsja"]
+[ext_resource type="Texture2D" path="res://assets/tiles/creek_swamp/mangrove_roots_02.png" id="2_fam5r"]
+[ext_resource type="Texture2D" path="res://assets/tiles/creek_swamp/mangrove_roots_01.png" id="3_qki5w"]
+[ext_resource type="Texture2D" path="res://assets/items/creek/pond_dace.png" id="4_miwi6"]
+[ext_resource type="Texture2D" path="res://assets/items/creek/whisker_catfish.png" id="5_xbgbv"]
+[ext_resource type="Texture2D" path="res://assets/items/creek/ripple.png" id="6_x3q37"]
+[ext_resource type="Texture2D" path="res://assets/items/creek/rose_crab.png" id="7_5fp4v"]
+[ext_resource type="TileSet" path="res://resources/tilesets/ninja_adventure.tres" id="8_v34fq"]
+[ext_resource type="Script" path="res://systems/scene_exit.gd" id="9_be0mq"]
+[ext_resource type="PackedScene" path="res://PlayerScene.tscn" id="10_frud5"]
+[ext_resource type="Script" path="res://Scripts/player_scene.gd" id="11_53xh4"]
+[ext_resource type="Script" path="res://systems/block_puzzle.gd" id="12_gwsbe"]
+[ext_resource type="Script" path="res://systems/push_block.gd" id="13_3wrx5"]
+[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Object/CrateEmpty.png" id="14_p4ecm"]
+[ext_resource type="Theme" path="res://ui/themes/jrpg_theme.tres" id="15_rtm3w"]
+[ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetNature.png" id="16_xybgs"]
+[ext_resource type="Script" path="res://systems/pickup.gd" id="17_fi87n"]
+[ext_resource type="Texture2D" path="res://assets/items/creek/new_spring.png" id="18_itp68"]
+[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Treasure/LittleTreasureChest.png" id="19_mjcpy"]
+[ext_resource type="PackedScene" path="res://npcs/signpost.tscn" id="20_88e31"]
+[ext_resource type="Script" path="res://npcs/signpost.gd" id="21_es4e6"]
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="22_53ing"]
+[ext_resource type="Script" path="res://systems/flag_switch.gd" id="23_eh65q"]
+[ext_resource type="Texture2D" path="res://assets/items/toys/toyset_32.png" id="24_ycviq"]
+[ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="25_ifya6"]
+[ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="26_0pt7u"]
+[ext_resource type="Resource" path="res://data/enemies/clay_sludge.tres" id="27_1klvm"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="28_bxr3a"]
+[ext_resource type="Resource" path="res://data/enemies/pipe_spider.tres" id="29_mp6ti"]
+[ext_resource type="Resource" path="res://data/enemies/frost_spider.tres" id="30_685pj"]
+[ext_resource type="AudioStream" path="res://assets/audio/game/music/area_fishbowl.ogg" id="31_4aeal"]
+[ext_resource type="Script" path="res://Scenes/boss_areas/clay_bank_scene.gd" id="32_6jopy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5uv8n"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mkouo"]
-size = Vector2(16, 16)
+size = Vector2(48, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oqefh"]
-size = Vector2(16, 16)
+size = Vector2(96, 304)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pbxlc"]
 size = Vector2(16, 16)
@@ -101,58 +91,58 @@ size = Vector2(16, 16)
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8m47i"]
-size = Vector2(64, 48)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tloed"]
-size = Vector2(768, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xbju3"]
-size = Vector2(768, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a4nly"]
-size = Vector2(32, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4hqx8"]
-size = Vector2(192, 16)
+size = Vector2(64, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iiarh"]
-size = Vector2(32, 16)
+size = Vector2(768, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kxeb8"]
-size = Vector2(32, 16)
+size = Vector2(768, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_njll5"]
-size = Vector2(192, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p7pgl"]
-size = Vector2(32, 16)
+size = Vector2(192, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xmqho"]
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dncb0"]
-size = Vector2(192, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ym22v"]
-size = Vector2(32, 16)
+size = Vector2(192, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g0070"]
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rvhih"]
-size = Vector2(192, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gs1p4"]
-size = Vector2(32, 16)
+size = Vector2(192, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h6nql"]
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wwmt4"]
-size = Vector2(48, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rreey"]
-size = Vector2(32, 16)
+size = Vector2(192, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_81itc"]
 size = Vector2(32, 16)
@@ -161,7 +151,7 @@ size = Vector2(32, 16)
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gq5vb"]
-size = Vector2(32, 16)
+size = Vector2(48, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xf8gr"]
 size = Vector2(32, 16)
@@ -194,10 +184,10 @@ size = Vector2(32, 16)
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1yv7"]
-size = Vector2(16, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dtwrp"]
-size = Vector2(16, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x3x30"]
 size = Vector2(32, 16)
@@ -215,67 +205,67 @@ size = Vector2(16, 16)
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uybxm"]
-size = Vector2(32, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lgfgp"]
 size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b2qnj"]
-size = Vector2(16, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_75v28"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pddyg"]
-size = Vector2(128, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1qpm"]
-size = Vector2(112, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygcum"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh8e4"]
-size = Vector2(128, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxaot"]
-size = Vector2(112, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nncyh"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntu63"]
-size = Vector2(128, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ar04s"]
-size = Vector2(112, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0ms4"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fid6w"]
-size = Vector2(128, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhpvf"]
-size = Vector2(112, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbrye"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5c8g"]
-size = Vector2(128, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bgwf"]
-size = Vector2(112, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8htu"]
-size = Vector2(176, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgguq"]
 size = Vector2(16, 16)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxjk8"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pddyg"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1qpm"]
 size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygcum"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh8e4"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxaot"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nncyh"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ntu63"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ar04s"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0ms4"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fid6w"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mhpvf"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbrye"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5c8g"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4bgwf"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x8htu"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tgguq"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxjk8"]
+size = Vector2(176, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dadgb"]
 size = Vector2(16, 16)
@@ -290,40 +280,40 @@ size = Vector2(16, 16)
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sbkde"]
-size = Vector2(32, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hg423"]
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cogrj"]
-size = Vector2(16, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_itky0"]
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fvy7e"]
-size = Vector2(32, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x5r41"]
-size = Vector2(16, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xg7he"]
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d52im"]
-size = Vector2(768, 16)
+size = Vector2(16, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_242up"]
-size = Vector2(768, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lx7tq"]
-size = Vector2(4, 64)
+size = Vector2(768, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mvwkq"]
-size = Vector2(14, 14)
+size = Vector2(768, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_u5vm4"]
-radius = 18.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5vm4"]
+size = Vector2(4, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_82f6s"]
 size = Vector2(14, 14)
@@ -337,1445 +327,1465 @@ size = Vector2(14, 14)
 [sub_resource type="CircleShape2D" id="CircleShape2D_0fvik"]
 radius = 18.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l2flt"]
-atlas = ExtResource("16_p4ecm")
-region = Rect2(288, 144, 16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbjm3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l2flt"]
 size = Vector2(14, 14)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_6qvon"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_gbjm3"]
 radius = 18.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qvon"]
+atlas = ExtResource("16_xybgs")
+region = Rect2(288, 144, 16, 16)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ausc"]
-size = Vector2(144, 144)
+size = Vector2(14, 14)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i0jat"]
-radius = 7.0
+radius = 18.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y1vje"]
-atlas = ExtResource("19_fi87n")
-region = Rect2(0, 0, 16, 16)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y1vje"]
+size = Vector2(144, 144)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kh5ev"]
 radius = 7.0
 
-[sub_resource type="Resource" id="Resource_bha2e"]
-script = ExtResource("22_88e31")
+[sub_resource type="AtlasTexture" id="AtlasTexture_bha2e"]
+atlas = ExtResource("19_mjcpy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8xbkx"]
+radius = 7.0
+
+[sub_resource type="Resource" id="Resource_tj6xa"]
+script = ExtResource("22_53ing")
 lines = Array[String](["The old dam lost three bricks and the clay stream runs wild. Three crates might plug it."])
 
-[sub_resource type="Resource" id="Resource_8xbkx"]
-script = ExtResource("22_88e31")
-lines = Array[String](["East: the Oil Pit. The path is still being cleared."])
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1i82"]
+size = Vector2(16, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tj6xa"]
-atlas = ExtResource("16_p4ecm")
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwk8m"]
+atlas = ExtResource("24_ycviq")
+region = Rect2(352, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6gsh"]
+atlas = ExtResource("24_ycviq")
+region = Rect2(352, 224, 32, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glip4"]
+size = Vector2(4, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32ipg"]
+atlas = ExtResource("16_xybgs")
 region = Rect2(16, 160, 16, 16)
 
-[node name="ClayBank" type="Node2D" unique_id=2106130998]
+[node name="ClayBank" type="Node2D" unique_id=1692733088]
 y_sort_enabled = true
 metadata/camera_limits = Rect2i(0, 0, 768, 448)
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=1832770187]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1278650872]
 modulate = Color(1.35, 1.15, 0.95, 1)
 z_index = -3
-tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAACAAEACgAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAwAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAwAAAAAAAAAIAAEAAwAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAwAAAAAAAAALAAEAAgAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAwAAAAAAAAAQAAEAAgAAAAAAAAARAAEACgAAAAAAAAASAAEAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAgAAAAAAAAAWAAEAAQAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAAAAAAAAAAAFAAIACwAAAAAAAAAGAAIAAwAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAwAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAwAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAQAAAAAAAAAPAAIAAwAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAgAAAAAAAAAVAAIAAwAAAAAAAAAWAAIAAwAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAgAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAwAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAgAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAgAAAAAAAAAMAAMAAgAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAgAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAgAAAAAAAAASAAMAAwAAAAAAAAATAAMAAgAAAAAAAAAUAAMAAwAAAAAAAAAVAAMAAwAAAAAAAAAWAAMAAgAAAAAAAAABAAQAAQAAAAAAAAACAAQAAAAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAgAAAAAAAAAGAAQAAQAAAAAAAAAHAAQAAQAAAAAAAAAIAAQAAwAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAgAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAwAAAAAAAAANAAQAAgAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAwAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAgAAAAAAAAASAAQAAQAAAAAAAAATAAQAAQAAAAAAAAAUAAQACwAAAAAAAAAVAAQAAwAAAAAAAAAWAAQAAgAAAAAAAAABAAUAAgAAAAAAAAACAAUAAgAAAAAAAAADAAUAAwAAAAAAAAAEAAUAAgAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAgAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAAKAAUAAgAAAAAAAAALAAUAAwAAAAAAAAAMAAUAAwAAAAAAAAANAAUAAgAAAAAAAAAOAAUAAQAAAAAAAAAPAAUAAwAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAgAAAAAAAAATAAUAAAAAAAAAAAAUAAUAAQAAAAAAAAAVAAUAAQAAAAAAAAAWAAUAAwAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAwAAAAAAAAAEAAYAAQAAAAAAAAAFAAYAAwAAAAAAAAAGAAYAAwAAAAAAAAAHAAYAAgAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAgAAAAAAAAAKAAYACgAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAQAAAAAAAAANAAYAAQAAAAAAAAAOAAYAAAAAAAAAAAAPAAYACwAAAAAAAAAQAAYAAgAAAAAAAAARAAYAAgAAAAAAAAASAAYAAAAAAAAAAAATAAYAAQAAAAAAAAAUAAYAAQAAAAAAAAAVAAYAAAAAAAAAAAAWAAYAAwAAAAAAAAABAAcAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAgAAAAAAAAAFAAcAAgAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAcAAwAAAAAAAAAMAAcAAQAAAAAAAAANAAcAAgAAAAAAAAAOAAcAAwAAAAAAAAAPAAcAAQAAAAAAAAAQAAcAAgAAAAAAAAARAAcAAAAAAAAAAAASAAcAAQAAAAAAAAATAAcAAQAAAAAAAAAUAAcAAAAAAAAAAAAVAAcAAAAAAAAAAAAWAAcAAQAAAAAAAAABAAgAAQAAAAAAAAACAAgAAQAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAwAAAAAAAAAFAAgAAgAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAQAAAAAAAAAIAAgAAwAAAAAAAAAJAAgAAwAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAgAAAAAAAAAMAAgAAgAAAAAAAAANAAgAAwAAAAAAAAAOAAgAAwAAAAAAAAAPAAgAAwAAAAAAAAAQAAgAAgAAAAAAAAARAAgAAgAAAAAAAAASAAgAAgAAAAAAAAATAAgAAAAAAAAAAAAUAAgAAAAAAAAAAAAVAAgAAgAAAAAAAAAWAAgACgAAAAAAAAABAAkAAQAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAwAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAwAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAgAAAAAAAAAMAAkAAgAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAwAAAAAAAAAQAAkAAwAAAAAAAAARAAkAAAAAAAAAAAASAAkAAQAAAAAAAAATAAkAAwAAAAAAAAAUAAkAAQAAAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAAAAAAAAAAAAAoAAwAAAAAAAAABAAoAAAAAAAAAAAACAAoAAgAAAAAAAAADAAoAAQAAAAAAAAAEAAoAAQAAAAAAAAAFAAoAAgAAAAAAAAAGAAoAAgAAAAAAAAAHAAoAAwAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAgAAAAAAAAALAAoAAQAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAQAAAAAAAAAOAAoAAQAAAAAAAAAPAAoAAwAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAwAAAAAAAAASAAoAAgAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAQAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAgAAAAAAAAAAAAsAAwAAAAAAAAABAAsAAQAAAAAAAAACAAsAAgAAAAAAAAADAAsAAQAAAAAAAAAEAAsAAgAAAAAAAAAFAAsAAgAAAAAAAAAGAAsAAQAAAAAAAAAHAAsAAwAAAAAAAAAIAAsAAwAAAAAAAAAJAAsACwAAAAAAAAAKAAsAAwAAAAAAAAALAAsAAQAAAAAAAAAMAAsAAQAAAAAAAAANAAsAAwAAAAAAAAAOAAsAAwAAAAAAAAAPAAsAAAAAAAAAAAAQAAsACgAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsACwAAAAAAAAAUAAsAAAAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAwAAAAAAAAABAAwACwAAAAAAAAACAAwAAwAAAAAAAAADAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAwAAAAAAAAAGAAwACwAAAAAAAAAHAAwAAQAAAAAAAAAIAAwAAwAAAAAAAAAJAAwAAQAAAAAAAAAKAAwAAAAAAAAAAAALAAwAAwAAAAAAAAAMAAwAAQAAAAAAAAANAAwAAwAAAAAAAAAOAAwAAgAAAAAAAAAPAAwAAwAAAAAAAAAQAAwAAwAAAAAAAAARAAwAAgAAAAAAAAASAAwAAwAAAAAAAAATAAwAAwAAAAAAAAAUAAwAAAAAAAAAAAAVAAwAAwAAAAAAAAAWAAwAAgAAAAAAAAA=")
-tile_set = ExtResource("1_7juqr")
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAAAAAACAAEACgAAAAAAAAADAAEAAgAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAwAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAQAAAAAAAAARAAEACwAAAAAAAAASAAEAAgAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAAAAAAAAAAAWAAEAAwAAAAAAAAABAAIAAAAAAAAAAAACAAIAAQAAAAAAAAADAAIAAwAAAAAAAAAEAAIAAQAAAAAAAAAFAAIACwAAAAAAAAAGAAIAAwAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAwAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAwAAAAAAAAAOAAIAAwAAAAAAAAAPAAIAAgAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAwAAAAAAAAASAAIAAwAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAwAAAAAAAAAVAAIAAgAAAAAAAAAWAAIAAQAAAAAAAAABAAMAAAAAAAAAAAACAAMAAwAAAAAAAAADAAMAAgAAAAAAAAAEAAMAAwAAAAAAAAAFAAMAAwAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAwAAAAAAAAAIAAMAAwAAAAAAAAAJAAMAAgAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAwAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAgAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAgAAAAAAAAATAAMAAAAAAAAAAAAUAAMAAQAAAAAAAAAVAAMAAgAAAAAAAAAWAAMAAwAAAAAAAAABAAQAAwAAAAAAAAACAAQAAgAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAwAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAwAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAgAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAQAAAAAAAAAMAAQAAwAAAAAAAAANAAQAAQAAAAAAAAAOAAQAAgAAAAAAAAAPAAQAAQAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAgAAAAAAAAASAAQAAQAAAAAAAAATAAQAAQAAAAAAAAAUAAQACgAAAAAAAAAVAAQAAgAAAAAAAAAWAAQAAAAAAAAAAAABAAUAAwAAAAAAAAACAAUAAgAAAAAAAAADAAUAAgAAAAAAAAAEAAUAAgAAAAAAAAAFAAUAAgAAAAAAAAAGAAUAAwAAAAAAAAAHAAUAAwAAAAAAAAAIAAUAAwAAAAAAAAAJAAUAAwAAAAAAAAAKAAUAAgAAAAAAAAALAAUAAwAAAAAAAAAMAAUAAwAAAAAAAAANAAUAAQAAAAAAAAAOAAUAAgAAAAAAAAAPAAUAAwAAAAAAAAAQAAUAAwAAAAAAAAARAAUAAgAAAAAAAAASAAUAAgAAAAAAAAATAAUAAgAAAAAAAAAUAAUAAAAAAAAAAAAVAAUAAgAAAAAAAAAWAAUAAgAAAAAAAAABAAYAAwAAAAAAAAACAAYAAwAAAAAAAAADAAYAAgAAAAAAAAAEAAYAAgAAAAAAAAAFAAYAAgAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAwAAAAAAAAAIAAYAAgAAAAAAAAAJAAYAAwAAAAAAAAAKAAYACwAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAQAAAAAAAAANAAYAAwAAAAAAAAAOAAYAAAAAAAAAAAAPAAYACwAAAAAAAAAQAAYAAwAAAAAAAAARAAYAAQAAAAAAAAASAAYAAAAAAAAAAAATAAYAAwAAAAAAAAAUAAYAAAAAAAAAAAAVAAYAAAAAAAAAAAAWAAYAAAAAAAAAAAAXAAYAAQAAAAAAAAABAAcAAQAAAAAAAAACAAcAAwAAAAAAAAADAAcAAgAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAQAAAAAAAAAGAAcAAgAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAgAAAAAAAAAJAAcAAQAAAAAAAAAKAAcAAwAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAgAAAAAAAAAOAAcAAQAAAAAAAAAPAAcAAgAAAAAAAAAQAAcAAwAAAAAAAAARAAcAAwAAAAAAAAASAAcAAgAAAAAAAAATAAcAAAAAAAAAAAAUAAcAAAAAAAAAAAAVAAcAAQAAAAAAAAAWAAcAAgAAAAAAAAABAAgAAAAAAAAAAAACAAgAAwAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAgAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAgAAAAAAAAAJAAgAAQAAAAAAAAAKAAgAAgAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAwAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAgAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAgAAAAAAAAASAAgAAwAAAAAAAAATAAgAAwAAAAAAAAAUAAgAAwAAAAAAAAAVAAgAAAAAAAAAAAAWAAgACgAAAAAAAAABAAkAAgAAAAAAAAACAAkAAgAAAAAAAAADAAkAAgAAAAAAAAAEAAkAAgAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAgAAAAAAAAAIAAkAAwAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAgAAAAAAAAAMAAkAAgAAAAAAAAANAAkAAwAAAAAAAAAOAAkAAwAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAgAAAAAAAAARAAkAAAAAAAAAAAASAAkAAwAAAAAAAAATAAkAAgAAAAAAAAAUAAkAAgAAAAAAAAAVAAkAAwAAAAAAAAAWAAkAAQAAAAAAAAAAAAoAAQAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAwAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAwAAAAAAAAAGAAoAAgAAAAAAAAAHAAoAAwAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAgAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAgAAAAAAAAAOAAoAAgAAAAAAAAAPAAoAAQAAAAAAAAAQAAoAAQAAAAAAAAARAAoAAQAAAAAAAAASAAoAAwAAAAAAAAATAAoAAwAAAAAAAAAUAAoAAgAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAsAAAAAAAAAAAACAAsAAwAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAwAAAAAAAAAGAAsAAgAAAAAAAAAHAAsAAgAAAAAAAAAIAAsAAwAAAAAAAAAJAAsACwAAAAAAAAAKAAsAAgAAAAAAAAALAAsAAwAAAAAAAAAMAAsAAgAAAAAAAAANAAsAAQAAAAAAAAAOAAsAAwAAAAAAAAAPAAsAAwAAAAAAAAAQAAsACwAAAAAAAAARAAsAAAAAAAAAAAASAAsAAQAAAAAAAAATAAsACgAAAAAAAAAUAAsAAwAAAAAAAAAVAAsAAAAAAAAAAAAWAAsAAAAAAAAAAAABAAwACwAAAAAAAAACAAwAAwAAAAAAAAADAAwAAwAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAgAAAAAAAAAGAAwACgAAAAAAAAAHAAwAAgAAAAAAAAAIAAwAAgAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAQAAAAAAAAALAAwAAwAAAAAAAAAMAAwAAgAAAAAAAAANAAwAAQAAAAAAAAAOAAwAAgAAAAAAAAAPAAwAAQAAAAAAAAAQAAwAAQAAAAAAAAARAAwAAQAAAAAAAAASAAwAAQAAAAAAAAATAAwAAAAAAAAAAAAUAAwAAgAAAAAAAAAVAAwAAwAAAAAAAAAWAAwAAAAAAAAAAAA=")
+tile_set = ExtResource("1_2jsja")
 
-[node name="Border" type="TileMapLayer" parent="." unique_id=117119503]
+[node name="Border" type="TileMapLayer" parent="." unique_id=1566586286]
 modulate = Color(0.7, 0.85, 0.65, 1)
 z_index = -3
-tile_map_data = PackedByteArray("AAAAAAAADgAAAAAAAAABAAAADwAAAAAAAAACAAAADwAAAAAAAAADAAAADgAAAAAAAAAEAAAADgAAAAAAAAAFAAAADgAAAAAAAAAGAAAADgAAAAAAAAAHAAAADgAAAAAAAAAIAAAADgAAAAAAAAAJAAAADwAAAAAAAAAKAAAADgAAAAAAAAALAAAADwAAAAAAAAAMAAAADwAAAAAAAAANAAAADgAAAAAAAAAOAAAADwAAAAAAAAAPAAAADwAAAAAAAAAQAAAADgAAAAAAAAARAAAADwAAAAAAAAASAAAADwAAAAAAAAATAAAADwAAAAAAAAAUAAAADwAAAAAAAAAVAAAADgAAAAAAAAAWAAAADwAAAAAAAAAXAAAADwAAAAAAAAAAAAEADwAAAAAAAAAXAAEADwAAAAAAAAAAAAIADgAAAAAAAAAXAAIADgAAAAAAAAAAAAMADwAAAAAAAAAXAAMADgAAAAAAAAAAAAQADgAAAAAAAAAXAAQADwAAAAAAAAAAAAUADgAAAAAAAAAXAAUADgAAAAAAAAAAAAYADgAAAAAAAAAXAAYADgAAAAAAAAAAAAcADwAAAAAAAAAXAAcADgAAAAAAAAAAAAgADgAAAAAAAAAXAAgADwAAAAAAAAAAAAkADgAAAAAAAAAXAAkADwAAAAAAAAAXAAoADwAAAAAAAAAXAAsADwAAAAAAAAAAAAwADwAAAAAAAAAXAAwADwAAAAAAAAAAAA0ADwAAAAAAAAABAA0ADgAAAAAAAAACAA0ADgAAAAAAAAADAA0ADgAAAAAAAAAEAA0ADwAAAAAAAAAFAA0ADwAAAAAAAAAGAA0ADwAAAAAAAAAHAA0ADgAAAAAAAAAIAA0ADgAAAAAAAAAJAA0ADwAAAAAAAAAKAA0ADgAAAAAAAAALAA0ADwAAAAAAAAAMAA0ADwAAAAAAAAANAA0ADwAAAAAAAAAOAA0ADwAAAAAAAAAPAA0ADwAAAAAAAAAQAA0ADwAAAAAAAAARAA0ADgAAAAAAAAASAA0ADwAAAAAAAAATAA0ADwAAAAAAAAAUAA0ADwAAAAAAAAAVAA0ADgAAAAAAAAAWAA0ADgAAAAAAAAAXAA0ADgAAAAAAAAA=")
-tile_set = ExtResource("1_7juqr")
+tile_map_data = PackedByteArray("AAAAAAAADgAAAAAAAAABAAAADgAAAAAAAAACAAAADwAAAAAAAAADAAAADwAAAAAAAAAEAAAADwAAAAAAAAAFAAAADwAAAAAAAAAGAAAADgAAAAAAAAAHAAAADwAAAAAAAAAIAAAADgAAAAAAAAAJAAAADwAAAAAAAAAKAAAADwAAAAAAAAALAAAADgAAAAAAAAAMAAAADgAAAAAAAAANAAAADwAAAAAAAAAOAAAADgAAAAAAAAAPAAAADgAAAAAAAAAQAAAADwAAAAAAAAARAAAADgAAAAAAAAASAAAADwAAAAAAAAATAAAADgAAAAAAAAAUAAAADwAAAAAAAAAVAAAADwAAAAAAAAAWAAAADwAAAAAAAAAXAAAADgAAAAAAAAAAAAEADgAAAAAAAAAXAAEADgAAAAAAAAAAAAIADwAAAAAAAAAXAAIADwAAAAAAAAAAAAMADgAAAAAAAAAXAAMADgAAAAAAAAAAAAQADwAAAAAAAAAXAAQADgAAAAAAAAAAAAUADgAAAAAAAAAXAAUADwAAAAAAAAAAAAYADgAAAAAAAAAAAAcADwAAAAAAAAAXAAcADgAAAAAAAAAAAAgADwAAAAAAAAAXAAgADwAAAAAAAAAAAAkADgAAAAAAAAAXAAkADwAAAAAAAAAXAAoADwAAAAAAAAAXAAsADwAAAAAAAAAAAAwADwAAAAAAAAAXAAwADgAAAAAAAAAAAA0ADwAAAAAAAAABAA0ADgAAAAAAAAACAA0ADwAAAAAAAAADAA0ADgAAAAAAAAAEAA0ADwAAAAAAAAAFAA0ADgAAAAAAAAAGAA0ADgAAAAAAAAAHAA0ADwAAAAAAAAAIAA0ADgAAAAAAAAAJAA0ADgAAAAAAAAAKAA0ADwAAAAAAAAALAA0ADgAAAAAAAAAMAA0ADgAAAAAAAAANAA0ADwAAAAAAAAAOAA0ADgAAAAAAAAAPAA0ADwAAAAAAAAAQAA0ADgAAAAAAAAARAA0ADwAAAAAAAAASAA0ADwAAAAAAAAATAA0ADgAAAAAAAAAUAA0ADgAAAAAAAAAVAA0ADgAAAAAAAAAWAA0ADgAAAAAAAAAXAA0ADwAAAAAAAAA=")
+tile_set = ExtResource("1_2jsja")
 
-[node name="Bramble" type="Node2D" parent="." unique_id=520353853]
+[node name="Bramble" type="Node2D" parent="." unique_id=532567237]
 y_sort_enabled = true
 
-[node name="Root0" type="Sprite2D" parent="Bramble" unique_id=400772942]
+[node name="Root0" type="Sprite2D" parent="Bramble" unique_id=1707687043]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(40, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root1" type="Sprite2D" parent="Bramble" unique_id=923135091]
+[node name="Root1" type="Sprite2D" parent="Bramble" unique_id=2084900739]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(56, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root2" type="Sprite2D" parent="Bramble" unique_id=1020165312]
+[node name="Root2" type="Sprite2D" parent="Bramble" unique_id=1000015144]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(72, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root3" type="Sprite2D" parent="Bramble" unique_id=789140651]
+[node name="Root3" type="Sprite2D" parent="Bramble" unique_id=174100023]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(88, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root4" type="Sprite2D" parent="Bramble" unique_id=1277525146]
+[node name="Root4" type="Sprite2D" parent="Bramble" unique_id=1864646561]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root5" type="Sprite2D" parent="Bramble" unique_id=1083441643]
+[node name="Root5" type="Sprite2D" parent="Bramble" unique_id=1272337831]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(120, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root6" type="Sprite2D" parent="Bramble" unique_id=738784820]
+[node name="Root6" type="Sprite2D" parent="Bramble" unique_id=789022244]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(152, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root7" type="Sprite2D" parent="Bramble" unique_id=1425853816]
+[node name="Root7" type="Sprite2D" parent="Bramble" unique_id=903772768]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root8" type="Sprite2D" parent="Bramble" unique_id=409364114]
+[node name="Root8" type="Sprite2D" parent="Bramble" unique_id=301563098]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(184, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root9" type="Sprite2D" parent="Bramble" unique_id=580883774]
+[node name="Root9" type="Sprite2D" parent="Bramble" unique_id=1414022457]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(200, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root10" type="Sprite2D" parent="Bramble" unique_id=208312384]
+[node name="Root10" type="Sprite2D" parent="Bramble" unique_id=798579876]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(216, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root11" type="Sprite2D" parent="Bramble" unique_id=284261837]
+[node name="Root11" type="Sprite2D" parent="Bramble" unique_id=1349854705]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(232, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root12" type="Sprite2D" parent="Bramble" unique_id=1301345583]
+[node name="Root12" type="Sprite2D" parent="Bramble" unique_id=859869642]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(248, 256)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root13" type="Sprite2D" parent="Bramble" unique_id=2144621855]
+[node name="Root13" type="Sprite2D" parent="Bramble" unique_id=924546627]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(40, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root14" type="Sprite2D" parent="Bramble" unique_id=1852372978]
+[node name="Root14" type="Sprite2D" parent="Bramble" unique_id=1130768598]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(56, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root15" type="Sprite2D" parent="Bramble" unique_id=1332743313]
+[node name="Root15" type="Sprite2D" parent="Bramble" unique_id=480678401]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(72, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root16" type="Sprite2D" parent="Bramble" unique_id=595647497]
+[node name="Root16" type="Sprite2D" parent="Bramble" unique_id=1210244790]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(88, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root17" type="Sprite2D" parent="Bramble" unique_id=1436773487]
+[node name="Root17" type="Sprite2D" parent="Bramble" unique_id=1412786654]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root18" type="Sprite2D" parent="Bramble" unique_id=2104518825]
+[node name="Root18" type="Sprite2D" parent="Bramble" unique_id=1571737633]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(120, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root19" type="Sprite2D" parent="Bramble" unique_id=634257132]
+[node name="Root19" type="Sprite2D" parent="Bramble" unique_id=1643184590]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(152, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root20" type="Sprite2D" parent="Bramble" unique_id=143041197]
+[node name="Root20" type="Sprite2D" parent="Bramble" unique_id=878439653]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 
-[node name="Root21" type="Sprite2D" parent="Bramble" unique_id=701845250]
+[node name="Root21" type="Sprite2D" parent="Bramble" unique_id=787635986]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(184, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root22" type="Sprite2D" parent="Bramble" unique_id=1466948750]
+[node name="Root22" type="Sprite2D" parent="Bramble" unique_id=797406065]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(200, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root23" type="Sprite2D" parent="Bramble" unique_id=397794930]
+[node name="Root23" type="Sprite2D" parent="Bramble" unique_id=712496368]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(216, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root24" type="Sprite2D" parent="Bramble" unique_id=759175857]
+[node name="Root24" type="Sprite2D" parent="Bramble" unique_id=1537853204]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(232, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root25" type="Sprite2D" parent="Bramble" unique_id=298442232]
+[node name="Root25" type="Sprite2D" parent="Bramble" unique_id=1382368136]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(248, 272)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root26" type="Sprite2D" parent="Bramble" unique_id=822906751]
+[node name="Root26" type="Sprite2D" parent="Bramble" unique_id=1982506208]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(40, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root27" type="Sprite2D" parent="Bramble" unique_id=272410614]
+[node name="Root27" type="Sprite2D" parent="Bramble" unique_id=580743266]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(56, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 
-[node name="Root28" type="Sprite2D" parent="Bramble" unique_id=380336728]
+[node name="Root28" type="Sprite2D" parent="Bramble" unique_id=1772946454]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(72, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root29" type="Sprite2D" parent="Bramble" unique_id=1717206584]
+[node name="Root29" type="Sprite2D" parent="Bramble" unique_id=1866350835]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(88, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root30" type="Sprite2D" parent="Bramble" unique_id=1088399104]
+[node name="Root30" type="Sprite2D" parent="Bramble" unique_id=492853099]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root31" type="Sprite2D" parent="Bramble" unique_id=1295146150]
+[node name="Root31" type="Sprite2D" parent="Bramble" unique_id=74789577]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(120, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root32" type="Sprite2D" parent="Bramble" unique_id=849670956]
+[node name="Root32" type="Sprite2D" parent="Bramble" unique_id=1110629398]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(152, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root33" type="Sprite2D" parent="Bramble" unique_id=612460557]
+[node name="Root33" type="Sprite2D" parent="Bramble" unique_id=1678108423]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root34" type="Sprite2D" parent="Bramble" unique_id=1911914326]
+[node name="Root34" type="Sprite2D" parent="Bramble" unique_id=1459471640]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(184, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root35" type="Sprite2D" parent="Bramble" unique_id=725794971]
+[node name="Root35" type="Sprite2D" parent="Bramble" unique_id=2125627090]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(200, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root36" type="Sprite2D" parent="Bramble" unique_id=1731266205]
+[node name="Root36" type="Sprite2D" parent="Bramble" unique_id=1657584825]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(216, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root37" type="Sprite2D" parent="Bramble" unique_id=344718623]
+[node name="Root37" type="Sprite2D" parent="Bramble" unique_id=1689435799]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(232, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root38" type="Sprite2D" parent="Bramble" unique_id=638493186]
+[node name="Root38" type="Sprite2D" parent="Bramble" unique_id=972455502]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(248, 288)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root39" type="Sprite2D" parent="Bramble" unique_id=1810869486]
+[node name="Root39" type="Sprite2D" parent="Bramble" unique_id=607243210]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(40, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 
-[node name="Root40" type="Sprite2D" parent="Bramble" unique_id=256735396]
+[node name="Root40" type="Sprite2D" parent="Bramble" unique_id=1246262678]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(56, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root41" type="Sprite2D" parent="Bramble" unique_id=660465743]
+[node name="Root41" type="Sprite2D" parent="Bramble" unique_id=717845264]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(72, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root42" type="Sprite2D" parent="Bramble" unique_id=1756735758]
+[node name="Root42" type="Sprite2D" parent="Bramble" unique_id=418360594]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(88, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root43" type="Sprite2D" parent="Bramble" unique_id=1744886442]
+[node name="Root43" type="Sprite2D" parent="Bramble" unique_id=1527561462]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root44" type="Sprite2D" parent="Bramble" unique_id=646281897]
+[node name="Root44" type="Sprite2D" parent="Bramble" unique_id=272144812]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(120, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root45" type="Sprite2D" parent="Bramble" unique_id=688614528]
+[node name="Root45" type="Sprite2D" parent="Bramble" unique_id=543879586]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(152, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 
-[node name="Root46" type="Sprite2D" parent="Bramble" unique_id=1762217036]
+[node name="Root46" type="Sprite2D" parent="Bramble" unique_id=1277211714]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root47" type="Sprite2D" parent="Bramble" unique_id=780822306]
+[node name="Root47" type="Sprite2D" parent="Bramble" unique_id=2031731282]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(184, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 
-[node name="Root48" type="Sprite2D" parent="Bramble" unique_id=194859744]
+[node name="Root48" type="Sprite2D" parent="Bramble" unique_id=2007666959]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(200, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root49" type="Sprite2D" parent="Bramble" unique_id=1316591494]
+[node name="Root49" type="Sprite2D" parent="Bramble" unique_id=773709234]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(216, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root50" type="Sprite2D" parent="Bramble" unique_id=658205251]
+[node name="Root50" type="Sprite2D" parent="Bramble" unique_id=1912637188]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(232, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root51" type="Sprite2D" parent="Bramble" unique_id=1263622159]
+[node name="Root51" type="Sprite2D" parent="Bramble" unique_id=1891179433]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(248, 304)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root52" type="Sprite2D" parent="Bramble" unique_id=1587471545]
+[node name="Root52" type="Sprite2D" parent="Bramble" unique_id=1913001019]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(40, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root53" type="Sprite2D" parent="Bramble" unique_id=349273302]
+[node name="Root53" type="Sprite2D" parent="Bramble" unique_id=1775749049]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(56, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root54" type="Sprite2D" parent="Bramble" unique_id=2103774684]
+[node name="Root54" type="Sprite2D" parent="Bramble" unique_id=22325771]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(72, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root55" type="Sprite2D" parent="Bramble" unique_id=1809688111]
+[node name="Root55" type="Sprite2D" parent="Bramble" unique_id=255866182]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(88, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root56" type="Sprite2D" parent="Bramble" unique_id=1090560814]
+[node name="Root56" type="Sprite2D" parent="Bramble" unique_id=1986188156]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root57" type="Sprite2D" parent="Bramble" unique_id=654498091]
+[node name="Root57" type="Sprite2D" parent="Bramble" unique_id=1195218011]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(120, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root58" type="Sprite2D" parent="Bramble" unique_id=1285301124]
+[node name="Root58" type="Sprite2D" parent="Bramble" unique_id=186289590]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(152, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root59" type="Sprite2D" parent="Bramble" unique_id=478375399]
+[node name="Root59" type="Sprite2D" parent="Bramble" unique_id=1895817227]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root60" type="Sprite2D" parent="Bramble" unique_id=1136311865]
+[node name="Root60" type="Sprite2D" parent="Bramble" unique_id=474500721]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(184, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root61" type="Sprite2D" parent="Bramble" unique_id=262353036]
+[node name="Root61" type="Sprite2D" parent="Bramble" unique_id=850211489]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(200, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root62" type="Sprite2D" parent="Bramble" unique_id=1821397896]
+[node name="Root62" type="Sprite2D" parent="Bramble" unique_id=1827981824]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(216, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 
-[node name="Root63" type="Sprite2D" parent="Bramble" unique_id=787239025]
+[node name="Root63" type="Sprite2D" parent="Bramble" unique_id=1660506702]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(232, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root64" type="Sprite2D" parent="Bramble" unique_id=675365467]
+[node name="Root64" type="Sprite2D" parent="Bramble" unique_id=451093051]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(248, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root65" type="Sprite2D" parent="Bramble" unique_id=1804454661]
+[node name="Root65" type="Sprite2D" parent="Bramble" unique_id=1693798538]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 192)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root66" type="Sprite2D" parent="Bramble" unique_id=2012793477]
+[node name="Root66" type="Sprite2D" parent="Bramble" unique_id=1605303588]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(120, 192)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root67" type="Sprite2D" parent="Bramble" unique_id=1034150471]
+[node name="Root67" type="Sprite2D" parent="Bramble" unique_id=706644652]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(152, 192)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root68" type="Sprite2D" parent="Bramble" unique_id=1820153353]
+[node name="Root68" type="Sprite2D" parent="Bramble" unique_id=210129171]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 192)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root69" type="Sprite2D" parent="Bramble" unique_id=1494847122]
+[node name="Root69" type="Sprite2D" parent="Bramble" unique_id=1657669791]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 208)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root70" type="Sprite2D" parent="Bramble" unique_id=1768889682]
+[node name="Root70" type="Sprite2D" parent="Bramble" unique_id=270703911]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 224)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root71" type="Sprite2D" parent="Bramble" unique_id=1211127565]
+[node name="Root71" type="Sprite2D" parent="Bramble" unique_id=854828798]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(104, 240)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root72" type="Sprite2D" parent="Bramble" unique_id=476096067]
+[node name="Root72" type="Sprite2D" parent="Bramble" unique_id=1471314595]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 208)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root73" type="Sprite2D" parent="Bramble" unique_id=1732829370]
+[node name="Root73" type="Sprite2D" parent="Bramble" unique_id=33913473]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 224)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root74" type="Sprite2D" parent="Bramble" unique_id=1966627724]
+[node name="Root74" type="Sprite2D" parent="Bramble" unique_id=211064808]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(168, 240)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root75" type="Sprite2D" parent="Bramble" unique_id=381025711]
+[node name="Root75" type="Sprite2D" parent="Bramble" unique_id=1946780725]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(600, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root76" type="Sprite2D" parent="Bramble" unique_id=1819414196]
+[node name="Root76" type="Sprite2D" parent="Bramble" unique_id=2143159816]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(616, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root77" type="Sprite2D" parent="Bramble" unique_id=2130265823]
+[node name="Root77" type="Sprite2D" parent="Bramble" unique_id=1902282093]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(632, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root78" type="Sprite2D" parent="Bramble" unique_id=812680651]
+[node name="Root78" type="Sprite2D" parent="Bramble" unique_id=1697427345]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(648, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root79" type="Sprite2D" parent="Bramble" unique_id=458564385]
+[node name="Root79" type="Sprite2D" parent="Bramble" unique_id=1536778640]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(664, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root80" type="Sprite2D" parent="Bramble" unique_id=676323078]
+[node name="Root80" type="Sprite2D" parent="Bramble" unique_id=1158161659]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(680, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
-flip_h = true
 
-[node name="Root81" type="Sprite2D" parent="Bramble" unique_id=1855707981]
+[node name="Root81" type="Sprite2D" parent="Bramble" unique_id=25656]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(696, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root82" type="Sprite2D" parent="Bramble" unique_id=1318408214]
+[node name="Root82" type="Sprite2D" parent="Bramble" unique_id=111134798]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(712, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root83" type="Sprite2D" parent="Bramble" unique_id=2042058093]
+[node name="Root83" type="Sprite2D" parent="Bramble" unique_id=91096910]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(728, 320)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root84" type="Sprite2D" parent="Bramble" unique_id=1165469481]
+[node name="Root84" type="Sprite2D" parent="Bramble" unique_id=709216964]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(600, 336)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="Root85" type="Sprite2D" parent="Bramble" unique_id=1687704000]
+[node name="Root85" type="Sprite2D" parent="Bramble" unique_id=138886452]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(600, 352)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("2_fam5r")
 offset = Vector2(0, -12)
+flip_h = true
 
-[node name="Root86" type="Sprite2D" parent="Bramble" unique_id=677753650]
+[node name="Root86" type="Sprite2D" parent="Bramble" unique_id=1193787117]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(600, 368)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root87" type="Sprite2D" parent="Bramble" unique_id=582575332]
+[node name="Root87" type="Sprite2D" parent="Bramble" unique_id=1065598266]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(600, 400)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 flip_h = true
 
-[node name="Root88" type="Sprite2D" parent="Bramble" unique_id=662329695]
+[node name="Root88" type="Sprite2D" parent="Bramble" unique_id=719821999]
 modulate = Color(0.7, 0.85, 0.65, 1)
 position = Vector2(600, 416)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("3_2jsja")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="SecretReed" type="Sprite2D" parent="Bramble" unique_id=583750461]
+[node name="SecretReed" type="Sprite2D" parent="Bramble" unique_id=50729427]
 modulate = Color(0.724, 0.86200005, 0.678, 1)
 position = Vector2(600, 384)
 scale = Vector2(0.75, 0.75)
-texture = ExtResource("2_vnt4b")
+texture = ExtResource("3_qki5w")
 offset = Vector2(0, -12)
 
-[node name="SecretPass" type="Area2D" parent="." unique_id=342488616]
+[node name="SecretPass" type="Area2D" parent="." unique_id=224154435]
 position = Vector2(600, 376)
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SecretPass" unique_id=600349555]
-shape = SubResource("RectangleShape2D_mp6ti")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SecretPass" unique_id=801061175]
+shape = SubResource("RectangleShape2D_5uv8n")
 
-[node name="Pond" type="TileMapLayer" parent="." unique_id=484368927]
+[node name="Pond" type="TileMapLayer" parent="." unique_id=419208827]
 modulate = Color(1, 0.8, 0.6, 1)
 z_index = -2
-tile_map_data = PackedByteArray("AAAJAAEABgAAAAAAAAAKAAEABwAAAAAAAAALAAEABAAAAAAAAAAMAAEABQAAAAAAAAANAAEADQAAAAAAAAAOAAEABQAAAAAAAAAJAAIABQAAAAAAAAAKAAIADAAAAAAAAAALAAIABgAAAAAAAAAMAAIABwAAAAAAAAANAAIABAAAAAAAAAAOAAIABAAAAAAAAAA=")
-tile_set = ExtResource("1_7juqr")
+tile_map_data = PackedByteArray("AAAJAAEABAAAAAAAAAAKAAEABAAAAAAAAAALAAEABAAAAAAAAAAMAAEABAAAAAAAAAANAAEADQAAAAAAAAAOAAEABQAAAAAAAAAJAAIABgAAAAAAAAAKAAIADAAAAAAAAAALAAIABwAAAAAAAAAMAAIABQAAAAAAAAANAAIABgAAAAAAAAAOAAIABwAAAAAAAAA=")
+tile_set = ExtResource("1_2jsja")
 
-[node name="PondFish" type="Node2D" parent="." unique_id=335987684]
+[node name="PondFish" type="Node2D" parent="." unique_id=2003096394]
 z_index = -1
 
-[node name="Dace" type="Sprite2D" parent="PondFish" unique_id=140150745]
+[node name="Dace" type="Sprite2D" parent="PondFish" unique_id=383391687]
 position = Vector2(320, 56)
-texture = ExtResource("4_fam5r")
+texture = ExtResource("4_miwi6")
 hframes = 4
 
-[node name="Catfish" type="Sprite2D" parent="PondFish" unique_id=805521107]
+[node name="Catfish" type="Sprite2D" parent="PondFish" unique_id=1437660654]
 position = Vector2(432, 72)
-texture = ExtResource("5_qki5w")
+texture = ExtResource("5_xbgbv")
 hframes = 4
 
-[node name="PondRipples" type="Node2D" parent="." unique_id=336434730]
+[node name="PondRipples" type="Node2D" parent="." unique_id=1241309116]
 z_index = -1
 
-[node name="Ripple0" type="Sprite2D" parent="PondRipples" unique_id=428836845]
+[node name="Ripple0" type="Sprite2D" parent="PondRipples" unique_id=1146694951]
 position = Vector2(352, 48)
-texture = ExtResource("6_miwi6")
+texture = ExtResource("6_x3q37")
 hframes = 4
 
-[node name="Ripple1" type="Sprite2D" parent="PondRipples" unique_id=675711775]
+[node name="Ripple1" type="Sprite2D" parent="PondRipples" unique_id=1750422730]
 position = Vector2(400, 80)
-texture = ExtResource("6_miwi6")
+texture = ExtResource("6_x3q37")
 hframes = 4
 frame = 2
 
-[node name="Dam" type="Node2D" parent="." unique_id=1604827404]
+[node name="Dam" type="Node2D" parent="." unique_id=270737914]
 z_index = -1
 
-[node name="Brick0" type="ColorRect" parent="Dam" unique_id=8740543]
+[node name="Brick0" type="ColorRect" parent="Dam" unique_id=1131566254]
 offset_left = 432.0
 offset_top = 99.0
 offset_right = 448.0
 offset_bottom = 112.0
 color = Color(0.85, 0.2, 0.2, 1)
 
-[node name="Stud0" type="ColorRect" parent="Dam/Brick0" unique_id=732943898]
+[node name="Stud0" type="ColorRect" parent="Dam/Brick0" unique_id=2057316209]
 layout_mode = 0
 offset_left = 3.0
 offset_top = -3.0
 offset_right = 7.0
 color = Color(0.88750005, 0.4, 0.4, 1)
 
-[node name="Stud1" type="ColorRect" parent="Dam/Brick0" unique_id=806683073]
+[node name="Stud1" type="ColorRect" parent="Dam/Brick0" unique_id=2048866700]
 layout_mode = 0
 offset_left = 10.0
 offset_top = -3.0
 offset_right = 14.0
 color = Color(0.88750005, 0.4, 0.4, 1)
 
-[node name="Brick1" type="ColorRect" parent="Dam" unique_id=570890546]
+[node name="Brick1" type="ColorRect" parent="Dam" unique_id=1182250133]
 offset_left = 448.0
 offset_top = 99.0
 offset_right = 464.0
 offset_bottom = 112.0
 color = Color(0.95, 0.75, 0.2, 1)
 
-[node name="Stud0" type="ColorRect" parent="Dam/Brick1" unique_id=1127664642]
+[node name="Stud0" type="ColorRect" parent="Dam/Brick1" unique_id=2109340455]
 layout_mode = 0
 offset_left = 3.0
 offset_top = -3.0
 offset_right = 7.0
 color = Color(0.9625, 0.8125, 0.4, 1)
 
-[node name="Stud1" type="ColorRect" parent="Dam/Brick1" unique_id=1738704062]
+[node name="Stud1" type="ColorRect" parent="Dam/Brick1" unique_id=1903114208]
 layout_mode = 0
 offset_left = 10.0
 offset_top = -3.0
 offset_right = 14.0
 color = Color(0.9625, 0.8125, 0.4, 1)
 
-[node name="Brick2" type="ColorRect" parent="Dam" unique_id=1576418857]
+[node name="Brick2" type="ColorRect" parent="Dam" unique_id=781747466]
 offset_left = 464.0
 offset_top = 99.0
 offset_right = 480.0
 offset_bottom = 112.0
 color = Color(0.2, 0.4, 0.85, 1)
 
-[node name="Stud0" type="ColorRect" parent="Dam/Brick2" unique_id=788801381]
+[node name="Stud0" type="ColorRect" parent="Dam/Brick2" unique_id=852277557]
 layout_mode = 0
 offset_left = 3.0
 offset_top = -3.0
 offset_right = 7.0
 color = Color(0.4, 0.55, 0.88750005, 1)
 
-[node name="Stud1" type="ColorRect" parent="Dam/Brick2" unique_id=1033404498]
+[node name="Stud1" type="ColorRect" parent="Dam/Brick2" unique_id=408663964]
 layout_mode = 0
 offset_left = 10.0
 offset_top = -3.0
 offset_right = 14.0
 color = Color(0.4, 0.55, 0.88750005, 1)
 
-[node name="DamGaps" type="StaticBody2D" parent="." unique_id=609156220]
+[node name="DamGaps" type="StaticBody2D" parent="." unique_id=719474303]
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamGaps" unique_id=75243562]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamGaps" unique_id=784978389]
 position = Vector2(408, 104)
-shape = SubResource("RectangleShape2D_685pj")
+shape = SubResource("RectangleShape2D_mkouo")
 
-[node name="Spills" type="Node2D" parent="." unique_id=1974387017]
+[node name="Spills" type="Node2D" parent="." unique_id=1398545060]
 z_index = -1
 
-[node name="Spill0" type="Node2D" parent="Spills" unique_id=2057496841]
+[node name="Spill0" type="Node2D" parent="Spills" unique_id=803427335]
 position = Vector2(384, 96)
 
-[node name="Fall" type="ColorRect" parent="Spills/Spill0" unique_id=42231884]
+[node name="Fall" type="ColorRect" parent="Spills/Spill0" unique_id=221982262]
 offset_right = 16.0
 offset_bottom = 32.0
 color = Color(0.3, 0.34, 0.22, 1)
 
-[node name="Streak0" type="ColorRect" parent="Spills/Spill0" unique_id=378536615]
+[node name="Streak0" type="ColorRect" parent="Spills/Spill0" unique_id=1747026474]
 offset_left = 3.0
 offset_right = 4.0
 offset_bottom = 6.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Streak1" type="ColorRect" parent="Spills/Spill0" unique_id=1613445321]
+[node name="Streak1" type="ColorRect" parent="Spills/Spill0" unique_id=5656516]
 offset_left = 8.0
 offset_top = 9.0
 offset_right = 9.0
 offset_bottom = 15.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Streak2" type="ColorRect" parent="Spills/Spill0" unique_id=1456147094]
+[node name="Streak2" type="ColorRect" parent="Spills/Spill0" unique_id=1563415429]
 offset_left = 13.0
 offset_top = 18.0
 offset_right = 14.0
 offset_bottom = 24.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Spill1" type="Node2D" parent="Spills" unique_id=805688936]
+[node name="Spill1" type="Node2D" parent="Spills" unique_id=1667617593]
 position = Vector2(400, 96)
 
-[node name="Fall" type="ColorRect" parent="Spills/Spill1" unique_id=2071720259]
+[node name="Fall" type="ColorRect" parent="Spills/Spill1" unique_id=888309997]
 offset_right = 16.0
 offset_bottom = 32.0
 color = Color(0.3, 0.34, 0.22, 1)
 
-[node name="Streak0" type="ColorRect" parent="Spills/Spill1" unique_id=75253184]
+[node name="Streak0" type="ColorRect" parent="Spills/Spill1" unique_id=1754699616]
 offset_left = 3.0
 offset_right = 4.0
 offset_bottom = 6.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Streak1" type="ColorRect" parent="Spills/Spill1" unique_id=1592245728]
+[node name="Streak1" type="ColorRect" parent="Spills/Spill1" unique_id=1272837596]
 offset_left = 8.0
 offset_top = 9.0
 offset_right = 9.0
 offset_bottom = 15.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Streak2" type="ColorRect" parent="Spills/Spill1" unique_id=192712914]
+[node name="Streak2" type="ColorRect" parent="Spills/Spill1" unique_id=464745414]
 offset_left = 13.0
 offset_top = 18.0
 offset_right = 14.0
 offset_bottom = 24.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Spill2" type="Node2D" parent="Spills" unique_id=1995548460]
+[node name="Spill2" type="Node2D" parent="Spills" unique_id=2121155017]
 position = Vector2(416, 96)
 
-[node name="Fall" type="ColorRect" parent="Spills/Spill2" unique_id=679313239]
+[node name="Fall" type="ColorRect" parent="Spills/Spill2" unique_id=217497389]
 offset_right = 16.0
 offset_bottom = 32.0
 color = Color(0.3, 0.34, 0.22, 1)
 
-[node name="Streak0" type="ColorRect" parent="Spills/Spill2" unique_id=1037460571]
+[node name="Streak0" type="ColorRect" parent="Spills/Spill2" unique_id=1691169236]
 offset_left = 3.0
 offset_right = 4.0
 offset_bottom = 6.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Streak1" type="ColorRect" parent="Spills/Spill2" unique_id=2047098452]
+[node name="Streak1" type="ColorRect" parent="Spills/Spill2" unique_id=1462700812]
 offset_left = 8.0
 offset_top = 9.0
 offset_right = 9.0
 offset_bottom = 15.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="Streak2" type="ColorRect" parent="Spills/Spill2" unique_id=1232887997]
+[node name="Streak2" type="ColorRect" parent="Spills/Spill2" unique_id=1505745906]
 offset_left = 13.0
 offset_top = 18.0
 offset_right = 14.0
 offset_bottom = 24.0
 color = Color(0.62, 0.7, 0.5, 1)
 
-[node name="DryBed" type="Node2D" parent="." unique_id=1878066772]
+[node name="DryBed" type="Node2D" parent="." unique_id=199646710]
 z_index = -2
 
-[node name="Mud" type="TileMapLayer" parent="DryBed" unique_id=1129551489]
+[node name="Mud" type="TileMapLayer" parent="DryBed" unique_id=936003672]
 modulate = Color(0.95, 0.78, 0.62, 1)
 position = Vector2(0, 16)
-tile_map_data = PackedByteArray("AAALAAMAAAAAAAAAAAAMAAMAAwAAAAAAAAANAAMAAgAAAAAAAAAOAAMAAwAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAwAAAAAAAAANAAQAAgAAAAAAAAAOAAQAAwAAAAAAAAALAAUAAgAAAAAAAAAMAAUAAgAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAwAAAAAAAAALAAYAAwAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAQAAAAAAAAAOAAYAAgAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAQAAAAAAAAAOAAcAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAgAAAAAAAAANAAgAAwAAAAAAAAAOAAgAAwAAAAAAAAALAAkAAgAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAALAAoAAQAAAAAAAAAMAAoAAwAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAwAAAAAAAAALAAsAAgAAAAAAAAAMAAsAAwAAAAAAAAANAAsAAgAAAAAAAAAOAAsAAwAAAAAAAAALAAwAAwAAAAAAAAAMAAwAAwAAAAAAAAANAAwAAgAAAAAAAAAOAAwAAAAAAAAAAAA=")
-tile_set = ExtResource("1_7juqr")
+tile_map_data = PackedByteArray("AAALAAMAAQAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAAAAAAAAAAALAAQAAgAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAgAAAAAAAAAOAAQAAQAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAgAAAAAAAAAOAAUAAwAAAAAAAAALAAYAAgAAAAAAAAAMAAYAAwAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAgAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAwAAAAAAAAANAAcAAQAAAAAAAAAOAAcAAwAAAAAAAAALAAgAAgAAAAAAAAAMAAgAAQAAAAAAAAANAAgAAgAAAAAAAAAOAAgAAgAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAgAAAAAAAAAOAAkAAwAAAAAAAAALAAoAAQAAAAAAAAAMAAoAAgAAAAAAAAANAAoAAgAAAAAAAAAOAAoAAgAAAAAAAAALAAsAAwAAAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAQAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAgAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAQAAAAAAAAA=")
+tile_set = ExtResource("1_2jsja")
 
-[node name="Crack0" type="ColorRect" parent="DryBed" unique_id=1230963672]
-offset_left = 390.0
-offset_top = 288.0
-offset_right = 397.0
-offset_bottom = 289.0
+[node name="Crack0" type="ColorRect" parent="DryBed" unique_id=386273336]
+offset_left = 445.0
+offset_top = 198.0
+offset_right = 451.0
+offset_bottom = 199.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack1" type="ColorRect" parent="DryBed" unique_id=1161671146]
-offset_left = 440.0
-offset_top = 330.0
-offset_right = 441.0
-offset_bottom = 337.0
+[node name="Crack1" type="ColorRect" parent="DryBed" unique_id=655758803]
+offset_left = 433.0
+offset_top = 394.0
+offset_right = 434.0
+offset_bottom = 399.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack2" type="ColorRect" parent="DryBed" unique_id=1212792935]
-offset_left = 431.0
-offset_top = 248.0
-offset_right = 439.0
-offset_bottom = 249.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack3" type="ColorRect" parent="DryBed" unique_id=1031289070]
-offset_left = 451.0
-offset_top = 352.0
-offset_right = 452.0
-offset_bottom = 358.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack4" type="ColorRect" parent="DryBed" unique_id=746712132]
-offset_left = 407.0
-offset_top = 311.0
-offset_right = 412.0
-offset_bottom = 312.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack5" type="ColorRect" parent="DryBed" unique_id=1764402700]
-offset_left = 440.0
-offset_top = 371.0
-offset_right = 441.0
-offset_bottom = 378.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack6" type="ColorRect" parent="DryBed" unique_id=742166825]
-offset_left = 375.0
-offset_top = 142.0
-offset_right = 379.0
-offset_bottom = 143.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack7" type="ColorRect" parent="DryBed" unique_id=305740430]
-offset_left = 423.0
-offset_top = 335.0
-offset_right = 424.0
+[node name="Crack2" type="ColorRect" parent="DryBed" unique_id=1483937602]
+offset_left = 419.0
+offset_top = 337.0
+offset_right = 425.0
 offset_bottom = 338.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack8" type="ColorRect" parent="DryBed" unique_id=1980154076]
-offset_left = 413.0
-offset_top = 229.0
-offset_right = 417.0
-offset_bottom = 230.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack9" type="ColorRect" parent="DryBed" unique_id=1225260140]
-offset_left = 380.0
-offset_top = 180.0
-offset_right = 381.0
-offset_bottom = 185.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack10" type="ColorRect" parent="DryBed" unique_id=521683612]
-offset_left = 383.0
-offset_top = 205.0
-offset_right = 391.0
-offset_bottom = 206.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack11" type="ColorRect" parent="DryBed" unique_id=847461030]
-offset_left = 396.0
-offset_top = 298.0
-offset_right = 397.0
-offset_bottom = 304.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack12" type="ColorRect" parent="DryBed" unique_id=1389565481]
-offset_left = 400.0
-offset_top = 269.0
-offset_right = 404.0
-offset_bottom = 270.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack13" type="ColorRect" parent="DryBed" unique_id=416889140]
-offset_left = 424.0
-offset_top = 340.0
-offset_right = 425.0
-offset_bottom = 343.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack14" type="ColorRect" parent="DryBed" unique_id=2083281075]
-offset_left = 382.0
-offset_top = 146.0
-offset_right = 387.0
-offset_bottom = 147.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack15" type="ColorRect" parent="DryBed" unique_id=922389544]
-offset_left = 435.0
-offset_top = 169.0
-offset_right = 436.0
-offset_bottom = 175.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack16" type="ColorRect" parent="DryBed" unique_id=1188683721]
-offset_left = 424.0
-offset_top = 221.0
-offset_right = 431.0
-offset_bottom = 222.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack17" type="ColorRect" parent="DryBed" unique_id=2065888528]
-offset_left = 419.0
-offset_top = 146.0
-offset_right = 420.0
-offset_bottom = 151.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack18" type="ColorRect" parent="DryBed" unique_id=971450802]
-offset_left = 439.0
-offset_top = 377.0
-offset_right = 445.0
-offset_bottom = 378.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack19" type="ColorRect" parent="DryBed" unique_id=1067867507]
-offset_left = 413.0
-offset_top = 268.0
-offset_right = 414.0
-offset_bottom = 272.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack20" type="ColorRect" parent="DryBed" unique_id=1290064428]
-offset_left = 442.0
-offset_top = 268.0
-offset_right = 450.0
-offset_bottom = 269.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack21" type="ColorRect" parent="DryBed" unique_id=1030485249]
-offset_left = 402.0
-offset_top = 395.0
-offset_right = 403.0
-offset_bottom = 402.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack22" type="ColorRect" parent="DryBed" unique_id=1219443328]
-offset_left = 437.0
-offset_top = 349.0
-offset_right = 445.0
-offset_bottom = 350.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack23" type="ColorRect" parent="DryBed" unique_id=479941615]
-offset_left = 441.0
-offset_top = 397.0
-offset_right = 442.0
-offset_bottom = 403.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack24" type="ColorRect" parent="DryBed" unique_id=1034567690]
-offset_left = 405.0
-offset_top = 318.0
-offset_right = 409.0
-offset_bottom = 319.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack25" type="ColorRect" parent="DryBed" unique_id=2085771575]
+[node name="Crack3" type="ColorRect" parent="DryBed" unique_id=1974525054]
 offset_left = 395.0
-offset_top = 320.0
+offset_top = 370.0
 offset_right = 396.0
-offset_bottom = 326.0
+offset_bottom = 374.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack26" type="ColorRect" parent="DryBed" unique_id=1017572665]
-offset_left = 403.0
-offset_top = 316.0
-offset_right = 410.0
-offset_bottom = 317.0
+[node name="Crack4" type="ColorRect" parent="DryBed" unique_id=2015045435]
+offset_left = 414.0
+offset_top = 157.0
+offset_right = 423.0
+offset_bottom = 158.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack27" type="ColorRect" parent="DryBed" unique_id=1331304717]
-offset_left = 430.0
-offset_top = 325.0
-offset_right = 431.0
-offset_bottom = 330.0
+[node name="Crack5" type="ColorRect" parent="DryBed" unique_id=193521802]
+offset_left = 397.0
+offset_top = 298.0
+offset_right = 398.0
+offset_bottom = 301.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack28" type="ColorRect" parent="DryBed" unique_id=1889824855]
-offset_left = 449.0
-offset_top = 239.0
-offset_right = 453.0
-offset_bottom = 240.0
+[node name="Crack6" type="ColorRect" parent="DryBed" unique_id=340285010]
+offset_left = 417.0
+offset_top = 356.0
+offset_right = 425.0
+offset_bottom = 357.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack29" type="ColorRect" parent="DryBed" unique_id=238027782]
-offset_left = 446.0
-offset_top = 369.0
-offset_right = 447.0
-offset_bottom = 375.0
+[node name="Crack7" type="ColorRect" parent="DryBed" unique_id=1161080906]
+offset_left = 436.0
+offset_top = 226.0
+offset_right = 437.0
+offset_bottom = 229.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack30" type="ColorRect" parent="DryBed" unique_id=403228381]
-offset_left = 426.0
-offset_top = 282.0
+[node name="Crack8" type="ColorRect" parent="DryBed" unique_id=475948415]
+offset_left = 412.0
+offset_top = 148.0
+offset_right = 417.0
+offset_bottom = 149.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack9" type="ColorRect" parent="DryBed" unique_id=406959464]
+offset_left = 432.0
+offset_top = 213.0
 offset_right = 433.0
-offset_bottom = 283.0
+offset_bottom = 218.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack31" type="ColorRect" parent="DryBed" unique_id=491769340]
-offset_left = 449.0
-offset_top = 152.0
-offset_right = 450.0
-offset_bottom = 159.0
+[node name="Crack10" type="ColorRect" parent="DryBed" unique_id=2058705139]
+offset_left = 404.0
+offset_top = 203.0
+offset_right = 411.0
+offset_bottom = 204.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack32" type="ColorRect" parent="DryBed" unique_id=2014438927]
-offset_left = 389.0
-offset_top = 152.0
-offset_right = 395.0
-offset_bottom = 153.0
+[node name="Crack11" type="ColorRect" parent="DryBed" unique_id=1147088287]
+offset_left = 420.0
+offset_top = 230.0
+offset_right = 421.0
+offset_bottom = 236.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack33" type="ColorRect" parent="DryBed" unique_id=628997087]
-offset_left = 426.0
-offset_top = 402.0
-offset_right = 427.0
+[node name="Crack12" type="ColorRect" parent="DryBed" unique_id=1303345485]
+offset_left = 436.0
+offset_top = 404.0
+offset_right = 444.0
 offset_bottom = 405.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack34" type="ColorRect" parent="DryBed" unique_id=1185182390]
-offset_left = 445.0
-offset_top = 182.0
-offset_right = 449.0
-offset_bottom = 183.0
+[node name="Crack13" type="ColorRect" parent="DryBed" unique_id=1499336046]
+offset_left = 430.0
+offset_top = 227.0
+offset_right = 431.0
+offset_bottom = 232.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack35" type="ColorRect" parent="DryBed" unique_id=1744084897]
-offset_left = 377.0
-offset_top = 364.0
-offset_right = 378.0
-offset_bottom = 371.0
+[node name="Crack14" type="ColorRect" parent="DryBed" unique_id=1320649539]
+offset_left = 402.0
+offset_top = 292.0
+offset_right = 408.0
+offset_bottom = 293.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack36" type="ColorRect" parent="DryBed" unique_id=1792230528]
-offset_left = 400.0
-offset_top = 320.0
-offset_right = 409.0
-offset_bottom = 321.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack37" type="ColorRect" parent="DryBed" unique_id=1083569386]
-offset_left = 424.0
-offset_top = 142.0
-offset_right = 425.0
-offset_bottom = 146.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack38" type="ColorRect" parent="DryBed" unique_id=1802672788]
-offset_left = 391.0
-offset_top = 308.0
-offset_right = 398.0
-offset_bottom = 309.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack39" type="ColorRect" parent="DryBed" unique_id=329301521]
-offset_left = 451.0
-offset_top = 164.0
-offset_right = 452.0
-offset_bottom = 171.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack40" type="ColorRect" parent="DryBed" unique_id=189077530]
-offset_left = 383.0
-offset_top = 226.0
-offset_right = 387.0
-offset_bottom = 227.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack41" type="ColorRect" parent="DryBed" unique_id=143664507]
-offset_left = 425.0
-offset_top = 314.0
-offset_right = 426.0
-offset_bottom = 320.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack42" type="ColorRect" parent="DryBed" unique_id=1184542709]
-offset_left = 377.0
-offset_top = 333.0
-offset_right = 386.0
-offset_bottom = 334.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack43" type="ColorRect" parent="DryBed" unique_id=1357885455]
-offset_left = 436.0
-offset_top = 187.0
-offset_right = 437.0
-offset_bottom = 191.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack44" type="ColorRect" parent="DryBed" unique_id=795939301]
-offset_left = 379.0
-offset_top = 220.0
-offset_right = 382.0
-offset_bottom = 221.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack45" type="ColorRect" parent="DryBed" unique_id=1111639430]
-offset_left = 450.0
-offset_top = 141.0
-offset_right = 451.0
-offset_bottom = 148.0
-color = Color(0.22, 0.15, 0.1, 1)
-
-[node name="Crack46" type="ColorRect" parent="DryBed" unique_id=2072161473]
-offset_left = 420.0
-offset_top = 197.0
+[node name="Crack15" type="ColorRect" parent="DryBed" unique_id=1298525404]
+offset_left = 426.0
+offset_top = 214.0
 offset_right = 427.0
-offset_bottom = 198.0
+offset_bottom = 220.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack47" type="ColorRect" parent="DryBed" unique_id=1698180627]
-offset_left = 429.0
-offset_top = 266.0
-offset_right = 430.0
+[node name="Crack16" type="ColorRect" parent="DryBed" unique_id=521184553]
+offset_left = 410.0
+offset_top = 244.0
+offset_right = 414.0
+offset_bottom = 245.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack17" type="ColorRect" parent="DryBed" unique_id=1692808228]
+offset_left = 422.0
+offset_top = 132.0
+offset_right = 423.0
+offset_bottom = 138.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack18" type="ColorRect" parent="DryBed" unique_id=1643989758]
+offset_left = 411.0
+offset_top = 269.0
+offset_right = 420.0
 offset_bottom = 270.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack48" type="ColorRect" parent="DryBed" unique_id=546060201]
-offset_left = 441.0
-offset_top = 213.0
-offset_right = 449.0
-offset_bottom = 214.0
+[node name="Crack19" type="ColorRect" parent="DryBed" unique_id=396581056]
+offset_left = 450.0
+offset_top = 191.0
+offset_right = 451.0
+offset_bottom = 198.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Crack49" type="ColorRect" parent="DryBed" unique_id=1300918134]
-offset_left = 387.0
-offset_top = 352.0
+[node name="Crack20" type="ColorRect" parent="DryBed" unique_id=522327443]
+offset_left = 381.0
+offset_top = 128.0
+offset_right = 386.0
+offset_bottom = 129.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack21" type="ColorRect" parent="DryBed" unique_id=345213497]
+offset_left = 380.0
+offset_top = 114.0
+offset_right = 381.0
+offset_bottom = 119.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack22" type="ColorRect" parent="DryBed" unique_id=572678949]
+offset_left = 385.0
+offset_top = 386.0
 offset_right = 388.0
-offset_bottom = 358.0
+offset_bottom = 387.0
 color = Color(0.22, 0.15, 0.1, 1)
 
-[node name="Stream" type="Node2D" parent="." unique_id=1783159001]
+[node name="Crack23" type="ColorRect" parent="DryBed" unique_id=1040929853]
+offset_left = 400.0
+offset_top = 166.0
+offset_right = 401.0
+offset_bottom = 170.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack24" type="ColorRect" parent="DryBed" unique_id=975013912]
+offset_left = 435.0
+offset_top = 114.0
+offset_right = 444.0
+offset_bottom = 115.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack25" type="ColorRect" parent="DryBed" unique_id=1347841332]
+offset_left = 383.0
+offset_top = 404.0
+offset_right = 384.0
+offset_bottom = 407.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack26" type="ColorRect" parent="DryBed" unique_id=752876413]
+offset_left = 432.0
+offset_top = 307.0
+offset_right = 438.0
+offset_bottom = 308.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack27" type="ColorRect" parent="DryBed" unique_id=1399151761]
+offset_left = 397.0
+offset_top = 250.0
+offset_right = 398.0
+offset_bottom = 255.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack28" type="ColorRect" parent="DryBed" unique_id=1797052444]
+offset_left = 404.0
+offset_top = 180.0
+offset_right = 410.0
+offset_bottom = 181.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack29" type="ColorRect" parent="DryBed" unique_id=770840074]
+offset_left = 403.0
+offset_top = 117.0
+offset_right = 404.0
+offset_bottom = 121.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack30" type="ColorRect" parent="DryBed" unique_id=2058643832]
+offset_left = 416.0
+offset_top = 289.0
+offset_right = 422.0
+offset_bottom = 290.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack31" type="ColorRect" parent="DryBed" unique_id=83493502]
+offset_left = 388.0
+offset_top = 322.0
+offset_right = 389.0
+offset_bottom = 326.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack32" type="ColorRect" parent="DryBed" unique_id=74279945]
+offset_left = 450.0
+offset_top = 184.0
+offset_right = 459.0
+offset_bottom = 185.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack33" type="ColorRect" parent="DryBed" unique_id=1689180361]
+offset_left = 371.0
+offset_top = 243.0
+offset_right = 372.0
+offset_bottom = 249.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack34" type="ColorRect" parent="DryBed" unique_id=2050001691]
+offset_left = 424.0
+offset_top = 304.0
+offset_right = 429.0
+offset_bottom = 305.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack35" type="ColorRect" parent="DryBed" unique_id=850675626]
+offset_left = 442.0
+offset_top = 281.0
+offset_right = 443.0
+offset_bottom = 286.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack36" type="ColorRect" parent="DryBed" unique_id=357146509]
+offset_left = 391.0
+offset_top = 135.0
+offset_right = 399.0
+offset_bottom = 136.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack37" type="ColorRect" parent="DryBed" unique_id=596947782]
+offset_left = 432.0
+offset_top = 331.0
+offset_right = 433.0
+offset_bottom = 338.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack38" type="ColorRect" parent="DryBed" unique_id=727444994]
+offset_left = 418.0
+offset_top = 164.0
+offset_right = 421.0
+offset_bottom = 165.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack39" type="ColorRect" parent="DryBed" unique_id=17849013]
+offset_left = 402.0
+offset_top = 181.0
+offset_right = 403.0
+offset_bottom = 188.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack40" type="ColorRect" parent="DryBed" unique_id=1808260959]
+offset_left = 420.0
+offset_top = 341.0
+offset_right = 428.0
+offset_bottom = 342.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack41" type="ColorRect" parent="DryBed" unique_id=386467603]
+offset_left = 409.0
+offset_top = 384.0
+offset_right = 410.0
+offset_bottom = 389.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack42" type="ColorRect" parent="DryBed" unique_id=201760008]
+offset_left = 380.0
+offset_top = 305.0
+offset_right = 385.0
+offset_bottom = 306.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack43" type="ColorRect" parent="DryBed" unique_id=1368013125]
+offset_left = 380.0
+offset_top = 230.0
+offset_right = 381.0
+offset_bottom = 235.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack44" type="ColorRect" parent="DryBed" unique_id=1043793005]
+offset_left = 405.0
+offset_top = 380.0
+offset_right = 414.0
+offset_bottom = 381.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack45" type="ColorRect" parent="DryBed" unique_id=396370213]
+offset_left = 430.0
+offset_top = 274.0
+offset_right = 431.0
+offset_bottom = 281.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack46" type="ColorRect" parent="DryBed" unique_id=995408291]
+offset_left = 441.0
+offset_top = 276.0
+offset_right = 447.0
+offset_bottom = 277.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack47" type="ColorRect" parent="DryBed" unique_id=911139831]
+offset_left = 448.0
+offset_top = 302.0
+offset_right = 449.0
+offset_bottom = 309.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack48" type="ColorRect" parent="DryBed" unique_id=351540575]
+offset_left = 444.0
+offset_top = 126.0
+offset_right = 452.0
+offset_bottom = 127.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Crack49" type="ColorRect" parent="DryBed" unique_id=1688953151]
+offset_left = 410.0
+offset_top = 235.0
+offset_right = 411.0
+offset_bottom = 240.0
+color = Color(0.22, 0.15, 0.1, 1)
+
+[node name="Stream" type="Node2D" parent="." unique_id=1715779300]
 z_index = -1
 
-[node name="Water" type="TileMapLayer" parent="Stream" unique_id=1235802247]
+[node name="Water" type="TileMapLayer" parent="Stream" unique_id=1481883612]
 modulate = Color(1, 0.8, 0.6, 1)
 position = Vector2(0, 16)
-tile_map_data = PackedByteArray("AAALAAMACAAAAAAAAAAMAAMABAAAAAAAAAANAAMABgAAAAAAAAAOAAMACQAAAAAAAAALAAQACAAAAAAAAAAMAAQABgAAAAAAAAANAAQABQAAAAAAAAAOAAQACQAAAAAAAAALAAUACAAAAAAAAAAMAAUABgAAAAAAAAANAAUABgAAAAAAAAAOAAUACQAAAAAAAAALAAYACAAAAAAAAAAMAAYABwAAAAAAAAANAAYABQAAAAAAAAAOAAYACQAAAAAAAAALAAcACAAAAAAAAAAMAAcABgAAAAAAAAANAAcABwAAAAAAAAAOAAcACQAAAAAAAAALAAgACAAAAAAAAAAMAAgABwAAAAAAAAANAAgABAAAAAAAAAAOAAgACQAAAAAAAAALAAkACAAAAAAAAAAMAAkABwAAAAAAAAANAAkABQAAAAAAAAAOAAkACQAAAAAAAAALAAoACAAAAAAAAAAMAAoABQAAAAAAAAANAAoABQAAAAAAAAAOAAoACQAAAAAAAAALAAsACAAAAAAAAAAMAAsABQAAAAAAAAANAAsABwAAAAAAAAAOAAsACQAAAAAAAAALAAwACAAAAAAAAAAMAAwABQAAAAAAAAANAAwABQAAAAAAAAAOAAwACQAAAAAAAAA=")
-tile_set = ExtResource("1_7juqr")
+tile_map_data = PackedByteArray("AAALAAMACAAAAAAAAAAMAAMABwAAAAAAAAANAAMABQAAAAAAAAAOAAMACQAAAAAAAAALAAQACAAAAAAAAAAMAAQABQAAAAAAAAANAAQABQAAAAAAAAAOAAQACQAAAAAAAAALAAUACAAAAAAAAAAMAAUABQAAAAAAAAANAAUABAAAAAAAAAAOAAUACQAAAAAAAAALAAYACAAAAAAAAAAMAAYABwAAAAAAAAANAAYABgAAAAAAAAAOAAYACQAAAAAAAAALAAcACAAAAAAAAAAMAAcABQAAAAAAAAANAAcABgAAAAAAAAAOAAcACQAAAAAAAAALAAgACAAAAAAAAAAMAAgABAAAAAAAAAANAAgABwAAAAAAAAAOAAgACQAAAAAAAAALAAkACAAAAAAAAAAMAAkABwAAAAAAAAANAAkABwAAAAAAAAAOAAkACQAAAAAAAAALAAoACAAAAAAAAAAMAAoABgAAAAAAAAANAAoABgAAAAAAAAAOAAoACQAAAAAAAAALAAsACAAAAAAAAAAMAAsABgAAAAAAAAANAAsABQAAAAAAAAAOAAsACQAAAAAAAAALAAwACAAAAAAAAAAMAAwABwAAAAAAAAANAAwABwAAAAAAAAAOAAwACQAAAAAAAAA=")
+tile_set = ExtResource("1_2jsja")
 
-[node name="Ripple0" type="Sprite2D" parent="Stream" unique_id=1207311450]
-position = Vector2(401.39383, 144)
-texture = ExtResource("6_miwi6")
+[node name="Ripple0" type="Sprite2D" parent="Stream" unique_id=1697668601]
+position = Vector2(421.81076, 144)
+texture = ExtResource("6_x3q37")
 hframes = 4
 
-[node name="Ripple1" type="Sprite2D" parent="Stream" unique_id=601930518]
-position = Vector2(386.676, 208)
-texture = ExtResource("6_miwi6")
+[node name="Ripple1" type="Sprite2D" parent="Stream" unique_id=2018202330]
+position = Vector2(388.92725, 208)
+texture = ExtResource("6_x3q37")
 hframes = 4
 frame = 1
 
-[node name="Ripple2" type="Sprite2D" parent="Stream" unique_id=189080701]
-position = Vector2(397.4752, 272)
-texture = ExtResource("6_miwi6")
+[node name="Ripple2" type="Sprite2D" parent="Stream" unique_id=617589155]
+position = Vector2(405.64893, 272)
+texture = ExtResource("6_x3q37")
 hframes = 4
 frame = 2
 
-[node name="Ripple3" type="Sprite2D" parent="Stream" unique_id=366169904]
-position = Vector2(390.91376, 336)
-texture = ExtResource("6_miwi6")
+[node name="Ripple3" type="Sprite2D" parent="Stream" unique_id=520186508]
+position = Vector2(421.6717, 336)
+texture = ExtResource("6_x3q37")
 hframes = 4
 frame = 3
 
-[node name="Body" type="StaticBody2D" parent="Stream" unique_id=915011651]
+[node name="Body" type="StaticBody2D" parent="Stream" unique_id=215592298]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Stream/Body" unique_id=1556817817]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stream/Body" unique_id=532600560]
 position = Vector2(416, 264)
-shape = SubResource("RectangleShape2D_4aeal")
+shape = SubResource("RectangleShape2D_oqefh")
 
-[node name="Flop" type="Node2D" parent="." unique_id=532409082]
+[node name="Flop" type="Node2D" parent="." unique_id=236917645]
 
-[node name="Fish0" type="Sprite2D" parent="Flop" unique_id=1860248214]
+[node name="Fish0" type="Sprite2D" parent="Flop" unique_id=146628754]
 visible = false
 position = Vector2(392, 176)
-texture = ExtResource("4_fam5r")
+texture = ExtResource("4_miwi6")
 hframes = 4
 
-[node name="Fish1" type="Sprite2D" parent="Flop" unique_id=154470717]
+[node name="Fish1" type="Sprite2D" parent="Flop" unique_id=1954563892]
 visible = false
 position = Vector2(408, 256)
-texture = ExtResource("5_qki5w")
+texture = ExtResource("5_xbgbv")
 hframes = 4
 
-[node name="Fish2" type="Sprite2D" parent="Flop" unique_id=320762887]
+[node name="Fish2" type="Sprite2D" parent="Flop" unique_id=610098479]
 visible = false
 position = Vector2(424, 336)
-texture = ExtResource("4_fam5r")
+texture = ExtResource("4_miwi6")
 hframes = 4
 
-[node name="Crab" type="Sprite2D" parent="." unique_id=1623950717]
+[node name="Crab" type="Sprite2D" parent="." unique_id=794938939]
 visible = false
 modulate = Color(0.95, 0.7, 0.55, 1)
 position = Vector2(400, 240)
-texture = ExtResource("7_xbgbv")
+texture = ExtResource("7_5fp4v")
 hframes = 4
 
-[node name="Objects" type="TileMapLayer" parent="." unique_id=1733078565]
+[node name="Objects" type="TileMapLayer" parent="." unique_id=1409799785]
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAIAAUABgASAAkAAAANAAUABgASAAkAAAAHAAoABgASAAkAAAAeAAIABgASAAkAAAAjAAIABgASAAkAAAAeAAMABgASAAkAAAAjAAMABgASAAkAAAAeAAQABgASAAkAAAAjAAQABgASAAkAAAAeAAUABgASAAkAAAAjAAUABgASAAkAAAAeAAYABgASAAkAAAAjAAYABgASAAkAAAAeAAcABgASAAkAAAAjAAcABgASAAkAAAAeAAgABgASAAkAAAAjAAgABgASAAkAAAAfAAgABgASAAkAAAAhAAgABgASAAkAAAAiAAgABgASAAkAAAA=")
-tile_set = ExtResource("8_x3q37")
+tile_set = ExtResource("8_v34fq")
 
-[node name="Stoppers" type="StaticBody2D" parent="." unique_id=807078802]
+[node name="Stoppers" type="StaticBody2D" parent="." unique_id=1892243458]
 
-[node name="Rock0" type="CollisionShape2D" parent="Stoppers" unique_id=844162831]
+[node name="Rock0" type="CollisionShape2D" parent="Stoppers" unique_id=1263740277]
 position = Vector2(136, 88)
-shape = SubResource("RectangleShape2D_6jopy")
-
-[node name="Rock1" type="CollisionShape2D" parent="Stoppers" unique_id=1196930575]
-position = Vector2(216, 88)
-shape = SubResource("RectangleShape2D_5uv8n")
-
-[node name="Rock2" type="CollisionShape2D" parent="Stoppers" unique_id=440520234]
-position = Vector2(120, 168)
-shape = SubResource("RectangleShape2D_mkouo")
-
-[node name="Ledge" type="StaticBody2D" parent="." unique_id=262644350]
-
-[node name="Rock0" type="CollisionShape2D" parent="Ledge" unique_id=791787532]
-position = Vector2(488, 40)
-shape = SubResource("RectangleShape2D_oqefh")
-
-[node name="Rock1" type="CollisionShape2D" parent="Ledge" unique_id=1958700273]
-position = Vector2(568, 40)
 shape = SubResource("RectangleShape2D_pbxlc")
 
-[node name="Rock2" type="CollisionShape2D" parent="Ledge" unique_id=357381616]
-position = Vector2(488, 56)
+[node name="Rock1" type="CollisionShape2D" parent="Stoppers" unique_id=615969261]
+position = Vector2(216, 88)
 shape = SubResource("RectangleShape2D_0hegs")
 
-[node name="Rock3" type="CollisionShape2D" parent="Ledge" unique_id=1959007599]
-position = Vector2(568, 56)
+[node name="Rock2" type="CollisionShape2D" parent="Stoppers" unique_id=936778304]
+position = Vector2(120, 168)
 shape = SubResource("RectangleShape2D_nldbg")
 
-[node name="Rock4" type="CollisionShape2D" parent="Ledge" unique_id=848152194]
-position = Vector2(488, 72)
+[node name="Ledge" type="StaticBody2D" parent="." unique_id=1712994039]
+
+[node name="Rock0" type="CollisionShape2D" parent="Ledge" unique_id=1877802890]
+position = Vector2(488, 40)
 shape = SubResource("RectangleShape2D_nv48p")
 
-[node name="Rock5" type="CollisionShape2D" parent="Ledge" unique_id=1274637854]
-position = Vector2(568, 72)
+[node name="Rock1" type="CollisionShape2D" parent="Ledge" unique_id=466578416]
+position = Vector2(568, 40)
 shape = SubResource("RectangleShape2D_6ymu3")
 
-[node name="Rock6" type="CollisionShape2D" parent="Ledge" unique_id=1165902716]
-position = Vector2(488, 88)
+[node name="Rock2" type="CollisionShape2D" parent="Ledge" unique_id=1740731331]
+position = Vector2(488, 56)
 shape = SubResource("RectangleShape2D_rim75")
 
-[node name="Rock7" type="CollisionShape2D" parent="Ledge" unique_id=1794694764]
-position = Vector2(568, 88)
+[node name="Rock3" type="CollisionShape2D" parent="Ledge" unique_id=1499634212]
+position = Vector2(568, 56)
 shape = SubResource("RectangleShape2D_go66u")
 
-[node name="Rock8" type="CollisionShape2D" parent="Ledge" unique_id=32676746]
-position = Vector2(488, 104)
+[node name="Rock4" type="CollisionShape2D" parent="Ledge" unique_id=1802544889]
+position = Vector2(488, 72)
 shape = SubResource("RectangleShape2D_xs00e")
 
-[node name="Rock9" type="CollisionShape2D" parent="Ledge" unique_id=1564215622]
-position = Vector2(568, 104)
+[node name="Rock5" type="CollisionShape2D" parent="Ledge" unique_id=258997688]
+position = Vector2(568, 72)
 shape = SubResource("RectangleShape2D_nn47o")
 
-[node name="Rock10" type="CollisionShape2D" parent="Ledge" unique_id=462766269]
-position = Vector2(488, 120)
+[node name="Rock6" type="CollisionShape2D" parent="Ledge" unique_id=1681453383]
+position = Vector2(488, 88)
 shape = SubResource("RectangleShape2D_66vdt")
 
-[node name="Rock11" type="CollisionShape2D" parent="Ledge" unique_id=1261322811]
-position = Vector2(568, 120)
+[node name="Rock7" type="CollisionShape2D" parent="Ledge" unique_id=1273825530]
+position = Vector2(568, 88)
 shape = SubResource("RectangleShape2D_pyha0")
 
-[node name="Rock12" type="CollisionShape2D" parent="Ledge" unique_id=1800453688]
-position = Vector2(488, 136)
+[node name="Rock8" type="CollisionShape2D" parent="Ledge" unique_id=1036118127]
+position = Vector2(488, 104)
 shape = SubResource("RectangleShape2D_dc6cj")
 
-[node name="Rock13" type="CollisionShape2D" parent="Ledge" unique_id=1194155407]
-position = Vector2(568, 136)
+[node name="Rock9" type="CollisionShape2D" parent="Ledge" unique_id=2059785800]
+position = Vector2(568, 104)
 shape = SubResource("RectangleShape2D_r3amw")
 
-[node name="Rock14" type="CollisionShape2D" parent="Ledge" unique_id=1647354145]
-position = Vector2(504, 136)
+[node name="Rock10" type="CollisionShape2D" parent="Ledge" unique_id=1202914284]
+position = Vector2(488, 120)
 shape = SubResource("RectangleShape2D_a5fub")
 
-[node name="Rock15" type="CollisionShape2D" parent="Ledge" unique_id=1857440689]
-position = Vector2(536, 136)
+[node name="Rock11" type="CollisionShape2D" parent="Ledge" unique_id=406943742]
+position = Vector2(568, 120)
 shape = SubResource("RectangleShape2D_7feee")
 
-[node name="Rock16" type="CollisionShape2D" parent="Ledge" unique_id=1739127629]
-position = Vector2(552, 136)
+[node name="Rock12" type="CollisionShape2D" parent="Ledge" unique_id=1131026075]
+position = Vector2(488, 136)
 shape = SubResource("RectangleShape2D_i4ouf")
 
-[node name="LedgeTop" type="ColorRect" parent="." unique_id=662318305]
+[node name="Rock13" type="CollisionShape2D" parent="Ledge" unique_id=1251676664]
+position = Vector2(568, 136)
+shape = SubResource("RectangleShape2D_8m47i")
+
+[node name="Rock14" type="CollisionShape2D" parent="Ledge" unique_id=1294987906]
+position = Vector2(504, 136)
+shape = SubResource("RectangleShape2D_tloed")
+
+[node name="Rock15" type="CollisionShape2D" parent="Ledge" unique_id=479654957]
+position = Vector2(536, 136)
+shape = SubResource("RectangleShape2D_xbju3")
+
+[node name="Rock16" type="CollisionShape2D" parent="Ledge" unique_id=1974326088]
+position = Vector2(552, 136)
+shape = SubResource("RectangleShape2D_a4nly")
+
+[node name="LedgeTop" type="ColorRect" parent="." unique_id=148080060]
 z_index = -2
 offset_left = 496.0
 offset_top = 32.0
@@ -1783,343 +1793,335 @@ offset_right = 560.0
 offset_bottom = 128.0
 color = Color(0.62, 0.5, 0.36, 0.55)
 
-[node name="MudSteps" type="Node2D" parent="." unique_id=2100040816]
+[node name="MudSteps" type="Node2D" parent="." unique_id=1527532660]
 z_index = -1
 
-[node name="Base" type="ColorRect" parent="MudSteps" unique_id=562904058]
+[node name="Base" type="ColorRect" parent="MudSteps" unique_id=2133808023]
 offset_left = 512.0
 offset_top = 128.0
 offset_right = 528.0
 offset_bottom = 144.0
 color = Color(0.62, 0.42, 0.26, 1)
 
-[node name="Seam0" type="ColorRect" parent="MudSteps" unique_id=194046796]
+[node name="Seam0" type="ColorRect" parent="MudSteps" unique_id=1301546630]
 offset_left = 512.0
 offset_top = 128.0
 offset_right = 528.0
 offset_bottom = 129.0
 color = Color(0.403, 0.27299997, 0.16899998, 1)
 
-[node name="Seam1" type="ColorRect" parent="MudSteps" unique_id=1299453753]
+[node name="Seam1" type="ColorRect" parent="MudSteps" unique_id=945845865]
 offset_left = 512.0
 offset_top = 136.0
 offset_right = 528.0
 offset_bottom = 137.0
 color = Color(0.403, 0.27299997, 0.16899998, 1)
 
-[node name="SpringMud" type="Area2D" parent="." unique_id=2057229709]
+[node name="SpringMud" type="Area2D" parent="." unique_id=1461633815]
 position = Vector2(528, 104)
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SpringMud" unique_id=192243198]
-shape = SubResource("RectangleShape2D_8m47i")
-
-[node name="Walls" type="StaticBody2D" parent="." unique_id=1761202852]
-
-[node name="Run0_0" type="CollisionShape2D" parent="Walls" unique_id=2108693004]
-position = Vector2(384, 8)
-shape = SubResource("RectangleShape2D_tloed")
-
-[node name="Run1_0" type="CollisionShape2D" parent="Walls" unique_id=1023117272]
-position = Vector2(384, 24)
-shape = SubResource("RectangleShape2D_xbju3")
-
-[node name="Run2_0" type="CollisionShape2D" parent="Walls" unique_id=57266722]
-position = Vector2(16, 40)
-shape = SubResource("RectangleShape2D_a4nly")
-
-[node name="Run2_18" type="CollisionShape2D" parent="Walls" unique_id=509898433]
-position = Vector2(384, 40)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpringMud" unique_id=2099299355]
 shape = SubResource("RectangleShape2D_4hqx8")
 
-[node name="Run2_46" type="CollisionShape2D" parent="Walls" unique_id=201977682]
-position = Vector2(752, 40)
+[node name="Walls" type="StaticBody2D" parent="." unique_id=287821822]
+
+[node name="Run0_0" type="CollisionShape2D" parent="Walls" unique_id=84595517]
+position = Vector2(384, 8)
 shape = SubResource("RectangleShape2D_iiarh")
 
-[node name="Run3_0" type="CollisionShape2D" parent="Walls" unique_id=1996965728]
-position = Vector2(16, 56)
+[node name="Run1_0" type="CollisionShape2D" parent="Walls" unique_id=1665705248]
+position = Vector2(384, 24)
 shape = SubResource("RectangleShape2D_kxeb8")
 
-[node name="Run3_18" type="CollisionShape2D" parent="Walls" unique_id=1088375222]
-position = Vector2(384, 56)
+[node name="Run2_0" type="CollisionShape2D" parent="Walls" unique_id=1976065087]
+position = Vector2(16, 40)
 shape = SubResource("RectangleShape2D_njll5")
 
-[node name="Run3_46" type="CollisionShape2D" parent="Walls" unique_id=577216115]
-position = Vector2(752, 56)
+[node name="Run2_18" type="CollisionShape2D" parent="Walls" unique_id=738008224]
+position = Vector2(384, 40)
 shape = SubResource("RectangleShape2D_p7pgl")
 
-[node name="Run4_0" type="CollisionShape2D" parent="Walls" unique_id=1122258541]
-position = Vector2(16, 72)
+[node name="Run2_46" type="CollisionShape2D" parent="Walls" unique_id=1239559859]
+position = Vector2(752, 40)
 shape = SubResource("RectangleShape2D_xmqho")
 
-[node name="Run4_18" type="CollisionShape2D" parent="Walls" unique_id=1837270048]
-position = Vector2(384, 72)
+[node name="Run3_0" type="CollisionShape2D" parent="Walls" unique_id=1348824984]
+position = Vector2(16, 56)
 shape = SubResource("RectangleShape2D_dncb0")
 
-[node name="Run4_46" type="CollisionShape2D" parent="Walls" unique_id=1627276601]
-position = Vector2(752, 72)
+[node name="Run3_18" type="CollisionShape2D" parent="Walls" unique_id=1158630813]
+position = Vector2(384, 56)
 shape = SubResource("RectangleShape2D_ym22v")
 
-[node name="Run5_0" type="CollisionShape2D" parent="Walls" unique_id=2060645492]
-position = Vector2(16, 88)
+[node name="Run3_46" type="CollisionShape2D" parent="Walls" unique_id=1833055228]
+position = Vector2(752, 56)
 shape = SubResource("RectangleShape2D_g0070")
 
-[node name="Run5_18" type="CollisionShape2D" parent="Walls" unique_id=235985289]
-position = Vector2(384, 88)
+[node name="Run4_0" type="CollisionShape2D" parent="Walls" unique_id=1556511734]
+position = Vector2(16, 72)
 shape = SubResource("RectangleShape2D_rvhih")
 
-[node name="Run5_46" type="CollisionShape2D" parent="Walls" unique_id=580886077]
-position = Vector2(752, 88)
+[node name="Run4_18" type="CollisionShape2D" parent="Walls" unique_id=1578443143]
+position = Vector2(384, 72)
 shape = SubResource("RectangleShape2D_gs1p4")
 
-[node name="Run6_0" type="CollisionShape2D" parent="Walls" unique_id=477937372]
-position = Vector2(16, 104)
+[node name="Run4_46" type="CollisionShape2D" parent="Walls" unique_id=159243624]
+position = Vector2(752, 72)
 shape = SubResource("RectangleShape2D_h6nql")
 
-[node name="Run6_27" type="CollisionShape2D" parent="Walls" unique_id=316735286]
-position = Vector2(456, 104)
+[node name="Run5_0" type="CollisionShape2D" parent="Walls" unique_id=772741113]
+position = Vector2(16, 88)
 shape = SubResource("RectangleShape2D_wwmt4")
 
-[node name="Run6_46" type="CollisionShape2D" parent="Walls" unique_id=657810360]
-position = Vector2(752, 104)
+[node name="Run5_18" type="CollisionShape2D" parent="Walls" unique_id=482720524]
+position = Vector2(384, 88)
 shape = SubResource("RectangleShape2D_rreey")
 
-[node name="Run7_0" type="CollisionShape2D" parent="Walls" unique_id=1927163488]
-position = Vector2(16, 120)
+[node name="Run5_46" type="CollisionShape2D" parent="Walls" unique_id=2124712522]
+position = Vector2(752, 88)
 shape = SubResource("RectangleShape2D_81itc")
 
-[node name="Run7_46" type="CollisionShape2D" parent="Walls" unique_id=1401090037]
-position = Vector2(752, 120)
+[node name="Run6_0" type="CollisionShape2D" parent="Walls" unique_id=140895916]
+position = Vector2(16, 104)
 shape = SubResource("RectangleShape2D_anlu3")
 
-[node name="Run8_0" type="CollisionShape2D" parent="Walls" unique_id=1909139358]
-position = Vector2(16, 136)
+[node name="Run6_27" type="CollisionShape2D" parent="Walls" unique_id=47687416]
+position = Vector2(456, 104)
 shape = SubResource("RectangleShape2D_gq5vb")
 
-[node name="Run8_46" type="CollisionShape2D" parent="Walls" unique_id=2046054119]
-position = Vector2(752, 136)
+[node name="Run6_46" type="CollisionShape2D" parent="Walls" unique_id=1767379183]
+position = Vector2(752, 104)
 shape = SubResource("RectangleShape2D_xf8gr")
 
-[node name="Run9_0" type="CollisionShape2D" parent="Walls" unique_id=1007707500]
-position = Vector2(16, 152)
+[node name="Run7_0" type="CollisionShape2D" parent="Walls" unique_id=309228287]
+position = Vector2(16, 120)
 shape = SubResource("RectangleShape2D_kdp43")
 
-[node name="Run9_46" type="CollisionShape2D" parent="Walls" unique_id=1002687864]
-position = Vector2(752, 152)
+[node name="Run7_46" type="CollisionShape2D" parent="Walls" unique_id=1676661256]
+position = Vector2(752, 120)
 shape = SubResource("RectangleShape2D_efp07")
 
-[node name="Run10_0" type="CollisionShape2D" parent="Walls" unique_id=1482662662]
-position = Vector2(16, 168)
+[node name="Run8_0" type="CollisionShape2D" parent="Walls" unique_id=1776599900]
+position = Vector2(16, 136)
 shape = SubResource("RectangleShape2D_jf4lb")
 
-[node name="Run10_46" type="CollisionShape2D" parent="Walls" unique_id=1750282193]
-position = Vector2(752, 168)
+[node name="Run8_46" type="CollisionShape2D" parent="Walls" unique_id=1784073063]
+position = Vector2(752, 136)
 shape = SubResource("RectangleShape2D_f6hcc")
 
-[node name="Run11_0" type="CollisionShape2D" parent="Walls" unique_id=825289991]
-position = Vector2(16, 184)
+[node name="Run9_0" type="CollisionShape2D" parent="Walls" unique_id=1628040683]
+position = Vector2(16, 152)
 shape = SubResource("RectangleShape2D_6f3xc")
 
-[node name="Run11_6" type="CollisionShape2D" parent="Walls" unique_id=1257755325]
-position = Vector2(112, 184)
+[node name="Run9_46" type="CollisionShape2D" parent="Walls" unique_id=1426620991]
+position = Vector2(752, 152)
 shape = SubResource("RectangleShape2D_nbb1m")
 
-[node name="Run11_9" type="CollisionShape2D" parent="Walls" unique_id=12854042]
-position = Vector2(160, 184)
+[node name="Run10_0" type="CollisionShape2D" parent="Walls" unique_id=918557840]
+position = Vector2(16, 168)
 shape = SubResource("RectangleShape2D_fqjx3")
 
-[node name="Run11_46" type="CollisionShape2D" parent="Walls" unique_id=1403511147]
-position = Vector2(752, 184)
+[node name="Run10_46" type="CollisionShape2D" parent="Walls" unique_id=1108341672]
+position = Vector2(752, 168)
 shape = SubResource("RectangleShape2D_siped")
 
-[node name="Run12_0" type="CollisionShape2D" parent="Walls" unique_id=1721968512]
-position = Vector2(16, 200)
+[node name="Run11_0" type="CollisionShape2D" parent="Walls" unique_id=1183090326]
+position = Vector2(16, 184)
 shape = SubResource("RectangleShape2D_qcux6")
 
-[node name="Run12_6" type="CollisionShape2D" parent="Walls" unique_id=446536655]
-position = Vector2(104, 200)
+[node name="Run11_6" type="CollisionShape2D" parent="Walls" unique_id=378009652]
+position = Vector2(112, 184)
 shape = SubResource("RectangleShape2D_b1yv7")
 
-[node name="Run12_10" type="CollisionShape2D" parent="Walls" unique_id=2068286881]
-position = Vector2(168, 200)
+[node name="Run11_9" type="CollisionShape2D" parent="Walls" unique_id=678251589]
+position = Vector2(160, 184)
 shape = SubResource("RectangleShape2D_dtwrp")
 
-[node name="Run12_46" type="CollisionShape2D" parent="Walls" unique_id=952611897]
-position = Vector2(752, 200)
+[node name="Run11_46" type="CollisionShape2D" parent="Walls" unique_id=9220760]
+position = Vector2(752, 184)
 shape = SubResource("RectangleShape2D_x3x30")
 
-[node name="Run13_0" type="CollisionShape2D" parent="Walls" unique_id=2088134969]
-position = Vector2(16, 216)
+[node name="Run12_0" type="CollisionShape2D" parent="Walls" unique_id=409371050]
+position = Vector2(16, 200)
 shape = SubResource("RectangleShape2D_1hso2")
 
-[node name="Run13_6" type="CollisionShape2D" parent="Walls" unique_id=1115640852]
-position = Vector2(104, 216)
+[node name="Run12_6" type="CollisionShape2D" parent="Walls" unique_id=450065081]
+position = Vector2(104, 200)
 shape = SubResource("RectangleShape2D_4k14q")
 
-[node name="Run13_10" type="CollisionShape2D" parent="Walls" unique_id=1858396612]
-position = Vector2(168, 216)
+[node name="Run12_10" type="CollisionShape2D" parent="Walls" unique_id=813487522]
+position = Vector2(168, 200)
 shape = SubResource("RectangleShape2D_ki61w")
 
-[node name="Run13_46" type="CollisionShape2D" parent="Walls" unique_id=1175437795]
-position = Vector2(752, 216)
+[node name="Run13_0" type="CollisionShape2D" parent="Walls" unique_id=1271812529]
+position = Vector2(16, 216)
 shape = SubResource("RectangleShape2D_tdq6m")
 
-[node name="Run14_0" type="CollisionShape2D" parent="Walls" unique_id=1551050090]
-position = Vector2(16, 232)
+[node name="Run13_6" type="CollisionShape2D" parent="Walls" unique_id=1852099732]
+position = Vector2(104, 216)
 shape = SubResource("RectangleShape2D_uybxm")
 
-[node name="Run14_6" type="CollisionShape2D" parent="Walls" unique_id=1715012001]
-position = Vector2(104, 232)
+[node name="Run13_10" type="CollisionShape2D" parent="Walls" unique_id=1086023984]
+position = Vector2(168, 216)
 shape = SubResource("RectangleShape2D_lgfgp")
 
-[node name="Run14_10" type="CollisionShape2D" parent="Walls" unique_id=1107622154]
-position = Vector2(168, 232)
+[node name="Run14_0" type="CollisionShape2D" parent="Walls" unique_id=1574724079]
+position = Vector2(16, 232)
 shape = SubResource("RectangleShape2D_b2qnj")
 
-[node name="Run14_46" type="CollisionShape2D" parent="Walls" unique_id=996212679]
-position = Vector2(752, 232)
+[node name="Run14_6" type="CollisionShape2D" parent="Walls" unique_id=883605812]
+position = Vector2(104, 232)
 shape = SubResource("RectangleShape2D_75v28")
 
-[node name="Run15_0" type="CollisionShape2D" parent="Walls" unique_id=348987733]
-position = Vector2(64, 248)
+[node name="Run14_10" type="CollisionShape2D" parent="Walls" unique_id=1818044191]
+position = Vector2(168, 232)
 shape = SubResource("RectangleShape2D_pddyg")
 
-[node name="Run15_9" type="CollisionShape2D" parent="Walls" unique_id=1417530989]
-position = Vector2(200, 248)
+[node name="Run14_46" type="CollisionShape2D" parent="Walls" unique_id=240721915]
+position = Vector2(752, 232)
 shape = SubResource("RectangleShape2D_j1qpm")
 
-[node name="Run15_46" type="CollisionShape2D" parent="Walls" unique_id=416034669]
-position = Vector2(752, 248)
+[node name="Run15_0" type="CollisionShape2D" parent="Walls" unique_id=1790318184]
+position = Vector2(64, 248)
 shape = SubResource("RectangleShape2D_ygcum")
 
-[node name="Run16_0" type="CollisionShape2D" parent="Walls" unique_id=456468571]
-position = Vector2(64, 264)
+[node name="Run15_9" type="CollisionShape2D" parent="Walls" unique_id=1246816681]
+position = Vector2(200, 248)
 shape = SubResource("RectangleShape2D_bh8e4")
 
-[node name="Run16_9" type="CollisionShape2D" parent="Walls" unique_id=4454856]
-position = Vector2(200, 264)
+[node name="Run15_46" type="CollisionShape2D" parent="Walls" unique_id=468185576]
+position = Vector2(752, 248)
 shape = SubResource("RectangleShape2D_gxaot")
 
-[node name="Run16_46" type="CollisionShape2D" parent="Walls" unique_id=974629208]
-position = Vector2(752, 264)
+[node name="Run16_0" type="CollisionShape2D" parent="Walls" unique_id=1346123636]
+position = Vector2(64, 264)
 shape = SubResource("RectangleShape2D_nncyh")
 
-[node name="Run17_0" type="CollisionShape2D" parent="Walls" unique_id=2131912469]
-position = Vector2(64, 280)
+[node name="Run16_9" type="CollisionShape2D" parent="Walls" unique_id=329052477]
+position = Vector2(200, 264)
 shape = SubResource("RectangleShape2D_ntu63")
 
-[node name="Run17_9" type="CollisionShape2D" parent="Walls" unique_id=226781869]
-position = Vector2(200, 280)
+[node name="Run16_46" type="CollisionShape2D" parent="Walls" unique_id=360686038]
+position = Vector2(752, 264)
 shape = SubResource("RectangleShape2D_ar04s")
 
-[node name="Run17_46" type="CollisionShape2D" parent="Walls" unique_id=904080613]
-position = Vector2(752, 280)
+[node name="Run17_0" type="CollisionShape2D" parent="Walls" unique_id=1677563875]
+position = Vector2(64, 280)
 shape = SubResource("RectangleShape2D_m0ms4")
 
-[node name="Run18_0" type="CollisionShape2D" parent="Walls" unique_id=740063992]
-position = Vector2(64, 296)
+[node name="Run17_9" type="CollisionShape2D" parent="Walls" unique_id=1060106658]
+position = Vector2(200, 280)
 shape = SubResource("RectangleShape2D_fid6w")
 
-[node name="Run18_9" type="CollisionShape2D" parent="Walls" unique_id=606314370]
-position = Vector2(200, 296)
+[node name="Run17_46" type="CollisionShape2D" parent="Walls" unique_id=189570529]
+position = Vector2(752, 280)
 shape = SubResource("RectangleShape2D_mhpvf")
 
-[node name="Run18_46" type="CollisionShape2D" parent="Walls" unique_id=2057928002]
-position = Vector2(752, 296)
+[node name="Run18_0" type="CollisionShape2D" parent="Walls" unique_id=735730404]
+position = Vector2(64, 296)
 shape = SubResource("RectangleShape2D_xbrye")
 
-[node name="Run19_0" type="CollisionShape2D" parent="Walls" unique_id=1660842253]
-position = Vector2(64, 312)
+[node name="Run18_9" type="CollisionShape2D" parent="Walls" unique_id=989735357]
+position = Vector2(200, 296)
 shape = SubResource("RectangleShape2D_h5c8g")
 
-[node name="Run19_9" type="CollisionShape2D" parent="Walls" unique_id=626012230]
-position = Vector2(200, 312)
+[node name="Run18_46" type="CollisionShape2D" parent="Walls" unique_id=812680169]
+position = Vector2(752, 296)
 shape = SubResource("RectangleShape2D_4bgwf")
 
-[node name="Run19_37" type="CollisionShape2D" parent="Walls" unique_id=1750255414]
-position = Vector2(680, 312)
+[node name="Run19_0" type="CollisionShape2D" parent="Walls" unique_id=133544132]
+position = Vector2(64, 312)
 shape = SubResource("RectangleShape2D_x8htu")
 
-[node name="Run20_37" type="CollisionShape2D" parent="Walls" unique_id=1296116911]
-position = Vector2(600, 328)
+[node name="Run19_9" type="CollisionShape2D" parent="Walls" unique_id=500326589]
+position = Vector2(200, 312)
 shape = SubResource("RectangleShape2D_tgguq")
 
-[node name="Run20_46" type="CollisionShape2D" parent="Walls" unique_id=243525675]
-position = Vector2(752, 328)
+[node name="Run19_37" type="CollisionShape2D" parent="Walls" unique_id=147306179]
+position = Vector2(680, 312)
 shape = SubResource("RectangleShape2D_nxjk8")
 
-[node name="Run21_37" type="CollisionShape2D" parent="Walls" unique_id=1816470727]
-position = Vector2(600, 344)
+[node name="Run20_37" type="CollisionShape2D" parent="Walls" unique_id=715057778]
+position = Vector2(600, 328)
 shape = SubResource("RectangleShape2D_dadgb")
 
-[node name="Run21_46" type="CollisionShape2D" parent="Walls" unique_id=1088418893]
-position = Vector2(752, 344)
+[node name="Run20_46" type="CollisionShape2D" parent="Walls" unique_id=1972593683]
+position = Vector2(752, 328)
 shape = SubResource("RectangleShape2D_w278a")
 
-[node name="Run22_37" type="CollisionShape2D" parent="Walls" unique_id=688483824]
-position = Vector2(600, 360)
+[node name="Run21_37" type="CollisionShape2D" parent="Walls" unique_id=1507229477]
+position = Vector2(600, 344)
 shape = SubResource("RectangleShape2D_d3pqn")
 
-[node name="Run22_46" type="CollisionShape2D" parent="Walls" unique_id=1990989136]
-position = Vector2(752, 360)
+[node name="Run21_46" type="CollisionShape2D" parent="Walls" unique_id=1503112388]
+position = Vector2(752, 344)
 shape = SubResource("RectangleShape2D_h6kqi")
 
-[node name="Run23_46" type="CollisionShape2D" parent="Walls" unique_id=311234601]
-position = Vector2(752, 376)
+[node name="Run22_37" type="CollisionShape2D" parent="Walls" unique_id=2131552577]
+position = Vector2(600, 360)
 shape = SubResource("RectangleShape2D_sbkde")
 
-[node name="Run24_0" type="CollisionShape2D" parent="Walls" unique_id=1094216086]
-position = Vector2(16, 392)
+[node name="Run22_46" type="CollisionShape2D" parent="Walls" unique_id=1549390784]
+position = Vector2(752, 360)
 shape = SubResource("RectangleShape2D_hg423")
 
-[node name="Run24_37" type="CollisionShape2D" parent="Walls" unique_id=696679754]
-position = Vector2(600, 392)
+[node name="Run23_46" type="CollisionShape2D" parent="Walls" unique_id=432368639]
+position = Vector2(752, 376)
 shape = SubResource("RectangleShape2D_cogrj")
 
-[node name="Run24_46" type="CollisionShape2D" parent="Walls" unique_id=1650559522]
-position = Vector2(752, 392)
+[node name="Run24_0" type="CollisionShape2D" parent="Walls" unique_id=1598466079]
+position = Vector2(16, 392)
 shape = SubResource("RectangleShape2D_itky0")
 
-[node name="Run25_0" type="CollisionShape2D" parent="Walls" unique_id=126085080]
-position = Vector2(16, 408)
+[node name="Run24_37" type="CollisionShape2D" parent="Walls" unique_id=2136637124]
+position = Vector2(600, 392)
 shape = SubResource("RectangleShape2D_fvy7e")
 
-[node name="Run25_37" type="CollisionShape2D" parent="Walls" unique_id=1134124501]
-position = Vector2(600, 408)
+[node name="Run24_46" type="CollisionShape2D" parent="Walls" unique_id=1269427635]
+position = Vector2(752, 392)
 shape = SubResource("RectangleShape2D_x5r41")
 
-[node name="Run25_46" type="CollisionShape2D" parent="Walls" unique_id=74484280]
-position = Vector2(752, 408)
+[node name="Run25_0" type="CollisionShape2D" parent="Walls" unique_id=1115761453]
+position = Vector2(16, 408)
 shape = SubResource("RectangleShape2D_xg7he")
 
-[node name="Run26_0" type="CollisionShape2D" parent="Walls" unique_id=241589055]
-position = Vector2(384, 424)
+[node name="Run25_37" type="CollisionShape2D" parent="Walls" unique_id=75210733]
+position = Vector2(600, 408)
 shape = SubResource("RectangleShape2D_d52im")
 
-[node name="Run27_0" type="CollisionShape2D" parent="Walls" unique_id=1217350263]
-position = Vector2(384, 440)
+[node name="Run25_46" type="CollisionShape2D" parent="Walls" unique_id=1804589824]
+position = Vector2(752, 408)
 shape = SubResource("RectangleShape2D_242up")
 
-[node name="ExitToDock" type="Area2D" parent="." unique_id=446578438]
+[node name="Run26_0" type="CollisionShape2D" parent="Walls" unique_id=1163149972]
+position = Vector2(384, 424)
+shape = SubResource("RectangleShape2D_lx7tq")
+
+[node name="Run27_0" type="CollisionShape2D" parent="Walls" unique_id=1420635650]
+position = Vector2(384, 440)
+shape = SubResource("RectangleShape2D_mvwkq")
+
+[node name="ExitToDock" type="Area2D" parent="." unique_id=887850169]
 position = Vector2(2, 352)
 collision_layer = 0
-script = ExtResource("9_5fp4v")
+script = ExtResource("9_be0mq")
 target_scene = "res://Scenes/boss_areas/clay_bank_creek.tscn"
 target_spawn = "FromClayBank"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToDock" unique_id=1515679409]
-shape = SubResource("RectangleShape2D_lx7tq")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToDock" unique_id=291693450]
+shape = SubResource("RectangleShape2D_u5vm4")
 
-[node name="FromDock" type="Marker2D" parent="." unique_id=623700116 groups=["spawn"]]
+[node name="FromDock" type="Marker2D" parent="." unique_id=167913726 groups=["spawn"]]
 position = Vector2(56, 352)
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=1030520602 instance=ExtResource("10_v34fq")]
+[node name="player" type="CharacterBody2D" parent="." unique_id=1030520602 instance=ExtResource("10_frud5")]
 position = Vector2(56, 352)
-script = ExtResource("11_be0mq")
+script = ExtResource("11_53xh4")
 
-[node name="DamPuzzle" type="Node2D" parent="." unique_id=1744588944]
+[node name="DamPuzzle" type="Node2D" parent="." unique_id=1919379675]
 y_sort_enabled = true
-script = ExtResource("12_frud5")
+script = ExtResource("12_gwsbe")
 blocks = Array[NodePath]([NodePath("ClayBlock1"), NodePath("ClayBlock2"), NodePath("ClayBlock3")])
 spots = Array[Vector2]([Vector2(392, 112), Vector2(408, 112), Vector2(424, 112)])
 hidden_until = &""
@@ -2128,175 +2130,175 @@ flag = &"bank_dammed"
 solved_text = "KER-THUNK! The last crate plugs the dam. Glug... glug..."
 any_order = true
 
-[node name="ClayBlock1" type="StaticBody2D" parent="DamPuzzle" unique_id=123385206]
+[node name="ClayBlock1" type="StaticBody2D" parent="DamPuzzle" unique_id=560906966]
 position = Vector2(312, 112)
-script = ExtResource("13_53xh4")
+script = ExtResource("13_3wrx5")
 slide = true
 
-[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ClayBlock1" unique_id=551352382]
+[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ClayBlock1" unique_id=1576335940]
 modulate = Color(0.85, 0.55, 0.38, 1)
 position = Vector2(0, -8)
-texture = ExtResource("14_gwsbe")
+texture = ExtResource("14_p4ecm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock1" unique_id=1456751201]
-position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_mvwkq")
-
-[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ClayBlock1" unique_id=1850170459]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock1/InteractionZone" unique_id=805450427]
-position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_u5vm4")
-
-[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ClayBlock1" unique_id=395073973]
-visible = false
-z_index = 10
-offset_left = -9.0
-offset_top = -34.0
-offset_right = -9.0
-offset_bottom = -34.0
-theme = ExtResource("15_3wrx5")
-theme_type_variation = &"Nameplate"
-
-[node name="Label" type="Label" parent="DamPuzzle/ClayBlock1/Prompt" unique_id=890302565]
-layout_mode = 2
-theme_type_variation = &"NameLabel"
-theme_override_font_sizes/font_size = 8
-text = "!"
-
-[node name="ClayBlock2" type="StaticBody2D" parent="DamPuzzle" unique_id=1460343091]
-position = Vector2(216, 176)
-script = ExtResource("13_53xh4")
-slide = true
-
-[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ClayBlock2" unique_id=1810454980]
-modulate = Color(0.85, 0.55, 0.38, 1)
-position = Vector2(0, -8)
-texture = ExtResource("14_gwsbe")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock2" unique_id=604231594]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock1" unique_id=922944423]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_82f6s")
 
-[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ClayBlock2" unique_id=1039729967]
+[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ClayBlock1" unique_id=848898112]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock2/InteractionZone" unique_id=1644320464]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock1/InteractionZone" unique_id=1945899740]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_m25bp")
 
-[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ClayBlock2" unique_id=1582627918]
+[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ClayBlock1" unique_id=942362582]
 visible = false
 z_index = 10
 offset_left = -9.0
 offset_top = -34.0
 offset_right = -9.0
 offset_bottom = -34.0
-theme = ExtResource("15_3wrx5")
+theme = ExtResource("15_rtm3w")
 theme_type_variation = &"Nameplate"
 
-[node name="Label" type="Label" parent="DamPuzzle/ClayBlock2/Prompt" unique_id=1527060932]
+[node name="Label" type="Label" parent="DamPuzzle/ClayBlock1/Prompt" unique_id=1952258347]
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="ClayBlock3" type="StaticBody2D" parent="DamPuzzle" unique_id=1207339063]
-position = Vector2(136, 224)
-script = ExtResource("13_53xh4")
+[node name="ClayBlock2" type="StaticBody2D" parent="DamPuzzle" unique_id=393828697]
+position = Vector2(216, 176)
+script = ExtResource("13_3wrx5")
 slide = true
 
-[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ClayBlock3" unique_id=1514114543]
+[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ClayBlock2" unique_id=1820264368]
 modulate = Color(0.85, 0.55, 0.38, 1)
 position = Vector2(0, -8)
-texture = ExtResource("14_gwsbe")
+texture = ExtResource("14_p4ecm")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock3" unique_id=1541835264]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock2" unique_id=1711487117]
 position = Vector2(0, -8)
 shape = SubResource("RectangleShape2D_vudwy")
 
-[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ClayBlock3" unique_id=382086019]
+[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ClayBlock2" unique_id=2026911674]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock3/InteractionZone" unique_id=812294833]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock2/InteractionZone" unique_id=1793059326]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_0fvik")
 
-[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ClayBlock3" unique_id=1643670350]
+[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ClayBlock2" unique_id=22994501]
 visible = false
 z_index = 10
 offset_left = -9.0
 offset_top = -34.0
 offset_right = -9.0
 offset_bottom = -34.0
-theme = ExtResource("15_3wrx5")
+theme = ExtResource("15_rtm3w")
 theme_type_variation = &"Nameplate"
 
-[node name="Label" type="Label" parent="DamPuzzle/ClayBlock3/Prompt" unique_id=1352903279]
+[node name="Label" type="Label" parent="DamPuzzle/ClayBlock2/Prompt" unique_id=263892064]
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="ResetStone" type="StaticBody2D" parent="DamPuzzle" unique_id=77298723]
+[node name="ClayBlock3" type="StaticBody2D" parent="DamPuzzle" unique_id=352119026]
+position = Vector2(136, 224)
+script = ExtResource("13_3wrx5")
+slide = true
+
+[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ClayBlock3" unique_id=767764302]
+modulate = Color(0.85, 0.55, 0.38, 1)
+position = Vector2(0, -8)
+texture = ExtResource("14_p4ecm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock3" unique_id=2623395]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_l2flt")
+
+[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ClayBlock3" unique_id=158669257]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ClayBlock3/InteractionZone" unique_id=532361646]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_gbjm3")
+
+[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ClayBlock3" unique_id=354479970]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("15_rtm3w")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="DamPuzzle/ClayBlock3/Prompt" unique_id=396120188]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="ResetStone" type="StaticBody2D" parent="DamPuzzle" unique_id=595849962]
 position = Vector2(72, 144)
-script = ExtResource("13_53xh4")
+script = ExtResource("13_3wrx5")
 reset_stone = true
 slide = true
 
-[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ResetStone" unique_id=291889343]
+[node name="Sprite2D" type="Sprite2D" parent="DamPuzzle/ResetStone" unique_id=265682658]
 modulate = Color(0.8, 0.85, 1, 1)
 position = Vector2(0, -8)
-texture = SubResource("AtlasTexture_l2flt")
+texture = SubResource("AtlasTexture_6qvon")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ResetStone" unique_id=377782784]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ResetStone" unique_id=647211774]
 position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_gbjm3")
+shape = SubResource("RectangleShape2D_3ausc")
 
-[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ResetStone" unique_id=799118657]
+[node name="InteractionZone" type="Area2D" parent="DamPuzzle/ResetStone" unique_id=41623698]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ResetStone/InteractionZone" unique_id=1369498296]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamPuzzle/ResetStone/InteractionZone" unique_id=1434472110]
 position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_6qvon")
+shape = SubResource("CircleShape2D_i0jat")
 
-[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ResetStone" unique_id=1135001730]
+[node name="Prompt" type="PanelContainer" parent="DamPuzzle/ResetStone" unique_id=1827988210]
 visible = false
 z_index = 10
 offset_left = -9.0
 offset_top = -34.0
 offset_right = -9.0
 offset_bottom = -34.0
-theme = ExtResource("15_3wrx5")
+theme = ExtResource("15_rtm3w")
 theme_type_variation = &"Nameplate"
 
-[node name="Label" type="Label" parent="DamPuzzle/ResetStone/Prompt" unique_id=1883251877]
+[node name="Label" type="Label" parent="DamPuzzle/ResetStone/Prompt" unique_id=1340922178]
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="DamTalk" type="Area2D" parent="." unique_id=826970239]
+[node name="DamTalk" type="Area2D" parent="." unique_id=1546868229]
 position = Vector2(296, 168)
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamTalk" unique_id=1256094233]
-shape = SubResource("RectangleShape2D_3ausc")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamTalk" unique_id=2128422758]
+shape = SubResource("RectangleShape2D_y1vje")
 
-[node name="NewSpring" type="Area2D" parent="." unique_id=1243512712]
+[node name="NewSpring" type="Area2D" parent="." unique_id=196767530]
 position = Vector2(520, 72)
 collision_layer = 0
-script = ExtResource("17_rtm3w")
+script = ExtResource("17_fi87n")
 flag = &"spring_found"
 message = "You found the New Spring!"
 item = &"new_spring"
 quest = &"oil_spring"
 
-[node name="Sprite2D" type="Sprite2D" parent="NewSpring" unique_id=1140911342]
-texture = ExtResource("18_xybgs")
+[node name="Sprite2D" type="Sprite2D" parent="NewSpring" unique_id=1182154859]
+texture = ExtResource("18_itp68")
 
-[node name="Sparkle" type="CPUParticles2D" parent="NewSpring" unique_id=1768146618]
+[node name="Sparkle" type="CPUParticles2D" parent="NewSpring" unique_id=862442321]
 amount = 6
 lifetime = 0.9
 emission_shape = 1
@@ -2305,20 +2307,20 @@ gravity = Vector2(0, -12)
 scale_amount_max = 2.0
 color = Color(1, 0.95, 0.5, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="NewSpring" unique_id=2131689737]
-shape = SubResource("CircleShape2D_i0jat")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NewSpring" unique_id=840966673]
+shape = SubResource("CircleShape2D_kh5ev")
 
-[node name="SideChest" type="Area2D" parent="." unique_id=539256336]
+[node name="SideChest" type="Area2D" parent="." unique_id=1058518147]
 position = Vector2(680, 360)
 collision_layer = 0
-script = ExtResource("17_rtm3w")
+script = ExtResource("17_fi87n")
 flag = &"creek_chest"
 message = "You found a Bottle-Cap Helm in a sunken chest!"
 
-[node name="Sprite2D" type="Sprite2D" parent="SideChest" unique_id=1244024061]
-texture = SubResource("AtlasTexture_y1vje")
+[node name="Sprite2D" type="Sprite2D" parent="SideChest" unique_id=713599063]
+texture = SubResource("AtlasTexture_bha2e")
 
-[node name="Sparkle" type="CPUParticles2D" parent="SideChest" unique_id=2091354789]
+[node name="Sparkle" type="CPUParticles2D" parent="SideChest" unique_id=1361368615]
 amount = 6
 lifetime = 0.9
 emission_shape = 1
@@ -2327,45 +2329,150 @@ gravity = Vector2(0, -12)
 scale_amount_max = 2.0
 color = Color(1, 0.95, 0.5, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SideChest" unique_id=1196737766]
-shape = SubResource("CircleShape2D_kh5ev")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SideChest" unique_id=1136446114]
+shape = SubResource("CircleShape2D_8xbkx")
 
-[node name="SignDam" type="StaticBody2D" parent="." unique_id=705800882 instance=ExtResource("20_itp68")]
+[node name="SignDam" type="StaticBody2D" parent="." unique_id=705800882 instance=ExtResource("20_88e31")]
 position = Vector2(88, 334)
-script = ExtResource("21_mjcpy")
-message = SubResource("Resource_bha2e")
+script = ExtResource("21_es4e6")
+message = SubResource("Resource_tj6xa")
 
-[node name="SignOilPit" type="StaticBody2D" parent="." unique_id=594089219 instance=ExtResource("20_itp68")]
-position = Vector2(712, 222)
-script = ExtResource("21_mjcpy")
-message = SubResource("Resource_8xbkx")
+[node name="OilPitGate" type="Node2D" parent="." unique_id=1342855320]
+script = ExtResource("23_eh65q")
+flags = Array[StringName]([&"spring_found"])
+show_when_set = false
 
-[node name="Bush1" type="Area2D" parent="." unique_id=1167336705 instance=ExtResource("23_es4e6")]
+[node name="Body" type="StaticBody2D" parent="OilPitGate" unique_id=372777721]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OilPitGate/Body" unique_id=682401845]
+position = Vector2(728, 208)
+shape = SubResource("RectangleShape2D_r1i82")
+
+[node name="Reeds" type="Node2D" parent="OilPitGate" unique_id=1862262208]
+
+[node name="Reeds0" type="Sprite2D" parent="OilPitGate/Reeds" unique_id=681085498]
+modulate = Color(0.95, 0.9, 0.75, 1)
+position = Vector2(728, 208)
+scale = Vector2(0.6, 0.6)
+texture = SubResource("AtlasTexture_pwk8m")
+offset = Vector2(0, -16)
+
+[node name="Reeds1" type="Sprite2D" parent="OilPitGate/Reeds" unique_id=817355029]
+modulate = Color(0.95, 0.9, 0.75, 1)
+position = Vector2(728, 224)
+scale = Vector2(0.6, 0.6)
+texture = SubResource("AtlasTexture_q6gsh")
+offset = Vector2(0, -16)
+
+[node name="OilPitPlanks" type="Node2D" parent="." unique_id=2082362104]
+script = ExtResource("23_eh65q")
+flags = Array[StringName]([&"spring_found"])
+
+[node name="Planks" type="Node2D" parent="OilPitPlanks" unique_id=1493739511]
+z_index = -1
+
+[node name="Base" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=1340588500]
+offset_left = 704.0
+offset_top = 192.0
+offset_right = 768.0
+offset_bottom = 224.0
+color = Color(0.62, 0.42, 0.26, 1)
+
+[node name="Seam0" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=1330967308]
+offset_left = 704.0
+offset_top = 192.0
+offset_right = 705.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam1" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=328070300]
+offset_left = 712.0
+offset_top = 192.0
+offset_right = 713.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam2" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=1516710737]
+offset_left = 720.0
+offset_top = 192.0
+offset_right = 721.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam3" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=2029052054]
+offset_left = 728.0
+offset_top = 192.0
+offset_right = 729.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam4" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=1891900101]
+offset_left = 736.0
+offset_top = 192.0
+offset_right = 737.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam5" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=1597073015]
+offset_left = 744.0
+offset_top = 192.0
+offset_right = 745.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam6" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=76072964]
+offset_left = 752.0
+offset_top = 192.0
+offset_right = 753.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="Seam7" type="ColorRect" parent="OilPitPlanks/Planks" unique_id=1493988663]
+offset_left = 760.0
+offset_top = 192.0
+offset_right = 761.0
+offset_bottom = 224.0
+color = Color(0.403, 0.27299997, 0.16899998, 1)
+
+[node name="ExitToOilPit" type="Area2D" parent="." unique_id=896323149]
+position = Vector2(766, 208)
+collision_layer = 0
+script = ExtResource("9_be0mq")
+target_scene = "res://Scenes/boss_areas/oil_pit.tscn"
+target_spawn = "FromClayBank"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToOilPit" unique_id=492211293]
+shape = SubResource("RectangleShape2D_glip4")
+
+[node name="FromOilPit" type="Marker2D" parent="." unique_id=599177790 groups=["spawn"]]
+position = Vector2(696, 208)
+
+[node name="Bush1" type="Area2D" parent="." unique_id=1167336705 instance=ExtResource("25_ifya6")]
 position = Vector2(584, 222)
 collision_layer = 0
-script = ExtResource("24_53ing")
-data = ExtResource("25_eh65q")
+script = ExtResource("26_0pt7u")
+data = ExtResource("27_1klvm")
 encounter_id = "claybank_bush_1"
-group_pool = Array[ExtResource("26_ycviq")]([ExtResource("25_eh65q"), ExtResource("27_ifya6"), ExtResource("28_0pt7u")])
-look = SubResource("AtlasTexture_tj6xa")
+group_pool = Array[ExtResource("28_bxr3a")]([ExtResource("27_1klvm"), ExtResource("29_mp6ti"), ExtResource("30_685pj")])
+look = SubResource("AtlasTexture_32ipg")
 rustle = true
 respawn_seconds = 45.0
 
-[node name="Bush2" type="Area2D" parent="." unique_id=1081064022 instance=ExtResource("23_es4e6")]
+[node name="Bush2" type="Area2D" parent="." unique_id=613840744 instance=ExtResource("25_ifya6")]
 position = Vector2(680, 158)
 collision_layer = 0
-script = ExtResource("24_53ing")
-data = ExtResource("27_ifya6")
+script = ExtResource("26_0pt7u")
+data = ExtResource("29_mp6ti")
 encounter_id = "claybank_bush_2"
-group_pool = Array[ExtResource("26_ycviq")]([ExtResource("25_eh65q"), ExtResource("27_ifya6"), ExtResource("28_0pt7u")])
-look = SubResource("AtlasTexture_tj6xa")
+group_pool = Array[ExtResource("28_bxr3a")]([ExtResource("27_1klvm"), ExtResource("29_mp6ti"), ExtResource("30_685pj")])
+look = SubResource("AtlasTexture_32ipg")
 rustle = true
 respawn_seconds = 45.0
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1062458331]
-stream = ExtResource("29_1klvm")
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=720427935]
+stream = ExtResource("31_4aeal")
 volume_db = -6.0
 autoplay = true
 
-[node name="ClayBankScene" type="Node" parent="." unique_id=1920864164]
-script = ExtResource("30_bxr3a")
+[node name="ClayBankScene" type="Node" parent="." unique_id=834204123]
+script = ExtResource("32_6jopy")
