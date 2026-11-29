@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ueive8u3ybf4"]
 
-[ext_resource type="Script" path="res://battle/party_cards_test.gd" id="1_test"]
+[ext_resource type="Script" uid="uid://caucfmo74h5c0" path="res://battle/party_cards_test.gd" id="1_test"]
 
-[node name="PartyCardsTest" type="Control"]
+[node name="PartyCardsTest" type="Control" unique_id=585774192]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
@@ -13,7 +13,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_test")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1678722696]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
