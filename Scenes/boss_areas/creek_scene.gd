@@ -10,7 +10,7 @@ const HOOK := [
 	["", "Demari quietly sketches Bobber's rusted spring in the notebook, then nods."],
 ]
 const BRIDGE := [
-	["", "Demari oils Bobber's key. Whirrrrr..."],
+	["", "Demari fits the New Spring and oils Bobber's key. Whirrrrr..."],
 	["", "Bobber launches across the clay water and lands right on the lever!"],
 ]
 const LEVER_SPOT := Vector2(360, 54)
