@@ -75,6 +75,8 @@ const PLACES := {
 	"res://Scenes/castle/throne_room.tscn": "Throne Room",
 	"res://Scenes/boss_areas/clay_bank_creek.tscn": "Clay-Bank Creek",
 	"res://Scenes/boss_areas/sunken_cove.tscn": "The Sunken Cove",
+	"res://Scenes/boss_areas/clay_bank.tscn": "The Clay Bank",
+	"res://Scenes/boss_areas/oil_pit.tscn": "The Oil Pit",
 	"res://Scenes/boss_areas/kiln_yard.tscn": "The Kiln Yard",
 	"res://Scenes/junk_lair/scrap_path.tscn": "Scrap Path",
 	"res://Scenes/junk_lair/block_hub.tscn": "Block Hub",
