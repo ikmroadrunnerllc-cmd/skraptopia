@@ -7,6 +7,7 @@ extends Node2D
 @export var always_shown: int = 3
 @export var flag: StringName = &"alley_open"
 @export var solved_text: String = "Click! The alley gate swings open."
+@export var any_order: bool = false
 
 
 func _ready() -> void:
@@ -30,6 +31,8 @@ func _apply() -> void:
 
 
 func is_solved() -> bool:
+	if any_order:
+		return spots.all(func(s: Vector2) -> bool: return blocks.any(func(p: NodePath) -> bool: return (get_node(p) as Node2D).position.distance_to(s) <= 1.0))
 	for i in blocks.size():
 		if (get_node(blocks[i]) as Node2D).position.distance_to(spots[i]) > 1.0:
 			return false
