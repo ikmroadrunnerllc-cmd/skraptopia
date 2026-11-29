@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_kmtrr"]
+[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_0f4w1"]
+
+[sub_resource type="Resource" id="Resource_ns8ge"]
+script = ExtResource("1_kmtrr")
+lines = Array[String](["Follow the bottle caps up the bank. Mind the bushes, krrrk!"])
+
+[sub_resource type="Resource" id="Resource_4081l"]
+script = ExtResource("1_kmtrr")
+lines = Array[String](["The tackle box is at the top of the bank. Krrk... hurry..."])
+
+[sub_resource type="Resource" id="Resource_qsn10"]
+script = ExtResource("1_kmtrr")
+lines = Array[String](["Go get that A-block! I'll keep the bridge down."])
+
+[sub_resource type="Resource" id="Resource_njq7b"]
+script = ExtResource("1_kmtrr")
+lines = Array[String](["Ribbit... I'll just stand here. Rusting. Krrrk."])
+
+[sub_resource type="Resource" id="Resource_scrrm"]
+script = ExtResource("1_kmtrr")
+lines = Array[String](["Krrrk... there's a Tin Oil Can in my old tackle box, way up the creek bank.", "Something nasty moved into that box. Will you fetch the can for me?"])
+choices = Array[String](["I'll do it.", "Not right now."])
+
+[sub_resource type="Resource" id="Resource_6s5cy"]
+script = ExtResource("1_kmtrr")
+lines = Array[String](["You found it! Quick, quick, right on my key!"])
+
+[resource]
+script = ExtResource("2_0f4w1")
+id = &"oil_spring"
+title = "Oil the Spring"
+description = "Fetch the Tin Oil Can from the old tackle box at the top of the creek bank, so Bobber can lower the drawbridge."
+required_flags = Array[StringName]([&"oil_can_found"])
+completion_flag = &"bridge_down"
+reward_exp = 30
+offer_dialogue = SubResource("Resource_scrrm")
+accepted_dialogue = SubResource("Resource_ns8ge")
+declined_dialogue = SubResource("Resource_njq7b")
+active_dialogue = SubResource("Resource_4081l")
+ready_dialogue = SubResource("Resource_6s5cy")
+completed_dialogue = SubResource("Resource_qsn10")

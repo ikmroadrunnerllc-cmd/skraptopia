@@ -667,7 +667,7 @@ flags = Array[StringName]([&"bosses_revealed"])
 position = Vector2(536, 222)
 collision_layer = 0
 script = ExtResource("3_se6h8")
-target_scene = "res://Scenes/boss_areas/fishbowl.tscn"
+target_scene = "res://Scenes/boss_areas/clay_bank_creek.tscn"
 target_spawn = "Arrive"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FishbowlEntrance/Exit" unique_id=1494084282]

@@ -29,7 +29,9 @@ func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player") or GameState.has_flag(flag) or SceneManager.busy:
 		return
 	GameState.set_flag(flag)
-	if item != &"":
+	if GameState.KEY_ITEMS.has(item):
+		GameState.give_key_item(item)
+	elif item != &"":
 		GameState.add_item(item)
 	hide()
 	var d := DialogueData.new()
