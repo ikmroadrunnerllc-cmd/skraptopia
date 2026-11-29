@@ -21,8 +21,9 @@ const BOSS_MUSIC := {
 const BOSS_FONTS := "res://assets/ui/fonts/bosses/%s.ttf"
 const BOSS_RAGE := {
 	&"iron_jaws": {
-		"line": "Its spring winds tighter!", "font": "NewRocker-Regular", "color": Color(0.16, 0.78, 0.86),
-		"special": "Clockwork Frenzy", "both": false,
+		"line": "CRANK IT TO THE RED! CHOMP 'EM TO SCRAPS!", "font": "NewRocker-Regular", "color": Color(0.16, 0.78, 0.86),
+		"special": "Wind-Up Chomp", "both": false, "power": 2.2, "sparks": true,
+		"warn": "%s winds its key back... CRRRANK! Something big is coming. Defend!",
 		"quips": [[&"demari", "A wind-up fish... with anger issues."], [&"casimir", "Who keeps winding that thing?!"]],
 	},
 	&"kilnoxx": {
@@ -426,6 +427,8 @@ func _rage_next(i: int) -> bool:
 	var f: Dictionary = foes[i]
 	if not BOSS_RAGE.has(f.data.id):
 		return false
+	if f.get("winding", false):
+		return true
 	return f.rage_turns % RAGE_SPECIAL_EVERY == 0 if f.raging else f.hp * 2 <= f.data.max_hp
 
 
@@ -1386,7 +1389,7 @@ func _foe_act(i: int) -> void:
 	if await _foe_status_turn(i):
 		await _foe_attacks(i)
 		_moves_left[i] = 1
-		if _move_count(i) == 2 and foes[i].hp > 0 and not _alive().is_empty():
+		if _move_count(i) == 2 and foes[i].hp > 0 and not _alive().is_empty() and not foes[i].get("winding", false):
 			_sync_turns()
 			await _say("%s moves again!" % foes[i].label)
 			await _foe_attacks(i)
@@ -1422,9 +1425,18 @@ func _foe_attacks(i: int) -> void:
 	if not rage.is_empty() and not f.raging and f.hp * 2 <= f.data.max_hp:
 		await _enrage(i, rage)
 	await _windup(i)
+	if f.get("winding", false):
+		f.winding = false
+		await _special(i, rage)
+		return
 	if f.raging:
 		f.rage_turns += 1
 		if f.rage_turns % RAGE_SPECIAL_EVERY == 1:
+			if rage.has("warn"):
+				f.winding = true
+				_shake()
+				await _say(rage.warn % f.label)
+				return
 			await _special(i, rage)
 			return
 	var rule := AIRule.choose(f.data.ai_rules, _ai_context(i), _rng)
@@ -1541,6 +1553,22 @@ func _enrage(i: int, rage: Dictionary) -> void:
 		f.rest = &"hover"
 	_enemy_anim(i, &"rage")
 	_shake()
+	if music:
+		music.volume_db = -3.0
+	if rage.get("sparks", false):
+		var sparks := CPUParticles2D.new()
+		sparks.amount = 24
+		sparks.lifetime = 0.6
+		sparks.direction = Vector2.UP
+		sparks.spread = 50.0
+		sparks.gravity = Vector2(0, 120)
+		sparks.initial_velocity_min = 40.0
+		sparks.initial_velocity_max = 90.0
+		sparks.scale_amount_min = 1.5
+		sparks.scale_amount_max = 3.0
+		sparks.color = Color(1.0, 0.8, 0.25)
+		sparks.position = Vector2(20, -40)
+		f.sprite.add_child(sparks)
 	_message.text = "%s is enraged! Its Attack rises!" % f.label
 	await _rage_banner(rage)
 	for q: Array in rage.quips:
@@ -1587,10 +1615,14 @@ func _special(i: int, rage: Dictionary) -> void:
 		await _say("%s uses %s! %s damage." % [f.label, rage.special, ", ".join(PackedStringArray(parts))])
 	else:
 		hit.append(target)
-		var total := _hit_member(i, target, &"na_claw", _special_power(target))
-		if GameState.get_hp(target) > 0:
-			total += _hit_member(i, target, &"na_claw", _special_power(target))
-		await _say("%s uses %s! It bites %s twice for %d damage." % [f.label, rage.special, GameState.member(target).display_name, total])
+		var braced: bool = guarding.get(target, false)
+		var power: float = rage.get("power", 1.0) * _special_power(target) * (0.5 if braced else 1.0)
+		var dmg := _hit_member(i, target, &"na_claw", power)
+		var tname := GameState.member(target).display_name
+		if braced:
+			await _say("%s uses %s! %s braced for it and takes only %d damage." % [f.label, rage.special, tname, dmg])
+		else:
+			await _say("%s uses %s! %s takes %d damage!" % [f.label, rage.special, tname, dmg])
 	for id in hit:
 		if GameState.get_hp(id) <= 0:
 			await _say("%s is knocked out!" % GameState.member(id).display_name)
