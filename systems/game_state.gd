@@ -45,6 +45,7 @@ const KEY_ITEMS := {
 	&"skrapbook": ["SkrapBook", "A Sacred Item. It keeps its owner's memories safe, and it opened for Demari.", "res://assets/items/ninja_adventure/Object/Book.png"],
 	&"needle_badge": ["Needle Badge", "Dropped by the thief. A badge shaped like a sewing needle: Yalboa's mark.", "res://assets/items/ninja_adventure/Other/Stamp.png"],
 	&"block_c": ["Block C", "A wooden letter block with a parade ribbon tied on.", "res://assets/items/toys/toyset_32.png"],
+	&"tin_oil_can": ["Tin Oil Can", "Bobber's oil can, from his old tackle box. Good for rusty springs.", "res://assets/items/ninja_adventure/Object/Gourd.png"],
 }
 const BOSS_DROPS := {
 	&"iron_jaws": [&"steel_fang", &"block_a"],
@@ -54,7 +55,7 @@ const BOSS_DROPS := {
 const STATS: Array[String] = ["max_hp", "max_mp", "attack", "defense", "speed"]
 const CATALOG: EquipmentCatalog = preload("res://data/equipment/catalog.tres")
 const FLAG_GEAR := {
-	&"rocks_raised": [&"ice_blade", &"fishbowl_diver_head", &"fishbowl_diver_body", &"fishbowl_diver_feet"],
+	&"bridge_down": [&"ice_blade", &"fishbowl_diver_head", &"fishbowl_diver_body", &"fishbowl_diver_feet"],
 	&"kiln_cooled": [&"flame_blade", &"kiln_fired_clay_head", &"kiln_fired_clay_body", &"kiln_fired_clay_feet"],
 	&"platform_open": [&"candy_cane_saber", &"parade_captain_head", &"parade_captain_body", &"parade_captain_feet"],
 	&"tavern_open": [&"royal_guard_head", &"royal_guard_body", &"royal_guard_feet"],
@@ -63,6 +64,7 @@ const FLAG_GEAR := {
 	&"chest_wing_c": [&"star_scepter"],
 	&"skrapbook_recovered": [&"feather_blade"],
 	&"lemonade_done": [&"lemon_slice_sword"],
+	&"creek_chest": [&"bottle_cap_head"],
 }
 const PLACES := {
 	"res://Scenes/main.tscn": "Toy Box Hamlet",
@@ -70,7 +72,8 @@ const PLACES := {
 	"res://Scenes/road_carpet/road_carpet.tscn": "Carpet Road",
 	"res://Scenes/block_town/block_town.tscn": "Block Town",
 	"res://Scenes/castle/throne_room.tscn": "Throne Room",
-	"res://Scenes/boss_areas/fishbowl.tscn": "The Ticking Fishbowl",
+	"res://Scenes/boss_areas/clay_bank_creek.tscn": "Clay-Bank Creek",
+	"res://Scenes/boss_areas/sunken_cove.tscn": "The Sunken Cove",
 	"res://Scenes/boss_areas/kiln_yard.tscn": "The Kiln Yard",
 	"res://Scenes/junk_lair/scrap_path.tscn": "Scrap Path",
 	"res://Scenes/junk_lair/block_hub.tscn": "Block Hub",
