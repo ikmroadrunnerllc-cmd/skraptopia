@@ -45,6 +45,9 @@ func _sync(play_fx: bool) -> void:
 				_sfx(HISS_SOUND)
 				_shake(0.18, 2.5)
 			sec.visible = keep
+	var block := fw.get_node_or_null("Body/CollisionShape2D") as CollisionShape2D
+	if block:
+		block.set_deferred("disabled", progress >= 5)
 	_last_progress = progress
 
 
