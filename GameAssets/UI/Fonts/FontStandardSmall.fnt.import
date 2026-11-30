@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://c5m4uyc4a5lat"
+path="res://.godot/imported/FontStandardSmall.fnt-e992cb64ac3a01df7e990f4416706895.fontdata"
+
+[deps]
+
+source_file="res://GameAssets/UI/Fonts/FontStandardSmall.fnt"
+dest_files=["res://.godot/imported/FontStandardSmall.fnt-e992cb64ac3a01df7e990f4416706895.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

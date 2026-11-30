@@ -771,7 +771,7 @@ flags = Array[StringName]([&"bosses_revealed"])
 position = Vector2(536, 360)
 collision_layer = 0
 script = ExtResource("3_ffpyw")
-target_scene = "res://Scenes/boss_areas/kiln_yard.tscn"
+target_scene = "res://Scenes/boss_areas/kiln_maze.tscn"
 target_spawn = "Arrive"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="KilnEntrance/Exit" unique_id=709049859]
