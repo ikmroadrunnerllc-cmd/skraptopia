@@ -6,6 +6,7 @@ extends Area2D
 @export var group_pool: Array[EnemyData] = []
 @export var look: Texture2D
 @export var look_scale: float = 1.0
+@export var breathe: bool = false
 @export var rustle: bool = false
 @export var respawn_seconds: float = 0.0
 
@@ -31,6 +32,8 @@ func _ready() -> void:
 		_sprite.texture = look
 		_sprite.scale = Vector2.ONE * look_scale
 		_sprite.offset.y = -look.get_height() * 0.5 + 8.0 / look_scale
+		if breathe:
+			_start_breathing()
 	elif data and data.sprite_sheet:
 		_sprite.texture = data.sprite_sheet
 		_sprite.hframes = data.hframes
@@ -55,6 +58,16 @@ func _process(delta: float) -> void:
 		return
 	_anim_time += delta
 	_sprite.frame = int(_anim_time * 6.0) % _sprite.hframes
+
+
+## A slow chest rise and a one-pixel bob, so a still picture looks alive.
+func _start_breathing() -> void:
+	var rest := _sprite.scale
+	var t := create_tween().set_loops().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(_sprite, "scale", Vector2(rest.x * 1.015, rest.y * 1.035), 0.9)
+	t.parallel().tween_property(_sprite, "position:y", -1.0, 0.9)
+	t.tween_property(_sprite, "scale", rest, 0.9)
+	t.parallel().tween_property(_sprite, "position:y", 0.0, 0.9)
 
 
 func _start_rustle() -> void:
