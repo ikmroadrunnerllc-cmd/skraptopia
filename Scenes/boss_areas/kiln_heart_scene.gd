@@ -117,7 +117,7 @@ func _after_win() -> void:
 	fade.tween_property(_level.get_node("Dark"), "color", COLD_DARK, 1.4)
 	(_level.get_node("FirePit/Flames") as CPUParticles2D).emitting = false
 	(_level.get_node("Embers") as CPUParticles2D).emitting = false
-	fade.tween_property(_level.get_node("FirePit/Coals"), "color", Color(0.3, 0.2, 0.18), 1.4)
+	fade.tween_property(_level.get_node("FirePit/Coals"), "modulate", Color(0.4, 0.3, 0.3), 1.4)
 	await _say("", "Kilnoxx drops, wings cracking, the kiln goes dark.")
 	var pip := Sprite2D.new()
 	pip.texture = PIP_LOOK
@@ -170,7 +170,7 @@ func _go_cold() -> void:
 	(_level.get_node("Dark") as CanvasModulate).color = COLD_DARK
 	(_level.get_node("FirePit/Flames") as CPUParticles2D).emitting = false
 	(_level.get_node("Embers") as CPUParticles2D).emitting = false
-	(_level.get_node("FirePit/Coals") as Polygon2D).color = Color(0.3, 0.2, 0.18)
+	(_level.get_node("FirePit/Coals") as CanvasItem).modulate = Color(0.4, 0.3, 0.3)
 	(_level.get_node("BlockInCoals") as CanvasItem).hide()
 
 
