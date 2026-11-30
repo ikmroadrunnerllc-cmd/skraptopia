@@ -79,6 +79,7 @@ const PLACES := {
 	"res://Scenes/boss_areas/oil_pit.tscn": "The Oil Pit",
 	"res://Scenes/boss_areas/kiln_yard.tscn": "The Kiln Yard",
 	"res://Scenes/boss_areas/kiln_heart.tscn": "The Kiln Heart",
+	"res://Scenes/boss_areas/parade_line.tscn": "The Parade Line",
 	"res://Scenes/junk_lair/scrap_path.tscn": "Scrap Path",
 	"res://Scenes/junk_lair/block_hub.tscn": "Block Hub",
 	"res://Scenes/junk_lair/wing_a.tscn": "Ice Wing A",
