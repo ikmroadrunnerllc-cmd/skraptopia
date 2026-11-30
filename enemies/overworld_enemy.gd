@@ -7,6 +7,7 @@ extends Area2D
 @export var look: Texture2D
 @export var look_scale: float = 1.0
 @export var breathe: bool = false
+@export var look_frames: int = 1
 @export var rustle: bool = false
 @export var respawn_seconds: float = 0.0
 
@@ -32,6 +33,9 @@ func _ready() -> void:
 		_sprite.texture = look
 		_sprite.scale = Vector2.ONE * look_scale
 		_sprite.offset.y = -look.get_height() * 0.5 + 8.0 / look_scale
+		if look_frames > 1:
+			_sprite.hframes = look_frames
+			_animated = true
 		if breathe:
 			_start_breathing()
 	elif data and data.sprite_sheet:
