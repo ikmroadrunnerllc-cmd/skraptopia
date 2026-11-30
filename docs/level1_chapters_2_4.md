@@ -303,7 +303,7 @@ Route: Playroom Woods (hidden bush gap) → **Bobber's Dock** (the current `clay
 Quest `oil_spring` becomes **"Fix Bobber"**: flags `spring_found`, `oil_can_found`, `wind_key_found`; done `bridge_down` (gear on `bridge_down` unchanged). Key items `new_spring`, `tin_oil_can`, `wind_up_key`. Pieces only appear after the quest is accepted (CONTENT_RULES). The Bottle-Cap Helm side chest moves to Area 1.
 Art: existing tiles first. User's new `tiles/` pack (mud, murky water, shores, reeds, lily pads) waits until its source/license is known. Lantern Pond (red bobber = cork, bucket = tin can, ripple) and Pixel Splash FX (tinted dark = oil splash) are OK to ship.
 
-#### R2a: Bobber's Dock + Area 1 Clay Bank  (target: Nov 30)  status: todo
+#### R2a: Bobber's Dock + Area 1 Clay Bank  (target: Nov 30)  status: gate-check (`0cf14862`, 50/50 boss-area checks; waiting on user R2a.4)
 - Dock cut down; new exit Dock → Clay Bank. Hook scene + quest offer stay ("I need 3 things: a new spring, oil, and my wind-up key").
 - `clay_bank.tscn`: a muddy bank with a clay stream cutting across it. Push 3 clay blocks into the gaps of a dam (`push_block.gd` + `block_puzzle.gd`); when all 3 are in, the stream dries up (flag `bank_dammed`) and a path opens. **New Spring** on the far side. Side chest (Bottle-Cap Helm). 1-2 bush fights.
 - Gate: G R2a.1 import + run no errors; .2 playtest: quest → dam 3 blocks → `bank_dammed` → spring gives `spring_found`, path to Area 2 open only after; .3 screenshot; .4 user tries it.
