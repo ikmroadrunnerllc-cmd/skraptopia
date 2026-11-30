@@ -22,6 +22,9 @@ QuestManager="*res://systems/quest_manager.gd"
 Dialogue="*res://ui/dialogue/dialogue_box.tscn"
 SceneManager="*res://systems/scene_manager.gd"
 HUD="*res://ui/hud.tscn"
+GodotAIBridgeRuntime="*uid://ja4udws8co7q"
+DialogueManager="*uid://c3rodes2l3gxb"
+PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [display]
 
@@ -31,6 +34,10 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_ai_bridge/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [gui]
 

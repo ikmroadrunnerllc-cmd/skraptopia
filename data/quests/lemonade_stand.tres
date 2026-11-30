@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="QuestData" format=3]
+[gd_resource type="Resource" script_class="QuestData" format=3 uid="uid://d0cc3vfa6teew"]
 
-[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_lemon"]
-[ext_resource type="Script" path="res://resources/quest_data.gd" id="2_lemon"]
+[ext_resource type="Script" uid="uid://248xioxwsrja" path="res://resources/dialogue_data.gd" id="1_lemon"]
+[ext_resource type="Script" uid="uid://d2riwfvwxbww8" path="res://resources/quest_data.gd" id="2_lemon"]
 
 [sub_resource type="Resource" id="Resource_accept"]
 script = ExtResource("1_lemon")

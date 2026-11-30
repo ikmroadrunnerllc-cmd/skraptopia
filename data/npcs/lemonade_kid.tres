@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="NPCData" format=3]
+[gd_resource type="Resource" script_class="NPCData" format=3 uid="uid://cfii2e2q1expv"]
 
-[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="1_kid"]
-[ext_resource type="Script" path="res://resources/npc_data.gd" id="2_kid"]
-[ext_resource type="Texture2D" path="res://assets/characters/ninja_adventure/Character/Child/SpriteSheet.png" id="3_kid"]
-[ext_resource type="Resource" path="res://data/quests/lemonade_stand.tres" id="4_kid"]
+[ext_resource type="Script" uid="uid://248xioxwsrja" path="res://resources/dialogue_data.gd" id="1_kid"]
+[ext_resource type="Script" uid="uid://5tyq34vvfuw" path="res://resources/npc_data.gd" id="2_kid"]
+[ext_resource type="Texture2D" uid="uid://b18ori13s22ap" path="res://assets/characters/ninja_adventure/Character/Child/SpriteSheet.png" id="3_kid"]
+[ext_resource type="Script" uid="uid://cri2gymsrtg4t" path="res://resources/item_data.gd" id="4_6m1mr"]
+[ext_resource type="Resource" uid="uid://d0cc3vfa6teew" path="res://data/quests/lemonade_stand.tres" id="4_kid"]
 
 [sub_resource type="Resource" id="Resource_hello"]
 script = ExtResource("1_kid")
