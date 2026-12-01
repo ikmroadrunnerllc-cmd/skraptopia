@@ -59,7 +59,7 @@ func _refresh(play_chime: bool) -> void:
 		var glow := _plates[i].get_node_or_null("Glow") as CanvasItem
 		if glow:
 			glow.visible = on
-		_plates[i].modulate = Color(1.3, 0.9, 0.5) if on else Color(0.75, 0.55, 0.45)
+		_plates[i].modulate = Color(1.5, 1.0, 0.55) if on else Color(1.0, 0.92, 0.88)
 	if newly_lit:
 		_sfx(CHIME_SOUND)
 		var opened_msg := ""
@@ -84,6 +84,9 @@ func _refresh(play_chime: bool) -> void:
 
 
 func _on_flag(id: StringName) -> void:
+	var gate_name: String = {&"kiln_gate_1": "Gate1", &"kiln_gate_2": "Gate2", &"kiln_maze_open": "KilnGate"}.get(id, "")
+	if gate_name != "":
+		_gate_sparks(_level.get_node_or_null(gate_name))
 	if id == &"kiln_maze_open" and not _opened:
 		_opened = true
 		_sfx(GATE_SOUND)
@@ -99,6 +102,37 @@ func _on_maze_talk(body: Node) -> void:
 		d.speaker = entry[0]
 		d.lines.append(entry[1])
 		await Dialogue.play(d)
+
+
+# A one-shot burst of sparks across the bars of a gate that just opened
+func _gate_sparks(gate: Node) -> void:
+	if gate == null:
+		return
+	var bars := gate.get_children().filter(func(c: Node) -> bool: return c is Sprite2D)
+	if bars.is_empty():
+		return
+	var mid := Vector2.ZERO
+	for b: Sprite2D in bars:
+		mid += b.position + Vector2(8, 8)
+	mid /= bars.size()
+	var p := CPUParticles2D.new()
+	p.position = mid
+	p.z_index = 5
+	p.one_shot = true
+	p.explosiveness = 0.9
+	p.amount = 24
+	p.lifetime = 0.7
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(bars.size() * 8, 6)
+	p.direction = Vector2.UP
+	p.spread = 70.0
+	p.gravity = Vector2(0, 160)
+	p.initial_velocity_min = 40.0
+	p.initial_velocity_max = 90.0
+	p.color = Color(1.0, 0.75, 0.3)
+	_level.add_child(p)
+	p.emitting = true
+	p.finished.connect(p.queue_free)
 
 
 func _sfx(stream: AudioStream) -> void:
