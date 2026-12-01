@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="8_jpanj"]
 [ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="9_1dbe8"]
 [ext_resource type="Resource" path="res://data/enemies/kilnoxx.tres" id="10_vw3qj"]
-[ext_resource type="Texture2D" path="res://assets/characters/bosses/kilnoxx/idle/00.png" id="11_bypgn"]
+[ext_resource type="Texture2D" path="res://assets/characters/bosses/kilnoxx/overworld_idle.png" id="11_bypgn"]
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/area_kiln_yard.ogg" id="12_tit4v"]
 [ext_resource type="Script" path="res://Scenes/boss_areas/kiln_heart_scene.gd" id="13_i4028"]
 
@@ -930,6 +930,7 @@ script = ExtResource("9_1dbe8")
 data = ExtResource("10_vw3qj")
 encounter_id = "boss_kilnoxx"
 look = ExtResource("11_bypgn")
+look_frames = 8
 look_scale = 0.25
 
 [node name="BossSpot" type="Marker2D" parent="." unique_id=1780425763]
