@@ -1,7 +1,9 @@
 extends Node
 
 const THIEF_SHEET: Texture2D = preload("res://assets/characters/ninja_adventure/Character/CamouflageGreen/SpriteSheet.png")
-const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
+## His clay model photographed in 6 frames, outlined so it sits in the pixel world; it loops like stop-motion.
+const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/overworld_idle.png")
+const ZEPHYRION_FRAMES := 6
 const THIEF_SPOT := Vector2(216, 248)
 const ZEPHYRION_SPOT := Vector2(280, 248)
 const TRAPDOOR := Vector2(488, 72)
@@ -45,8 +47,10 @@ func _ready() -> void:
 	_thief.position = THIEF_SPOT
 	_zephyrion = Sprite2D.new()
 	_zephyrion.texture = ZEPHYRION_LOOK
-	_zephyrion.scale = Vector2.ONE * (56.0 / ZEPHYRION_LOOK.get_height())
+	_zephyrion.hframes = ZEPHYRION_FRAMES
 	_zephyrion.offset.y = -ZEPHYRION_LOOK.get_height() * 0.5
+	var loop := create_tween().set_loops()
+	loop.tween_property(_zephyrion, "frame", ZEPHYRION_FRAMES - 1, ZEPHYRION_FRAMES / 6.0).from(0)
 	_zephyrion.position = ZEPHYRION_SPOT
 	for actor: Sprite2D in [_thief, _zephyrion]:
 		actor.z_index = 1
