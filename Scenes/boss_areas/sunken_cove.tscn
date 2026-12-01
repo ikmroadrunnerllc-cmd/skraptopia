@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="7_108kx"]
 [ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="8_alhrn"]
 [ext_resource type="Resource" path="res://data/enemies/iron_jaws.tres" id="9_xila2"]
-[ext_resource type="Texture2D" path="res://assets/characters/bosses/iron_jaws/idle/00.png" id="10_wo5bo"]
+[ext_resource type="Texture2D" path="res://assets/characters/bosses/iron_jaws/overworld_idle.png" id="10_wo5bo"]
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/area_fishbowl.ogg" id="11_tayu5"]
 [ext_resource type="Script" path="res://Scenes/boss_areas/cove_scene.gd" id="12_dredq"]
 
@@ -935,6 +935,7 @@ script = ExtResource("8_alhrn")
 data = ExtResource("9_xila2")
 encounter_id = "boss_iron_jaws"
 look = ExtResource("10_wo5bo")
+look_frames = 8
 look_scale = 0.25
 
 [node name="BossSpot" type="Marker2D" parent="." unique_id=699011591]
