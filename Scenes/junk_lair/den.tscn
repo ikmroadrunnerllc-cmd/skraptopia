@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="4_6kei1"]
 [ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="5_l8oui"]
 [ext_resource type="Resource" path="res://data/enemies/zephyrion.tres" id="6_3c2bk"]
-[ext_resource type="Texture2D" path="res://assets/characters/clay_enemies/zephyrion/idle/01.png" id="7_e3eyc"]
+[ext_resource type="Texture2D" path="res://assets/characters/clay_enemies/zephyrion/overworld_idle.png" id="7_e3eyc"]
 [ext_resource type="Texture2D" path="res://assets/items/toys/toyset_32.png" id="8_vnbvh"]
 [ext_resource type="Script" path="res://Scenes/junk_lair/den_scene.gd" id="9_lruid"]
 [ext_resource type="PackedScene" path="res://PlayerScene.tscn" id="10_ldqgd"]
@@ -407,7 +407,8 @@ script = ExtResource("5_l8oui")
 data = ExtResource("6_3c2bk")
 encounter_id = "boss_zephyrion"
 look = ExtResource("7_e3eyc")
-look_scale = 0.06
+look_scale = 1.0
+look_frames = 6
 
 [node name="Carpet" type="Node2D" parent="." unique_id=1380370980]
 z_index = -2
