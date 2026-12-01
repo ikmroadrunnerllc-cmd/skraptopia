@@ -843,6 +843,8 @@ func _set_commands(disabled: Array[int]) -> void:
 
 
 func _can_run() -> bool:
+	if not GameState.pending_battle.get("can_run", true):
+		return false
 	for f in foes:
 		if not f.data.can_run:
 			return false
@@ -1724,7 +1726,7 @@ func _level_up_text(up: Dictionary) -> String:
 func _defeat() -> void:
 	state = State.DEFEAT
 	actor = &""
-	_show_result("Defeat...", "The party has fallen.", ["Retry battle", "Return to village"])
+	_show_result("Defeat...", "The party has fallen.", ["Retry battle", "Go back to where you were", "Return to village"])
 
 
 func _show_result(title: String, text: String, choices: Array[String]) -> void:
@@ -1751,6 +1753,9 @@ func _on_result_choice(index: int) -> void:
 		SceneManager.return_from_battle()
 	elif index == 0:
 		SceneManager.retry_battle()
+	elif index == 1:
+		GameState.restore_party()
+		SceneManager.return_from_battle()
 	else:
 		GameState.restore_party()
 		SceneManager.change_to(SceneManager.VILLAGE_SCENE, "FromField")
