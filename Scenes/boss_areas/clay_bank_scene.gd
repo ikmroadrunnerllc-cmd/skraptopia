@@ -256,6 +256,7 @@ func _back_to_player() -> void:
 		return
 	var view := _ride_cam.get_screen_center_position()
 	_ride_cam.reparent(_level)
+	_ride_cam.make_current()
 	_ride_cam.position_smoothing_enabled = false
 	_ride_cam.global_position = view
 	var t := create_tween()
