@@ -2,7 +2,9 @@ class_name HopGrid
 extends Node2D
 ## Oil you can fall into, with stepping stones over it. Walk on stones and banks; at a stone's edge,
 ## pressing toward another stone 2-3 tiles away hops there. Sinking stones go under a second after
-## you land and come back up later. Falling in puts the player back on the last safe tile.
+## you land and come back up later. Bobbers dip under and pop back up on a steady beat. Stones with a
+## "flag" stay under the oil until that flag is set. Crates pushed into the oil become stones where
+## they go in, and go back to the shore when reset. Falling in puts the player back on the last safe tile.
 
 signal fell
 signal hopped
@@ -15,6 +17,10 @@ const HOP_HEIGHT := 12.0
 const SINK_DELAY := 1.0
 const SINK_TIME := 0.35
 const RISE_DELAY := 3.0
+const BOB_PERIOD := 2.8
+const BOB_UP := 1.9
+const BOB_WARN := 0.45
+const UNDER := Color(0.3, 0.28, 0.35, 0.3)
 const OIL_SPLASH := Color(0.22, 0.2, 0.26)
 const SPLASH := preload("res://assets/items/creek/splash.png")
 const SPLASH_SOUND := preload("res://assets/audio/game/sfx/world/splash.wav")
@@ -25,14 +31,14 @@ const HOP_SOUND := preload("res://assets/audio/game/sfx/world/step_wood.wav")
 @export var dry_cells: Array[Vector2i] = []
 @export var causeway: Array[Vector2i] = []
 @export var causeway_layer: NodePath
-@export var crate: NodePath
-@export var crate_spot: Vector2i
-@export var crate_flag: StringName = &""
+@export var crates: Array[NodePath] = []
 
 var drained := false
 var _stones := {}
 var _sunk := {}
 var _sinking := {}
+var _bobbers: Array[Node2D] = []
+var _clock := 0.0
 var _player: Node2D
 var _last_safe := Vector2.ZERO
 var _busy := false
@@ -41,17 +47,64 @@ var _busy := false
 func _ready() -> void:
 	for s in get_node("Stones").get_children():
 		var n := s as Node2D
+		var cell: Vector2i = n.get_meta("cell")
 		n.set_meta("home", n.position)
-		_stones[n.get_meta("cell")] = n
+		_stones[cell] = n
+		if n.has_meta("bob"):
+			_bobbers.append(n)
+		if n.has_meta("flag") and not GameState.has_flag(n.get_meta("flag")):
+			_sunk[cell] = true
+			n.position = n.position + Vector2(0, 3)
+			n.modulate = UNDER
+	GameState.flag_set.connect(_on_flag)
 	_player = get_parent().get_node_or_null("player") as Node2D
 	if _player:
 		_last_safe = _player.global_position
-	var c := get_node_or_null(crate) as PushBlock
-	if c:
-		if GameState.has_flag(crate_flag):
-			_settle_crate(c, false)
-		else:
+	for p in crates:
+		var c := get_node_or_null(p) as PushBlock
+		if c:
+			c.set_meta("tint", (c.get_node("Sprite2D") as Sprite2D).modulate)
 			c.pushed.connect(_on_crate_pushed.bind(c))
+
+
+func _process(delta: float) -> void:
+	_clock += delta
+	for n in _bobbers:
+		var cell: Vector2i = n.get_meta("cell")
+		var home: Vector2 = n.get_meta("home")
+		var t := fposmod(_clock + float(n.get_meta("bob")), BOB_PERIOD)
+		var under := t >= BOB_UP
+		if under and not _sunk.has(cell):
+			_sunk[cell] = true
+			splash(center(cell), 0.4)
+		elif not under and _sunk.has(cell):
+			_sunk.erase(cell)
+		# Up: a gentle bob, then a wobble just before it dips. Under: sink, wait, rise.
+		var dip := 0.0
+		var wobble := 0.0
+		if under:
+			var u := t - BOB_UP
+			var left := BOB_PERIOD - t
+			dip = minf(1.0, minf(u, left) / 0.18)
+		elif t > BOB_UP - BOB_WARN:
+			wobble = 1.5 if int(t * 20.0) % 2 == 0 else -1.5
+		n.position = home + Vector2(wobble, roundf(sin(_clock * 4.0 + home.x) * 0.6) + dip * 4.0)
+		n.modulate = Color.WHITE.lerp(UNDER, dip)
+
+
+func _on_flag(id: StringName) -> void:
+	var order := 0
+	for cell: Vector2i in _stones:
+		var n := _stones[cell] as Node2D
+		if n.get_meta("flag", &"") != id or not _sunk.has(cell):
+			continue
+		_sunk.erase(cell)
+		splash(center(cell), 0.6)
+		var t := create_tween()
+		t.tween_interval(0.25 * order)
+		order += 1
+		t.tween_property(n, "position", n.get_meta("home"), 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(n, "modulate", Color.WHITE, 0.4)
 
 
 func _exit_tree() -> void:
@@ -101,7 +154,7 @@ func _physics_process(_delta: float) -> void:
 		var s := _stones[cell] as Node2D
 		if s.get_meta("sinks", false):
 			_start_sink(cell)
-		else:
+		elif not s.has_meta("bob"):
 			_last_safe = center(cell)
 	elif not oil_rect.has_point(cell) or cell in dry_cells or (drained and cell in causeway):
 		_last_safe = center(cell)
@@ -189,36 +242,49 @@ func _start_sink(cell: Vector2i) -> void:
 
 
 func _on_crate_pushed(c: PushBlock) -> void:
-	if is_oil(cell_of(c.global_position + Vector2(0, -8))):
-		_settle_crate(c, true)
+	var cell := cell_of(c.global_position + Vector2(0, -8))
+	if c.has_meta("cell"):
+		# Only a reset moves a sunk crate: it goes back to the shore
+		if c.position.distance_to(c.start) < 1.0:
+			_unsettle_crate(c)
+	elif is_oil(cell):
+		_settle_crate(c, cell)
 
 
-func _settle_crate(c: PushBlock, juice: bool) -> void:
-	GameState.set_flag(crate_flag)
-	if c.pushed.is_connected(_on_crate_pushed):
-		c.pushed.disconnect(_on_crate_pushed)
-	c.position = Vector2(crate_spot.x * TILE + 8, (crate_spot.y + 1) * TILE)
-	(c.get_node("CollisionShape2D") as CollisionShape2D).set_deferred("disabled", true)
-	(c.get_node("InteractionZone") as Area2D).set_deferred("monitoring", false)
-	c.set_prompt_visible(false)
-	if is_instance_valid(_player) and _player.has_method("remove_interactable"):
-		_player.remove_interactable(c)
+func _settle_crate(c: PushBlock, cell: Vector2i) -> void:
+	c.position = Vector2(cell.x * TILE + 8, (cell.y + 1) * TILE)
+	_crate_solid(c, false)
 	c.z_index = -1
-	c.set_meta("cell", crate_spot)
+	c.set_meta("cell", cell)
 	c.set_meta("home", c.position)
-	_stones[crate_spot] = c
+	_stones[cell] = c
 	var spr := c.get_node("Sprite2D") as Sprite2D
-	if juice:
-		var t := create_tween()
-		t.tween_property(spr, "position:y", -1.0, 0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-		t.parallel().tween_property(spr, "modulate", Color(0.55, 0.45, 0.4), 0.25)
-		splash(center(crate_spot), 1.0)
-		_sound(SPLASH_SOUND, 0.0, 0.55)
-		_shake(0.2, 2.5)
-		crate_landed.emit()
-	else:
-		spr.position.y = -1.0
-		spr.modulate = Color(0.55, 0.45, 0.4)
+	var t := create_tween()
+	t.tween_property(spr, "position:y", -1.0, 0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(spr, "modulate", Color(0.55, 0.45, 0.4), 0.25)
+	splash(center(cell), 1.0)
+	_sound(SPLASH_SOUND, 0.0, 0.55)
+	_shake(0.2, 2.5)
+	crate_landed.emit()
+
+
+func _unsettle_crate(c: PushBlock) -> void:
+	_stones.erase(c.get_meta("cell"))
+	c.remove_meta("cell")
+	_crate_solid(c, true)
+	c.z_index = 0
+	var spr := c.get_node("Sprite2D") as Sprite2D
+	spr.position.y = -8.0
+	spr.modulate = c.get_meta("tint", Color.WHITE)
+
+
+func _crate_solid(c: PushBlock, on: bool) -> void:
+	(c.get_node("CollisionShape2D") as CollisionShape2D).set_deferred("disabled", not on)
+	(c.get_node("InteractionZone") as Area2D).set_deferred("monitoring", on)
+	if not on:
+		c.set_prompt_visible(false)
+		if is_instance_valid(_player) and _player.has_method("remove_interactable"):
+			_player.remove_interactable(c)
 
 
 func drain(animated: bool) -> void:
