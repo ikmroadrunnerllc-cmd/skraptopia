@@ -16,7 +16,7 @@ const POND_LINES := [
 const DRAIN_ROW_SECONDS := 0.2
 const STREAM_TOP := Vector2(25.5 * 16, 9 * 16)
 const SPEED := 60.0
-const PIPE_OUT := Vector2i(18, 3)
+const ORDER := ["Red", "Yellow", "Blue"]
 
 var ways := {}
 var running := false
@@ -61,7 +61,7 @@ func _ready() -> void:
 	if QuestManager.get_state(&"oil_spring") == QuestManager.State.NOT_STARTED:
 		_boat_visible(false)
 		QuestManager.quest_started.connect(func(q: QuestData) -> void: if q.id == &"oil_spring": _boat_visible(true))
-	_show_water()
+	_show_gates()
 	if GameState.has_flag(&"bank_dammed"):
 		_dry_now()
 	else:
@@ -83,6 +83,11 @@ func _process(delta: float) -> void:
 		for k in 3:
 			var streak := spill.get_node("Streak%d" % k) as ColorRect
 			streak.position.y = fmod(_time * 40.0 + k * 9.0, 26.0)
+	# Buoys bob gently, each a little out of step with the next
+	for b in _level.get_node("Buoys").get_children():
+		if not b.has_meta("y0"):
+			b.set_meta("y0", b.position.y)
+		(b as Node2D).position.y = b.get_meta("y0") + sin(_time * 2.5 + b.get_index()) * 0.8
 
 
 func _boat_visible(on: bool) -> void:
@@ -96,10 +101,10 @@ func _boat_visible(on: bool) -> void:
 
 func route() -> Array[String]:
 	var out: Array[String] = ["top"]
-	for nm: String in ["G1", "G2", "G3"]:
+	for nm: String in ORDER:
 		var seg: String = _gates[nm].ways[ways[nm]]
 		out.append(seg)
-		if ways[nm] == 0 or nm == "G3":
+		if ways[nm] == 0 or nm == "Blue":
 			break
 	return out
 
@@ -111,40 +116,33 @@ func flip(nm: String) -> void:
 		await _say("", "The gates are stuck fast now. The boat is safe at the landing.")
 		return
 	ways[nm] = 1 - ways[nm]
-	if _player_in_water():
-		ways[nm] = 1 - ways[nm]
-		await _say("", "Better step out of the channel first!")
-		return
 	_sound(THUNK_SOUND, -6.0, 0.7)
 	_sound(SPLASH_SOUND, -10.0, 1.3)
-	_show_water()
+	# The blue lever is rusted onto the red gate's chain: it swings both gates.
+	if nm == "Blue":
+		ways["Red"] = 1 - ways["Red"]
+		_wobble(_level.get_node("RedArrow") as Node2D)
+		_wobble(_level.get_node("Chain") as Node2D)
+	_show_gates()
+	if nm == "Blue" and not GameState.has_flag(&"clay_chain_seen"):
+		GameState.set_flag(&"clay_chain_seen")
+		await _say("Casimir", "That lever's rusted onto the red gate's chain. Both of them moved.")
 
 
-func _player_in_water() -> bool:
-	var player := _level.get_node_or_null("player") as Node2D
-	if player == null:
-		return false
-	var cell := Vector2i(floori(player.global_position.x / 16.0), floori(player.global_position.y / 16.0))
-	for seg in route():
-		if cell in _water[seg] and cell.y > 5:
-			return true
-	return false
+func _wobble(n: Node2D) -> void:
+	var home := n.position
+	var t := create_tween()
+	for k in 3:
+		t.tween_property(n, "position", home + Vector2(1.5, 0), 0.05)
+		t.tween_property(n, "position", home - Vector2(1.5, 0), 0.05)
+	t.tween_property(n, "position", home, 0.05)
 
 
-func _show_water() -> void:
-	var wet := route()
-	for seg: String in _water:
-		var body := _level.get_node("Channels/" + seg) as StaticBody2D
-		var on := seg in wet
-		for c in body.get_children():
-			if c is CollisionShape2D:
-				(c as CollisionShape2D).set_deferred("disabled", not on)
-			elif c is CanvasItem:
-				(c as CanvasItem).visible = on
+func _show_gates() -> void:
 	for nm: String in _gates:
 		var cells: Array = _water[_gates[nm].ways[ways[nm]]]
 		var dir := Vector2(cells[1] - cells[0]).normalized()
-		(_level.get_node(nm + "Arrow") as Node2D).rotation = dir.angle()
+		(_level.get_node(nm + "Arrow/Tip") as Node2D).rotation = dir.angle()
 		(_level.get_node("Levers/%s/Handle" % nm) as Node2D).rotation = -0.5 if ways[nm] == 0 else 0.5
 
 
@@ -189,24 +187,17 @@ func wind() -> void:
 			await t.finished
 			await _say("", "The boat is caught in old fishing line! It wobbles free and drifts back.")
 			await _drive(_back(path))
-		"loop":
-			var look := _boat.get_node("Look") as Node2D
-			var cargo := _boat.get_node("Spring") as Node2D
-			var full := look.scale
-			var small := cargo.scale
-			var t := create_tween().set_parallel()
-			t.tween_property(look, "scale", full * 0.1, 0.3)
-			t.tween_property(cargo, "scale", small * 0.1, 0.3)
+		"jam":
+			_sound(THUNK_SOUND, 0.0, 0.8)
+			_shake(0.25, 3.0)
+			_wobble(_level.get_node("LogJam") as Node2D)
+			var hit := _boat.position
+			var t := create_tween()
+			t.tween_property(_boat, "position", hit + Vector2(6, 0), 0.12).set_trans(Tween.TRANS_BACK)
+			t.tween_property(_boat, "position", hit, 0.2)
 			await t.finished
-			_sound(SPLASH_SOUND, -4.0, 0.6)
-			await get_tree().create_timer(0.4).timeout
-			_boat.position = _center(PIPE_OUT)
-			var out := create_tween().set_parallel()
-			out.tween_property(look, "scale", full, 0.3).set_trans(Tween.TRANS_BACK)
-			out.tween_property(cargo, "scale", small, 0.3).set_trans(Tween.TRANS_BACK)
-			await out.finished
-			await _drive([path[0]])
-			await _say("", "The boat floats the long way round... right back to the pond.")
+			await _say("", "BONK! The boat bounces off the log jam and drifts back.")
+			await _drive(_back(path))
 		"land":
 			await _dock()
 	await _back_to_player()
@@ -351,7 +342,7 @@ func _on_flag(id: StringName) -> void:
 func _after_spring() -> void:
 	await _wait_dialogue()
 	await _say("Casimir", "Now that's a spring in one's step.")
-	_splash(_center(_gates["G3"].at))
+	_splash(_center(_gates["Blue"].at))
 	GameState.set_flag(&"bank_dammed")
 
 
