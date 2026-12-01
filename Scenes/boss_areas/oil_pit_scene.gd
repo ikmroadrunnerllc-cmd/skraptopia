@@ -24,7 +24,11 @@ func _ready() -> void:
 	if GameState.has_flag(&"oil_pit_drained"):
 		_hop.drain(false)
 	elif GameState.has_flag(&"oil_can_found"):
-		_after_can.call_deferred()
+		# The ambush must be won before the oil drains; if it wasn't, it springs again.
+		if GameState.is_defeated(AMBUSH_ID):
+			_after_can.call_deferred()
+		else:
+			_ambush.call_deferred()
 	else:
 		GameState.flag_set.connect(_on_flag)
 	if not GameState.has_flag(&"oil_box_seen"):
@@ -92,7 +96,7 @@ func _ambush() -> void:
 	var group: Array = [pool[2]]
 	for i in randi_range(0, 2):
 		group.append(pool.pick_random())
-	SceneManager.start_battle(group, AMBUSH_ID)
+	SceneManager.start_battle(group, AMBUSH_ID, "woods", false)
 
 
 func _after_can() -> void:
