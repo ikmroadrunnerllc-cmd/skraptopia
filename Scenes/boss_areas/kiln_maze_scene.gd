@@ -3,6 +3,7 @@ extends Node
 const THUD_SOUND := preload("res://assets/audio/game/sfx/battle/enemy_hit.wav")
 const CHIME_SOUND := preload("res://assets/audio/game/sfx/ui/confirm.wav")
 const GATE_SOUND := preload("res://assets/audio/game/sfx/battle/zephyrion_crumble.wav")
+const BURN_SOUND := preload("res://assets/audio/ninja_adventure/Sounds/Elemental/Fire2.wav")
 const INTRO_LINES := [
 	["Casimir", "Three urns. Three marks on the floor. I sense a pattern."],
 	["", "Demari sketches the maze in the notebook."],
@@ -16,6 +17,7 @@ var _plates: Array[Node2D] = []
 var _blocks: Array[Node2D] = []
 var _lit: Array[bool] = [false, false, false]
 var _opened := false
+var _burning := false
 
 
 func _ready() -> void:
@@ -35,6 +37,12 @@ func _ready() -> void:
 	GameState.flag_set.connect(_on_flag)
 	if not GameState.has_flag(&"kiln_maze_seen"):
 		(_level.get_node("MazeTalk") as Area2D).body_entered.connect(_on_maze_talk)
+	for s in _level.get_node("FireSpouts").get_children():
+		var spout := s as FireSpout
+		spout.player_hit.connect(_on_burned)
+		if _opened:
+			spout.active = false
+			(spout.get_node("Mouth") as CanvasItem).modulate = Color(0.35, 0.3, 0.3)
 
 
 func _on_pushed() -> void:
@@ -91,6 +99,8 @@ func _on_flag(id: StringName) -> void:
 		_opened = true
 		_sfx(GATE_SOUND)
 		_shake(0.3, 4.0)
+		for s in _level.get_node("FireSpouts").get_children():
+			(s as FireSpout).stop()
 
 
 func _on_maze_talk(body: Node) -> void:
@@ -102,6 +112,37 @@ func _on_maze_talk(body: Node) -> void:
 		d.speaker = entry[0]
 		d.lines.append(entry[1])
 		await Dialogue.play(d)
+
+
+# Burned by a fireball: a flash and a hop back to the entrance of the section you're in
+func _on_burned() -> void:
+	if _burning:
+		return
+	_burning = true
+	var player := _level.get_node("player") as Node2D
+	_sfx(BURN_SOUND)
+	_shake(0.2, 3.0)
+	GameState.lock(&"burned")
+	var spr := player.get_node_or_null("AnimatedSprite2D") as CanvasItem
+	if spr:
+		var t := create_tween()
+		for k in 3:
+			t.tween_property(spr, "modulate", Color(2.0, 0.7, 0.3), 0.07)
+			t.tween_property(spr, "modulate", Color.WHITE, 0.07)
+		await t.finished
+	var row := int(player.global_position.y / 16.0)
+	var col := int(player.global_position.x / 16.0)
+	var back := Vector2i(18, 22)
+	if row <= 7:
+		back = Vector2i(18, 6)
+	elif row <= 14:
+		back = Vector2i(9, 13)
+	elif row <= 18 and col <= 11:
+		back = Vector2i(9, 18)
+	player.global_position = Vector2(back.x * 16 + 8, back.y * 16 + 8)
+	await get_tree().create_timer(0.2).timeout
+	GameState.unlock(&"burned")
+	_burning = false
 
 
 # A one-shot burst of sparks across the bars of a gate that just opened
