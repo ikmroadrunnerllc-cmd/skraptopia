@@ -74,3 +74,4 @@ whirlpool, and you have to pull red again to fix it. Small "aha", no backtrackin
 - Gate flags are small squares (a triangle flag read as a second arrow).
 - Playtest `only=clay` 0 failures (FG0-FG9). Shots: `../skraptopia_dev_tools/screenshots/boatlanes/`.
 - The sign still says "Floodgates. Flip a lever to turn the water. Mind the whirlpool!" (unchanged).
+- The two new lines (log jam BONK, Casimir chain line) were OK'd by the user on 2026-12-01.
