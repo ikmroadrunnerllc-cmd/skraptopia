@@ -1,6 +1,6 @@
 extends Node
 
-const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
+const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/overworld_idle.png")
 const BOOK_LOOK: Texture2D = preload("res://assets/items/ninja_adventure/Object/Book.png")
 const THRONE_ROOM := "res://Scenes/castle/throne_room.tscn"
 const BOSS_SPOT := Vector2(312, 256)
@@ -48,7 +48,7 @@ func _talk() -> void:
 func _after_win() -> void:
 	var zephyrion := Sprite2D.new()
 	zephyrion.texture = ZEPHYRION_LOOK
-	zephyrion.scale = Vector2.ONE * (56.0 / ZEPHYRION_LOOK.get_height())
+	zephyrion.hframes = 6
 	zephyrion.offset.y = -ZEPHYRION_LOOK.get_height() * 0.5
 	zephyrion.position = BOSS_SPOT
 	get_parent().add_child(zephyrion)
