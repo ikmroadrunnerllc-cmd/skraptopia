@@ -1,5 +1,6 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/items/kiln/maze_grate.png" id="gate_pic"]
 [ext_resource type="TileSet" path="res://resources/tilesets/ninja_adventure.tres" id="1_6avf5"]
 [ext_resource type="Script" path="res://systems/scene_exit.gd" id="2_mjuhe"]
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/tavern_tension.ogg" id="3_vyuxg"]
@@ -438,13 +439,13 @@ show_when_set = false
 position = Vector2(312, 120)
 shape = SubResource("RectangleShape2D_78hxo")
 
-[node name="Block0" type="ColorRect" parent="IceGate" unique_id=186904695]
+[node name="Block0" type="TextureRect" parent="IceGate" unique_id=186904695]
 z_index = -1
 offset_left = 304.0
 offset_top = 112.0
 offset_right = 320.0
 offset_bottom = 128.0
-color = Color(0.8, 0.49600002, 0.384, 1)
+texture = ExtResource("gate_pic")
 
 [node name="Plate" type="Sprite2D" parent="." unique_id=513825700]
 modulate = Color(1, 1, 1, 0.4)
