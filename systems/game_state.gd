@@ -43,7 +43,7 @@ const KEY_ITEMS := {
 	&"block_a": ["Block A", "A wooden letter block. Iron Jaws was guarding it.", "res://assets/items/toys/toyset_32.png"],
 	&"block_b": ["Block B", "A wooden letter block, still warm from the kiln.", "res://assets/items/toys/toyset_32.png"],
 	&"skrapbook": ["SkrapBook", "A Sacred Item. It keeps its owner's memories safe, and it opened for Demari.", "res://assets/items/ninja_adventure/Object/Book.png"],
-	&"needle_badge": ["Needle Badge", "Dropped by the thief. A badge shaped like a sewing needle: Yalboa's mark.", "res://assets/items/ninja_adventure/Other/Stamp.png"],
+	&"needle_badge": ["Needle Badge", "Dropped by the thief. A badge shaped like a sewing needle: Yalboa's mark.", "res://assets/items/lair/needle_badge.png"],
 	&"block_c": ["Block C", "A wooden letter block with a parade ribbon tied on.", "res://assets/items/toys/toyset_32.png"],
 	&"new_spring": ["New Spring", "A shiny wind-up spring for Bobber. Fresh from the Clay Bank.", "res://assets/items/creek/new_spring.png"],
 	&"tin_oil_can": ["Tin Oil Can", "Bobber's oil can, from his old tackle box. Good for rusty springs.", "res://assets/items/ninja_adventure/Object/Gourd.png"],
