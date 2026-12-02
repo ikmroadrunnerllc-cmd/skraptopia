@@ -118,6 +118,8 @@ var pending_battle: Dictionary = {}
 var _locks: Dictionary = {}
 var boss_music_lyrics: bool = false
 var show_party_in_battle: bool = true
+## Changed control rows from the Controls page (see Controls); empty means all defaults.
+var controls: Dictionary = {}
 var buttons: int = 0
 var inventory: Dictionary = {}
 var key_items: Array[StringName] = []
@@ -154,6 +156,8 @@ func _ready() -> void:
 	if cfg.load(SETTINGS_PATH) == OK:
 		boss_music_lyrics = cfg.get_value("audio", "boss_music_lyrics", false)
 		show_party_in_battle = cfg.get_value("battle", "show_party", true)
+		controls = cfg.get_value("input", "controls", {})
+		Controls.apply(controls)
 
 
 func set_boss_music_lyrics(on: bool) -> void:
@@ -169,6 +173,15 @@ func set_show_party_in_battle(on: bool) -> void:
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS_PATH)
 	cfg.set_value("battle", "show_party", on)
+	cfg.save(SETTINGS_PATH)
+
+
+func set_controls(binds: Dictionary) -> void:
+	controls = binds
+	Controls.apply(binds)
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("input", "controls", binds)
 	cfg.save(SETTINGS_PATH)
 
 
