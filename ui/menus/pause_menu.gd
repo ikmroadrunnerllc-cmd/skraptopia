@@ -16,6 +16,8 @@ const COMPARE := [["attack", "ATK"], ["defense", "DEF"], ["speed", "SPD"], ["max
 const UP_COLOR := "#7ee08a"
 const DOWN_COLOR := "#ff7a7a"
 const ICON_SIZE := 16
+## Seconds the Controls page waits for a controller button before keeping the old one.
+const PAD_WAIT := 3.0
 
 @onready var _list: ChoiceList = %MenuList
 @onready var _info_panel: PanelContainer = %InfoPanel
@@ -38,6 +40,10 @@ var _last_command: int = 0
 var _hero: int = 0
 var _slot: int = 0
 var _choices: Array[StringName] = []
+## Controls page: the row waiting for a new key or button (-1 when not waiting), and which of the two.
+var _capture_row: int = -1
+var _capture_kind: String = ""
+var _capture_left: float = 0.0
 
 
 func _ready() -> void:
@@ -51,12 +57,19 @@ func is_open() -> bool:
 	return _open
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _open:
 		%TimeLabel.text = "Time %s" % GameState.play_time_text()
+	if _capture_row >= 0 and _capture_kind == "pad":
+		_capture_left -= delta
+		if _capture_left <= 0.0:
+			_end_capture()
 
 
 func _input(event: InputEvent) -> void:
+	if _capture_row >= 0:
+		_capture(event)
+		return
 	if not _open or _mode != "equip_slot" or event.is_echo():
 		return
 	var step := 0
@@ -222,11 +235,24 @@ func _on_chosen(index: int) -> void:
 				GameState.set_boss_music_lyrics(not GameState.boss_music_lyrics)
 			elif index == 1:
 				GameState.set_show_party_in_battle(not GameState.show_party_in_battle)
+			elif index == 2:
+				_show_controls()
+				return
 			else:
 				_back_to_list()
 				return
 			_list.set_choices(_settings_items())
 			(_list.get_child(index) as Button).grab_focus()
+			return
+		"controls":
+			if index < Controls.ROWS.size():
+				_start_capture(index, "key")
+			elif index == Controls.ROWS.size():
+				GameState.set_controls({})
+				_show_controls(index)
+				_info.text = "All controls are back to the defaults."
+			else:
+				_open_settings(2)
 			return
 	_last_command = index
 	match index:
@@ -244,12 +270,7 @@ func _on_chosen(index: int) -> void:
 		Cmd.QUESTS:
 			_show_info(_quest_text())
 		Cmd.SETTINGS:
-			_sub_page("settings")
-			_menu_panel.modulate = Color.WHITE
-			_info.text = "Boss music: play the boss songs with or without lyrics.\n\nParty in battle: show the heroes on the battlefield, or only their cards."
-			_show_left(_info)
-			_list.set_choices(_settings_items())
-			_list.focus_first()
+			_open_settings()
 		Cmd.RESTART:
 			_sub_page("restart")
 			_menu_panel.modulate = Color.WHITE
@@ -261,12 +282,74 @@ func _on_chosen(index: int) -> void:
 			_close_menu()
 
 
+func _open_settings(focus := 0) -> void:
+	_sub_page("settings")
+	_menu_panel.modulate = Color.WHITE
+	_info.text = "Boss music: play the boss songs with or without lyrics.\n\nParty in battle: show the heroes on the battlefield, or only their cards.\n\nControls: change the keys and controller buttons."
+	_show_left(_info)
+	_list.set_choices(_settings_items())
+	(_list.get_child(focus) as Button).grab_focus()
+
+
 func _settings_items() -> Array[String]:
 	return [
 		"Boss music: %s" % ("Lyrics" if GameState.boss_music_lyrics else "Instrumental"),
 		"Party in battle: %s" % ("On" if GameState.show_party_in_battle else "Off"),
+		"Controls",
 		"Back",
 	]
+
+
+func _show_controls(focus := 0) -> void:
+	_sub_page("controls")
+	_menu_panel.modulate = Color.WHITE
+	if _capture_row < 0:
+		_info.text = "Pick an action, then press its new key, then its new controller button (or wait to keep the old one).\n\nA key that's already used swaps with the other action."
+	_show_left(_info)
+	_list.set_choices(_controls_items())
+	(_list.get_child(focus) as Button).grab_focus()
+
+
+func _controls_items() -> Array[String]:
+	var items: Array[String] = []
+	for i in Controls.ROWS.size():
+		items.append("%s: %s / %s" % [Controls.ROWS[i][0], Controls.key_name(Controls.value(GameState.controls, i, "key")), Controls.pad_name(Controls.value(GameState.controls, i, "pad"))])
+	items.append("Reset to default")
+	items.append("Back")
+	return items
+
+
+func _start_capture(row: int, kind: String) -> void:
+	_capture_row = row
+	_capture_kind = kind
+	_capture_left = PAD_WAIT
+	_info.text = ("Press a key for %s..." if kind == "key" else "Press a controller button for %s...\n\n(Wait a moment to keep the old one.)") % Controls.ROWS[row][0]
+
+
+## Takes the next key (then button) press as the new binding for the waiting row.
+func _capture(event: InputEvent) -> void:
+	if event.is_echo() or not event.is_pressed():
+		return
+	var code := -1
+	if _capture_kind == "key" and event is InputEventKey:
+		code = event.physical_keycode if event.physical_keycode != 0 else event.keycode
+	elif _capture_kind == "pad" and event is InputEventJoypadButton:
+		code = event.button_index
+	if code < 0:
+		return
+	get_viewport().set_input_as_handled()
+	GameState.set_controls(Controls.rebind(GameState.controls, _capture_row, _capture_kind, code))
+	if _capture_kind == "key":
+		_start_capture(_capture_row, "pad")
+		_list.set_choices(_controls_items())
+	else:
+		_end_capture()
+
+
+func _end_capture() -> void:
+	var row := _capture_row
+	_capture_row = -1
+	_show_controls(row)
 
 
 func _show_bag() -> void:
