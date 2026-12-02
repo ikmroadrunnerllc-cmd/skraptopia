@@ -13,6 +13,8 @@ const GUIDE := Vector2(46, 34)
 const JOIN_TIME := 0.4
 const MIN_LENGTH := 30.0
 const CURSOR_SPEED := 260.0
+## Seconds of ink for a chain, counted from the first accepted drawing.
+const INK_SECONDS := 5.0
 
 var ink_time: float = 0.0
 var time_left: float = 0.0
@@ -30,6 +32,8 @@ var _cursor: Vector2 = PAGE.get_center()
 var _show_cursor: bool = false
 var _done: bool = false
 var _discount: int = 0
+## Drawings already accepted into the chain; after the first, cancel casts the chain.
+var links: int = 0
 
 
 func setup(skills: Array[SkillData], mp: int, discount := 0) -> void:
@@ -78,6 +82,20 @@ func _cost(s: SkillData) -> int:
 	return maxi(0, s.mp_cost - _discount)
 
 
+## Starts the ink bar once, when the first drawing is accepted.
+func start_timer() -> void:
+	if _timer_on:
+		return
+	ink_time = INK_SECONDS
+	time_left = ink_time
+	_timer_on = true
+
+
+func _cast_now() -> void:
+	_done = true
+	finished.emit({"cast": true})
+
+
 func close() -> void:
 	_done = true
 	var t := create_tween()
@@ -109,6 +127,10 @@ func _gui_input(event: InputEvent) -> void:
 		else:
 			_pen(false, event.position)
 		accept_event()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		if links > 0 and not _pen_down:
+			_cast_now()
+		accept_event()
 	elif event is InputEventMouseMotion and _pen_down:
 		_strokes[-1].append(event.position)
 		queue_redraw()
@@ -120,7 +142,10 @@ func _input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if not _timer_on and _strokes.is_empty():
+		if links > 0:
+			if not _pen_down:
+				_cast_now()
+		elif not _timer_on and _strokes.is_empty():
 			_done = true
 			finished.emit({})
 
@@ -160,9 +185,6 @@ func _pen(down: bool, at: Vector2) -> void:
 	if down:
 		if _strokes.is_empty():
 			_started_ms = Time.get_ticks_msec()
-		if ink_time > 0.0 and not _timer_on:
-			_timer_on = true
-			time_left = ink_time
 		_join_left = -1.0
 		_strokes.append(PackedVector2Array([at]))
 	else:
@@ -183,6 +205,9 @@ func _draw() -> void:
 	if ink_time > 0.0:
 		var frac := time_left / ink_time if _timer_on else 1.0
 		draw_rect(Rect2(PAGE.position + Vector2(30, 8), Vector2((PAGE.size.x - 40) * frac, 5)), INK)
+	if links > 0:
+		var font := ThemeDB.fallback_font
+		draw_string(font, PAGE.position + Vector2(30, 26), "Link %d   Esc / right-click: Cast!" % links, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, INK)
 	var ink := GOLD_INK if golden else INK
 	for s in _strokes:
 		if s.size() > 1:
