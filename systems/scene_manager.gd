@@ -82,7 +82,8 @@ func change_to(scene_path: String, spawn: String = "", position: Variant = null)
 	GameState.unlock(&"transition")
 
 
-func start_battle(enemies: Variant, encounter_id: String, backdrop: String = "woods") -> void:
+## `can_run` false makes a story fight that can't be escaped (bosses also block it through their data).
+func start_battle(enemies: Variant, encounter_id: String, backdrop: String = "woods", can_run := true) -> void:
 	var list: Array = (enemies if enemies is Array else [enemies]).filter(func(e: Variant) -> bool: return e is EnemyData)
 	if busy or list.is_empty():
 		return
@@ -97,6 +98,7 @@ func start_battle(enemies: Variant, encounter_id: String, backdrop: String = "wo
 		"start_casimir_hp": GameState.casimir_hp,
 		"start_asmara_hp": GameState.asmara_hp,
 		"backdrop": backdrop,
+		"can_run": can_run,
 	}
 	change_to(BATTLE_SCENE)
 

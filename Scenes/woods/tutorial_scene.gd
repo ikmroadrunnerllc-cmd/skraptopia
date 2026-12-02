@@ -52,7 +52,7 @@ func _on_body_entered(body: Node) -> void:
 	GameState.unlock(&"cutscene")
 	var sludge := get_node_or_null(sludge_path)
 	var data: EnemyData = sludge.get("data") if sludge else load("res://data/enemies/clay_sludge.tres")
-	SceneManager.start_battle(data, ENCOUNTER)
+	SceneManager.start_battle(data, ENCOUNTER, "woods", false)
 
 
 func _thanks() -> void:
