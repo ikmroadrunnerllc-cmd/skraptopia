@@ -100,6 +100,18 @@ const STEP_FORWARD := 28.0
 const FIZZLE := 0.7
 const FAST_TIME := 1.2
 const FAST_BONUS := 1.1
+## A doodle chain: up to 3 drawings in one turn; later links hit harder.
+const CHAIN_MAX := 3
+const LINK_BONUS: Array[float] = [1.0, 1.15, 1.3]
+## Two drawings in a row that make a named combo ("first>second").
+const COMBOS := {
+	"ink_splash>scribble_strike": "Ink Storm",
+	"scribble_strike>eraser_blast": "Clean Slate",
+	"lullaby_doodle>eraser_blast": "Rude Awakening",
+	"patch_up>group_patch": "Bandage Party",
+}
+const COMBO_BOOST := 1.25
+const COMBO_COLOR := Color(0.35, 0.55, 1.0)
 const PANEL_SCENE := preload("res://battle/battler_panel.tscn")
 const COMMAND_WINDOW := preload("res://battle/command_window.tscn")
 const TURN_STRIP: Texture2D = preload("res://assets/ui/ninja_adventure/Theme/Theme Wood/nine_path_bg.png")
@@ -154,6 +166,8 @@ var _items: Array[StringName] = []
 var _item_pick: StringName = &""
 var _party_icons: Dictionary = {}
 var _page: DoodlePage
+## The named combo the current link belongs to, read by _use_skill.
+var _combo: String = ""
 var _cmd: BattleCommandWindow
 var _cmd_disabled: Array[int] = []
 var _turn_bar: TurnOrderBar
@@ -1149,7 +1163,12 @@ func _open_doodle() -> void:
 	_page = DoodlePage.new()
 	add_child(_page)
 	_page.setup(skills, GameState.get_mp(actor), 1 if GameState.full_set(actor) == &"felt_wizard" else 0)
+	# The SkrapBook stirs in the fight against its thief: the ink turns gold.
+	_page.golden = foes.any(func(f: Dictionary) -> bool: return f.data.id == &"zephyrion")
 	_message.text = "Draw a skill! (Esc: back)"
+	var chain: Array[Dictionary] = []
+	var mp_left := GameState.get_mp(actor)
+	var end_note := ""
 	while true:
 		var r: Dictionary = await _page.finished
 		if r.is_empty():
@@ -1157,27 +1176,57 @@ func _open_doodle() -> void:
 			_page = null
 			_show_main_menu()
 			return
+		if r.has("cast") or r.has("timeout"):
+			break
 		var s: SkillData = null
 		for k in skills:
 			if k.id == r.id:
 				s = k
 		if r.score < FIZZLE:
 			_sfx("ui/denied")
-			_message.text = "Fizzle... (closest: %s %d%%) Try again!" % [s.display_name, int(r.score * 100)]
-			continue
-		if _mp_cost(s) > GameState.get_mp(actor):
+			if chain.is_empty():
+				_message.text = "Fizzle... (closest: %s %d%%) Try again!" % [s.display_name, int(r.score * 100)]
+				continue
+			end_note = "Fizzle! The chain ends."
+			break
+		if _mp_cost(s) > mp_left:
 			_sfx("ui/denied")
-			_message.text = "Not enough MP for %s! Try another." % s.display_name
-			continue
-		_page.close()
-		_page = null
-		state = State.ACTION_RESOLUTION
-		var fast: bool = r.seconds < FAST_TIME
-		await _say("%s! %d%%%s" % [s.display_name, int(r.score * 100), " Fast!" if fast else ""], 0.6)
+			if chain.is_empty():
+				_message.text = "Not enough MP for %s! Try another." % s.display_name
+				continue
+			end_note = "Not enough MP for %s! The chain ends." % s.display_name
+			break
+		mp_left -= _mp_cost(s)
+		chain.append({"skill": s, "score": r.score, "fast": r.seconds < FAST_TIME,
+			"mult": _doodle_mult(r.score, r.seconds) * LINK_BONUS[chain.size()]})
+		if chain.size() >= CHAIN_MAX:
+			break
+		_page.links = chain.size()
+		_page.set_mp(mp_left)
+		_page.start_timer()
+		_message.text = "Link %d! Draw another before the ink runs out, or Esc to cast." % chain.size()
+	_page.close()
+	_page = null
+	state = State.ACTION_RESOLUTION
+	if end_note != "":
+		await _say(end_note, 0.8)
+	for k in chain.size():
+		if _living().is_empty():
+			break
+		var link: Dictionary = chain[k]
+		var s: SkillData = link.skill
+		var bonus := "" if k == 0 else "  Link %d: +%d%%" % [k + 1, roundi((LINK_BONUS[k] - 1.0) * 100.0)]
+		await _say("%s! %d%%%s%s" % [s.display_name, int(link.score * 100), " Fast!" if link.fast else "", bonus], 0.6)
+		_combo = ""
+		if k > 0:
+			_combo = COMBOS.get("%s>%s" % [chain[k - 1].skill.id, s.id], "")
+		if _combo != "":
+			_shake()
+			await _rage_banner({"font": "", "color": COMBO_COLOR, "line": _combo + "!"})
 		var target := t if t >= 0 and foes[t].hp > 0 else (_living()[0] if s.kind in ["damage", "status"] else -1)
-		await _use_skill(s, target, _doodle_mult(r.score, r.seconds))
-		_end_action()
-		return
+		await _use_skill(s, target, link.mult)
+		_combo = ""
+	_end_action()
 
 
 func _use_skill(s: SkillData, t: int, mult := 1.0) -> void:
@@ -1186,12 +1235,15 @@ func _use_skill(s: SkillData, t: int, mult := 1.0) -> void:
 	_refresh()
 	await _step(actor)
 	var power := s.power * mult
+	if _combo in ["Clean Slate", "Bandage Party"]:
+		power *= COMBO_BOOST
 	match s.kind:
 		"damage":
 			if s.hits_all:
 				var total := 0
 				for i in _living():
-					var d := _foe_damage(i, power)
+					var woke: bool = _combo == "Rude Awakening" and foes[i].status.has(&"sleep")
+					var d := _foe_damage(i, power * (2.0 if woke else 1.0))
 					total += d
 					_hit_enemy(i, d, s.effect)
 				await _say("%s uses %s! It hits every enemy for %d damage in total." % [who, s.display_name, total])
@@ -1201,6 +1253,11 @@ func _use_skill(s: SkillData, t: int, mult := 1.0) -> void:
 				await _say("%s uses %s! %s takes %d damage." % [who, s.display_name, foes[t].label, dmg])
 				if s.status != &"" and foes[t].hp > 0:
 					await _inflict(t, s)
+				if _combo == "Ink Storm" and foes[t].hp > 0 and foes[t].status.has(&"poison"):
+					foes[t].status[&"def_down"] = 3
+					_sfx("battle/" + STATUS_SFX[&"def_down"])
+					_refresh()
+					await _say("The ink seeps in! %s's Defense drops!" % foes[t].label)
 		"status":
 			_play_fx(s.effect, _enemy_center(t))
 			await _inflict(t, s, "%s uses %s! " % [who, s.display_name])
