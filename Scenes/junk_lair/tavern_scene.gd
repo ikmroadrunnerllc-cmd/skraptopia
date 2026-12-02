@@ -4,7 +4,8 @@ const THIEF_SHEET: Texture2D = preload("res://assets/characters/ninja_adventure/
 ## His clay model photographed in 6 frames, outlined so it sits in the pixel world; it loops like stop-motion.
 const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/overworld_idle.png")
 const ZEPHYRION_FRAMES := 6
-const THIEF_SPOT := Vector2(216, 248)
+const BADGE_ICON: Texture2D = preload("res://assets/items/lair/needle_badge.png")
+const THIEF_SPOT :=Vector2(216, 248)
 const ZEPHYRION_SPOT := Vector2(280, 248)
 const TRAPDOOR := Vector2(488, 72)
 const BACK_DOOR := Vector2(600, 330)
@@ -69,11 +70,14 @@ func _play() -> void:
 	await _say("", "Zephyrion flips the table! Mugs and plates fly everywhere!")
 	var run := create_tween()
 	run.tween_property(_thief, "position", BACK_DOOR, 0.6)
+	var badge := _drop_badge()
 	for line in ESCAPE:
 		await _say(line[0], line[1])
 	_thief.queue_free()
 	GameState.give_key_item(&"needle_badge")
+	_raise_badge(badge)
 	await _say("", "You got the Needle Badge!")
+	badge.queue_free()
 	for line in AFTER:
 		await _say(line[0], line[1])
 	var t := create_tween()
@@ -96,6 +100,30 @@ func _flip_table() -> void:
 	t.tween_property(table, "position", table.position + Vector2(14, -8), 0.15).set_ease(Tween.EASE_IN)
 	t.tween_property(table, "modulate", Color(0.7, 0.6, 0.55), 0.1)
 	await t.finished
+
+
+# The badge falls where the thief sat and bounces twice on the floor.
+func _drop_badge() -> Sprite2D:
+	var badge := Sprite2D.new()
+	badge.texture = BADGE_ICON
+	badge.z_index = 2
+	badge.position = THIEF_SPOT + Vector2(0, -14)
+	get_parent().add_child(badge)
+	var t := create_tween()
+	t.tween_property(badge, "position:y", THIEF_SPOT.y + 6, 0.25).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	t.tween_property(badge, "position:y", THIEF_SPOT.y, 0.12).set_ease(Tween.EASE_OUT)
+	t.tween_property(badge, "position:y", THIEF_SPOT.y + 6, 0.12).set_ease(Tween.EASE_IN)
+	return badge
+
+
+# Picked up: the badge floats up, grows a little and glints.
+func _raise_badge(badge: Sprite2D) -> void:
+	var t := create_tween().set_parallel()
+	t.tween_property(badge, "position:y", THIEF_SPOT.y - 18, 0.4).set_ease(Tween.EASE_OUT)
+	t.tween_property(badge, "scale", Vector2(1.5, 1.5), 0.4)
+	var glint := create_tween().set_loops(3)
+	glint.tween_property(badge, "modulate", Color(1.8, 1.8, 1.6), 0.12)
+	glint.tween_property(badge, "modulate", Color.WHITE, 0.2)
 
 
 func _shake() -> void:
