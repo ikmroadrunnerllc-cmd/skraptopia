@@ -1,120 +1,75 @@
 [gd_scene format=4]
 
-[ext_resource type="TileSet" path="res://resources/tilesets/creek_swamp.tres" id="1_drfxs"]
-[ext_resource type="TileSet" path="res://resources/tilesets/oil_pit_cliffs.tres" id="2_n2dpo"]
-[ext_resource type="Texture2D" path="res://assets/tiles/mana_seed/seasonal sample (autumn).png" id="3_45wqk"]
-[ext_resource type="Texture2D" path="res://assets/items/creek/ripple.png" id="4_acbh5"]
-[ext_resource type="TileSet" path="res://resources/tilesets/ninja_adventure.tres" id="5_rekwt"]
-[ext_resource type="Script" path="res://systems/scene_exit.gd" id="6_jey8i"]
-[ext_resource type="PackedScene" path="res://PlayerScene.tscn" id="7_5wbmj"]
-[ext_resource type="Script" path="res://Scripts/player_scene.gd" id="8_x2has"]
-[ext_resource type="Script" path="res://systems/hop_grid.gd" id="9_7ldpl"]
-[ext_resource type="Script" path="res://systems/push_block.gd" id="10_s1hnl"]
-[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Object/CrateEmpty.png" id="11_bdo5j"]
-[ext_resource type="Theme" path="res://ui/themes/jrpg_theme.tres" id="12_s74r5"]
-[ext_resource type="Texture2D" path="res://assets/items/toys/toyset_32.png" id="13_hx71d"]
-[ext_resource type="Script" path="res://systems/pickup.gd" id="14_ke0dr"]
-[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Object/Gourd.png" id="15_sel5m"]
-[ext_resource type="PackedScene" path="res://npcs/signpost.tscn" id="16_rd5k4"]
-[ext_resource type="Script" path="res://npcs/signpost.gd" id="17_e3lie"]
-[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="18_2jfgr"]
-[ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="19_7of3j"]
-[ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="20_x3kjf"]
-[ext_resource type="Resource" path="res://data/enemies/clay_sludge.tres" id="21_i3h78"]
-[ext_resource type="Script" path="res://resources/enemy_data.gd" id="22_t2bhu"]
-[ext_resource type="Resource" path="res://data/enemies/pipe_spider.tres" id="23_yb2aj"]
-[ext_resource type="Resource" path="res://data/enemies/frost_spider.tres" id="24_krvdl"]
-[ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetNature.png" id="25_e1llf"]
-[ext_resource type="AudioStream" path="res://assets/audio/game/music/area_fishbowl.ogg" id="26_bawsl"]
-[ext_resource type="Script" path="res://Scenes/boss_areas/oil_pit_scene.gd" id="27_8sv1s"]
+[ext_resource type="TileSet" path="res://resources/tilesets/creek_swamp.tres" id="1_s1hnl"]
+[ext_resource type="TileSet" path="res://resources/tilesets/oil_pit_cliffs.tres" id="2_bdo5j"]
+[ext_resource type="Texture2D" path="res://assets/tiles/mana_seed/seasonal sample (autumn).png" id="3_s74r5"]
+[ext_resource type="Texture2D" path="res://assets/items/creek/ripple.png" id="4_hx71d"]
+[ext_resource type="TileSet" path="res://resources/tilesets/ninja_adventure.tres" id="5_ke0dr"]
+[ext_resource type="Script" path="res://systems/scene_exit.gd" id="6_sel5m"]
+[ext_resource type="PackedScene" path="res://PlayerScene.tscn" id="7_rd5k4"]
+[ext_resource type="Script" path="res://Scripts/player_scene.gd" id="8_e3lie"]
+[ext_resource type="Script" path="res://systems/hop_grid.gd" id="9_2jfgr"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/cap.png" id="10_7of3j"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/tin.png" id="11_x3kjf"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/plank.png" id="12_i3h78"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/bobber.png" id="13_t2bhu"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/sinker.png" id="14_yb2aj"]
+[ext_resource type="Script" path="res://systems/push_block.gd" id="15_krvdl"]
+[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Object/CrateEmpty.png" id="16_e1llf"]
+[ext_resource type="Theme" path="res://ui/themes/jrpg_theme.tres" id="17_bawsl"]
+[ext_resource type="Texture2D" path="res://assets/items/kiln/maze_reset_basin.png" id="18_8sv1s"]
+[ext_resource type="PackedScene" path="res://npcs/signpost.tscn" id="19_pj2uh"]
+[ext_resource type="Script" path="res://systems/use_point.gd" id="20_vi4ed"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/valve.png" id="21_i5wcu"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/lure.png" id="22_ecei1"]
+[ext_resource type="Texture2D" path="res://assets/items/oil_pit/tackle_box.png" id="23_mdstf"]
+[ext_resource type="Script" path="res://systems/pickup.gd" id="24_gehnt"]
+[ext_resource type="Texture2D" path="res://assets/items/ninja_adventure/Object/Gourd.png" id="25_4xy0e"]
+[ext_resource type="Script" path="res://npcs/signpost.gd" id="26_jj0pv"]
+[ext_resource type="Script" path="res://resources/dialogue_data.gd" id="27_nsn0q"]
+[ext_resource type="PackedScene" path="res://enemies/overworld_enemy.tscn" id="28_86eii"]
+[ext_resource type="Script" path="res://enemies/overworld_enemy.gd" id="29_5ycby"]
+[ext_resource type="Resource" path="res://data/enemies/clay_sludge.tres" id="30_2ey6d"]
+[ext_resource type="Script" path="res://resources/enemy_data.gd" id="31_dma4n"]
+[ext_resource type="Resource" path="res://data/enemies/pipe_spider.tres" id="32_wfc23"]
+[ext_resource type="Resource" path="res://data/enemies/frost_spider.tres" id="33_r8nge"]
+[ext_resource type="Texture2D" path="res://assets/tiles/ninja_adventure/Tilesets/TilesetNature.png" id="34_x3vgl"]
+[ext_resource type="AudioStream" path="res://assets/audio/game/music/area_fishbowl.ogg" id="35_ar3am"]
+[ext_resource type="Script" path="res://Scenes/boss_areas/oil_pit_scene.gd" id="36_j2uch"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_pj2uh"]
-atlas = ExtResource("3_45wqk")
+[sub_resource type="AtlasTexture" id="AtlasTexture_oli5p"]
+atlas = ExtResource("3_s74r5")
 region = Rect2(176, 112, 80, 80)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vi4ed"]
-atlas = ExtResource("3_45wqk")
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsbsv"]
+atlas = ExtResource("3_s74r5")
 region = Rect2(48, 224, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_i5wcu"]
-atlas = ExtResource("3_45wqk")
+[sub_resource type="AtlasTexture" id="AtlasTexture_6s2a0"]
+atlas = ExtResource("3_s74r5")
 region = Rect2(48, 224, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ecei1"]
-atlas = ExtResource("3_45wqk")
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vb0o"]
+atlas = ExtResource("3_s74r5")
 region = Rect2(48, 224, 32, 32)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mdstf"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_gehnt"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xy0e"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jj0pv"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nsn0q"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_86eii"]
-size = Vector2(16, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ycby"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2ey6d"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dma4n"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfc23"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r8nge"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_x3vgl"]
-size = Vector2(640, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ar3am"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j2uch"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oli5p"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tsbsv"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6s2a0"]
-size = Vector2(32, 16)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vb0o"]
-size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e1nq5"]
-size = Vector2(32, 16)
+size = Vector2(640, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4jc4y"]
-size = Vector2(32, 16)
+size = Vector2(640, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dvlyf"]
-size = Vector2(32, 16)
+size = Vector2(640, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qeyxo"]
-size = Vector2(32, 16)
+size = Vector2(640, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7s6ul"]
-size = Vector2(32, 16)
+size = Vector2(640, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_27l06"]
-size = Vector2(32, 16)
+size = Vector2(640, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oonjs"]
 size = Vector2(32, 16)
@@ -171,682 +126,1036 @@ size = Vector2(32, 16)
 size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iun6o"]
-size = Vector2(640, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_idj8g"]
-size = Vector2(640, 16)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_btttk"]
-size = Vector2(4, 32)
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vcayn"]
-size = Vector2(14, 14)
+size = Vector2(32, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_12jbi"]
-radius = 18.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_12jbi"]
+size = Vector2(32, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_5lfd2"]
-atlas = ExtResource("13_hx71d")
-region = Rect2(256, 96, 32, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5lfd2"]
+size = Vector2(32, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_jqcop"]
-atlas = ExtResource("13_hx71d")
-region = Rect2(288, 64, 32, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqcop"]
+size = Vector2(32, 16)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_adjhi"]
-radius = 7.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_adjhi"]
+size = Vector2(32, 16)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8n1me"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahnvn"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q1fnt"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e45f8"]
+size = Vector2(32, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fjn5w"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mvv8p"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13dnv"]
+size = Vector2(4, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3nrwg"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dlckv"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uae25"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slnxo"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oq8n2"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4nd7c"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6f7b"]
+size = Vector2(14, 14)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vq3nj"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3i5fc"]
+radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y7eqs"]
 size = Vector2(64, 128)
 
-[sub_resource type="Resource" id="Resource_ahnvn"]
-script = ExtResource("18_2jfgr")
+[sub_resource type="Resource" id="Resource_brnns"]
+script = ExtResource("27_nsn0q")
 lines = Array[String](["The Oil Pit. Bobber's old tackle box has leaked here for years. Don't fall in."])
 
-[sub_resource type="Resource" id="Resource_q1fnt"]
-script = ExtResource("18_2jfgr")
+[sub_resource type="Resource" id="Resource_cxad8"]
+script = ExtResource("27_nsn0q")
 lines = Array[String](["East: the Drift Channel. The way is still being cleared."])
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e45f8"]
-atlas = ExtResource("25_e1llf")
+[sub_resource type="AtlasTexture" id="AtlasTexture_ow5av"]
+atlas = ExtResource("34_x3vgl")
 region = Rect2(16, 160, 16, 16)
 
-[node name="OilPit" type="Node2D" unique_id=678564489]
+[node name="OilPit" type="Node2D" unique_id=2106113526]
 y_sort_enabled = true
 metadata/camera_limits = Rect2i(0, 0, 640, 384)
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=1456053720]
+[node name="Ground" type="TileMapLayer" parent="." unique_id=746663305]
 modulate = Color(1.1475, 0.9775, 0.8075, 1)
 z_index = -3
 tile_map_data = PackedByteArray("AAABAAEAAgAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAgAAAAAAAAAFAAEAAgAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAgAAAAAAAAAIAAEAAgAAAAAAAAAJAAEAAwAAAAAAAAAKAAEAAgAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAwAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAwAAAAAAAAARAAEAAgAAAAAAAAASAAEAAgAAAAAAAAABAAIAAwAAAAAAAAACAAIAAAAAAAAAAAADAAIAAgAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAgAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAwAAAAAAAAAKAAIAAgAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAgAAAAAAAAANAAIAAQAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAQAAAAAAAAAQAAIAAwAAAAAAAAARAAIAAQAAAAAAAAASAAIAAAAAAAAAAAABAAMAAwAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAgAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAwAAAAAAAAAIAAMAAQAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAgAAAAAAAAALAAMAAgAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAgAAAAAAAAAPAAMAAwAAAAAAAAAQAAMAAgAAAAAAAAARAAMAAgAAAAAAAAASAAMAAQAAAAAAAAABAAQAAwAAAAAAAAACAAQAAAAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAwAAAAAAAAAHAAQAAgAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAALAAQAAwAAAAAAAAAMAAQAAwAAAAAAAAANAAQAAgAAAAAAAAAOAAQAAQAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAABAAUAAgAAAAAAAAACAAUAAwAAAAAAAAADAAUAAgAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAwAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAIAAUAAgAAAAAAAAAJAAUAAQAAAAAAAAAKAAUAAwAAAAAAAAALAAUAAQAAAAAAAAAMAAUAAgAAAAAAAAANAAUAAgAAAAAAAAAOAAUAAQAAAAAAAAAPAAUAAwAAAAAAAAAQAAUAAgAAAAAAAAARAAUAAQAAAAAAAAASAAUAAgAAAAAAAAAAAAYAAgAAAAAAAAABAAYAAQAAAAAAAAACAAYAAgAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAwAAAAAAAAAFAAYAAwAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAQAAAAAAAAAKAAYAAQAAAAAAAAALAAYAAQAAAAAAAAAMAAYAAQAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAwAAAAAAAAAPAAYAAwAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAwAAAAAAAAASAAYAAgAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAgAAAAAAAAAEAAcAAwAAAAAAAAAFAAcAAQAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAgAAAAAAAAAIAAcAAQAAAAAAAAAJAAcAAgAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAQAAAAAAAAAOAAcAAQAAAAAAAAAPAAcAAgAAAAAAAAAQAAcAAQAAAAAAAAARAAcAAgAAAAAAAAASAAcAAQAAAAAAAAABAAgAAwAAAAAAAAACAAgAAgAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAwAAAAAAAAAFAAgAAgAAAAAAAAAGAAgAAQAAAAAAAAAHAAgAAgAAAAAAAAAIAAgAAwAAAAAAAAAJAAgAAQAAAAAAAAAKAAgAAQAAAAAAAAALAAgAAgAAAAAAAAAMAAgAAwAAAAAAAAANAAgAAQAAAAAAAAAOAAgAAwAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAgAAAAAAAAARAAgAAAAAAAAAAAASAAgAAwAAAAAAAAABAAkAAgAAAAAAAAACAAkAAgAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAgAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAwAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAwAAAAAAAAAKAAkAAgAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAgAAAAAAAAAQAAkAAgAAAAAAAAARAAkAAwAAAAAAAAASAAkAAwAAAAAAAAABAAoAAQAAAAAAAAACAAoAAQAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAwAAAAAAAAAFAAoAAgAAAAAAAAAGAAoAAwAAAAAAAAAHAAoAAwAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAwAAAAAAAAALAAoAAwAAAAAAAAAMAAoAAQAAAAAAAAANAAoAAQAAAAAAAAAOAAoAAwAAAAAAAAAPAAoAAwAAAAAAAAAQAAoAAQAAAAAAAAARAAoAAgAAAAAAAAASAAoAAgAAAAAAAAA=")
-tile_set = ExtResource("1_drfxs")
+tile_set = ExtResource("1_s1hnl")
 
-[node name="Border" type="TileMapLayer" parent="." unique_id=1333222328]
+[node name="Border" type="TileMapLayer" parent="." unique_id=366072423]
 modulate = Color(0.56, 0.68, 0.52, 1)
 z_index = -3
 tile_map_data = PackedByteArray("AAAAAAAADwAAAAAAAAABAAAADgAAAAAAAAACAAAADwAAAAAAAAADAAAADwAAAAAAAAAEAAAADgAAAAAAAAAFAAAADgAAAAAAAAAGAAAADgAAAAAAAAAHAAAADwAAAAAAAAAIAAAADgAAAAAAAAAJAAAADgAAAAAAAAAKAAAADwAAAAAAAAALAAAADgAAAAAAAAAMAAAADwAAAAAAAAANAAAADgAAAAAAAAAOAAAADwAAAAAAAAAPAAAADwAAAAAAAAAQAAAADgAAAAAAAAARAAAADwAAAAAAAAASAAAADwAAAAAAAAATAAAADwAAAAAAAAAAAAEADwAAAAAAAAATAAEADgAAAAAAAAAAAAIADgAAAAAAAAATAAIADgAAAAAAAAAAAAMADwAAAAAAAAATAAMADgAAAAAAAAAAAAQADgAAAAAAAAATAAQADgAAAAAAAAAAAAUADwAAAAAAAAATAAUADgAAAAAAAAATAAYADwAAAAAAAAAAAAcADgAAAAAAAAATAAcADwAAAAAAAAAAAAgADgAAAAAAAAATAAgADgAAAAAAAAAAAAkADwAAAAAAAAATAAkADgAAAAAAAAAAAAoADwAAAAAAAAATAAoADgAAAAAAAAAAAAsADgAAAAAAAAABAAsADgAAAAAAAAACAAsADgAAAAAAAAADAAsADgAAAAAAAAAEAAsADwAAAAAAAAAFAAsADgAAAAAAAAAGAAsADgAAAAAAAAAHAAsADwAAAAAAAAAIAAsADwAAAAAAAAAJAAsADwAAAAAAAAAKAAsADgAAAAAAAAALAAsADwAAAAAAAAAMAAsADgAAAAAAAAANAAsADgAAAAAAAAAOAAsADwAAAAAAAAAPAAsADwAAAAAAAAAQAAsADgAAAAAAAAARAAsADwAAAAAAAAASAAsADgAAAAAAAAATAAsADwAAAAAAAAA=")
-tile_set = ExtResource("1_drfxs")
+tile_set = ExtResource("1_s1hnl")
 
-[node name="Cliffs" type="TileMapLayer" parent="." unique_id=1001658107]
+[node name="Cliffs" type="TileMapLayer" parent="." unique_id=1947955787]
 z_index = -2
 tile_map_data = PackedByteArray("AAAAAAMAAAACAAoAAAAAAAQAAAACAAsAAAAAAAUAAAACAAwAAAABAAMAAAADAAoAAAABAAQAAAADAAsAAAABAAUAAAADAAwAAAACAAMAAAADAAoAAAACAAQAAAADAAsAAAACAAUAAAADAAwAAAADAAMAAAADAAoAAAADAAQAAAADAAsAAAADAAUAAAADAAwAAAAEAAMAAAADAAoAAAAEAAQAAAADAAsAAAAEAAUAAAADAAwAAAAFAAMAAAADAAoAAAAFAAQAAAADAAsAAAAFAAUAAAADAAwAAAAGAAMAAAADAAoAAAAGAAQAAAADAAsAAAAGAAUAAAADAAwAAAAHAAMAAAADAAoAAAAHAAQAAAADAAsAAAAHAAUAAAADAAwAAAAIAAMAAAADAAoAAAAIAAQAAAADAAsAAAAIAAUAAAADAAwAAAAJAAMAAAADAAoAAAAJAAQAAAADAAsAAAAJAAUAAAADAAwAAAAKAAMAAAADAAoAAAAKAAQAAAADAAsAAAAKAAUAAAADAAwAAAALAAMAAAADAAoAAAALAAQAAAADAAsAAAALAAUAAAADAAwAAAAMAAMAAAADAAoAAAAMAAQAAAADAAsAAAAMAAUAAAADAAwAAAANAAMAAAADAAoAAAANAAQAAAADAAsAAAANAAUAAAADAAwAAAAOAAMAAAADAAoAAAAOAAQAAAADAAsAAAAOAAUAAAADAAwAAAAPAAMAAAADAAoAAAAPAAQAAAADAAsAAAAPAAUAAAADAAwAAAAQAAMAAAADAAoAAAAQAAQAAAADAAsAAAAQAAUAAAADAAwAAAARAAMAAAADAAoAAAARAAQAAAADAAsAAAARAAUAAAADAAwAAAASAAMAAAADAAoAAAASAAQAAAADAAsAAAASAAUAAAADAAwAAAATAAMAAAADAAoAAAATAAQAAAADAAsAAAATAAUAAAADAAwAAAAUAAMAAAADAAoAAAAUAAQAAAADAAsAAAAUAAUAAAADAAwAAAAVAAMAAAADAAoAAAAVAAQAAAADAAsAAAAVAAUAAAADAAwAAAAWAAMAAAADAAoAAAAWAAQAAAADAAsAAAAWAAUAAAADAAwAAAAXAAMAAAADAAoAAAAXAAQAAAADAAsAAAAXAAUAAAADAAwAAAAYAAMAAAADAAoAAAAYAAQAAAADAAsAAAAYAAUAAAADAAwAAAAZAAMAAAADAAoAAAAZAAQAAAADAAsAAAAZAAUAAAADAAwAAAAaAAMAAAADAAoAAAAaAAQAAAADAAsAAAAaAAUAAAADAAwAAAAbAAMAAAADAAoAAAAbAAQAAAADAAsAAAAbAAUAAAADAAwAAAAcAAMAAAADAAoAAAAcAAQAAAADAAsAAAAcAAUAAAADAAwAAAAdAAMAAAADAAoAAAAdAAQAAAADAAsAAAAdAAUAAAADAAwAAAAeAAMAAAADAAoAAAAeAAQAAAADAAsAAAAeAAUAAAADAAwAAAAfAAMAAAADAAoAAAAfAAQAAAADAAsAAAAfAAUAAAADAAwAAAAgAAMAAAADAAoAAAAgAAQAAAADAAsAAAAgAAUAAAADAAwAAAAhAAMAAAADAAoAAAAhAAQAAAADAAsAAAAhAAUAAAADAAwAAAAiAAMAAAADAAoAAAAiAAQAAAADAAsAAAAiAAUAAAADAAwAAAAjAAMAAAADAAoAAAAjAAQAAAADAAsAAAAjAAUAAAADAAwAAAAkAAMAAAADAAoAAAAkAAQAAAADAAsAAAAkAAUAAAADAAwAAAAlAAMAAAADAAoAAAAlAAQAAAADAAsAAAAlAAUAAAADAAwAAAAmAAMAAAADAAoAAAAmAAQAAAADAAsAAAAmAAUAAAADAAwAAAAnAAMAAAAEAAoAAAAnAAQAAAAEAAsAAAAnAAUAAAAEAAwAAAA=")
-tile_set = ExtResource("2_n2dpo")
+tile_set = ExtResource("2_bdo5j")
 
-[node name="Cave" type="Sprite2D" parent="." unique_id=75976714]
+[node name="Cave" type="Sprite2D" parent="." unique_id=2065061172]
 z_index = -2
 position = Vector2(88, 56)
-texture = SubResource("AtlasTexture_pj2uh")
+texture = SubResource("AtlasTexture_oli5p")
 
-[node name="Boulders" type="Node2D" parent="." unique_id=706541183]
+[node name="Boulders" type="Node2D" parent="." unique_id=927721932]
 
-[node name="Boulder2_7" type="Sprite2D" parent="Boulders" unique_id=1506326679]
+[node name="Boulder2_7" type="Sprite2D" parent="Boulders" unique_id=144962756]
 position = Vector2(40, 128)
 scale = Vector2(0.8, 0.8)
-texture = SubResource("AtlasTexture_vi4ed")
+texture = SubResource("AtlasTexture_tsbsv")
 offset = Vector2(0, -16)
 
-[node name="Boulder36_20" type="Sprite2D" parent="Boulders" unique_id=1928908494]
+[node name="Boulder36_20" type="Sprite2D" parent="Boulders" unique_id=491902070]
 position = Vector2(584, 336)
 scale = Vector2(0.8, 0.8)
-texture = SubResource("AtlasTexture_i5wcu")
+texture = SubResource("AtlasTexture_6s2a0")
 offset = Vector2(0, -16)
 
-[node name="Boulder33_7" type="Sprite2D" parent="Boulders" unique_id=709944153]
+[node name="Boulder33_7" type="Sprite2D" parent="Boulders" unique_id=402829671]
 position = Vector2(536, 128)
 scale = Vector2(0.8, 0.8)
-texture = SubResource("AtlasTexture_ecei1")
+texture = SubResource("AtlasTexture_2vb0o")
 offset = Vector2(0, -16)
 
-[node name="Oil" type="TileMapLayer" parent="." unique_id=1802623092]
+[node name="Oil" type="TileMapLayer" parent="." unique_id=2069848373]
 modulate = Color(0.32, 0.28, 0.36, 1)
 z_index = -2
-tile_map_data = PackedByteArray("AAAFAAMABQAAAAAAAAAGAAMABwAAAAAAAAAHAAMABwAAAAAAAAAIAAMABwAAAAAAAAAJAAMABAAAAAAAAAAKAAMABwAAAAAAAAALAAMABAAAAAAAAAAMAAMABgAAAAAAAAANAAMABwAAAAAAAAAOAAMABgAAAAAAAAAPAAMABgAAAAAAAAAFAAQABQAAAAAAAAAGAAQABwAAAAAAAAAHAAQABAAAAAAAAAAIAAQABQAAAAAAAAAJAAQABQAAAAAAAAAKAAQABgAAAAAAAAALAAQABQAAAAAAAAAMAAQABQAAAAAAAAANAAQABwAAAAAAAAAOAAQABAAAAAAAAAAPAAQABgAAAAAAAAAFAAUABwAAAAAAAAAGAAUABgAAAAAAAAAHAAUABAAAAAAAAAAIAAUABAAAAAAAAAAJAAUABwAAAAAAAAAKAAUABQAAAAAAAAALAAUABAAAAAAAAAAMAAUABwAAAAAAAAANAAUABAAAAAAAAAAOAAUABwAAAAAAAAAPAAUABQAAAAAAAAAFAAcABAAAAAAAAAAGAAcABQAAAAAAAAAHAAcABQAAAAAAAAAIAAcABQAAAAAAAAAJAAcABgAAAAAAAAAMAAcABwAAAAAAAAANAAcABwAAAAAAAAAOAAcABQAAAAAAAAAPAAcABQAAAAAAAAAFAAgABAAAAAAAAAAGAAgABgAAAAAAAAAHAAgABgAAAAAAAAAIAAgABQAAAAAAAAAJAAgABAAAAAAAAAAKAAgABQAAAAAAAAALAAgABgAAAAAAAAAMAAgABgAAAAAAAAANAAgABQAAAAAAAAAOAAgABAAAAAAAAAAPAAgABQAAAAAAAAAFAAkABwAAAAAAAAAGAAkABAAAAAAAAAAHAAkABgAAAAAAAAAIAAkABQAAAAAAAAAJAAkABgAAAAAAAAAKAAkABAAAAAAAAAALAAkABAAAAAAAAAAMAAkABQAAAAAAAAANAAkABQAAAAAAAAAOAAkABQAAAAAAAAAPAAkABgAAAAAAAAAFAAoABQAAAAAAAAAGAAoABAAAAAAAAAAHAAoABQAAAAAAAAAIAAoABgAAAAAAAAAJAAoABgAAAAAAAAAKAAoABAAAAAAAAAALAAoABQAAAAAAAAAMAAoABQAAAAAAAAANAAoABwAAAAAAAAAOAAoABQAAAAAAAAAPAAoABAAAAAAAAAA=")
-tile_set = ExtResource("1_drfxs")
+tile_map_data = PackedByteArray("AAAFAAMABQAAAAAAAAAGAAMABwAAAAAAAAAHAAMABwAAAAAAAAAIAAMABwAAAAAAAAAJAAMABAAAAAAAAAAKAAMABwAAAAAAAAALAAMABAAAAAAAAAAMAAMABgAAAAAAAAANAAMABwAAAAAAAAAOAAMABgAAAAAAAAAPAAMABgAAAAAAAAAFAAQABQAAAAAAAAAGAAQABwAAAAAAAAAHAAQABAAAAAAAAAAIAAQABQAAAAAAAAAJAAQABQAAAAAAAAAKAAQABgAAAAAAAAALAAQABQAAAAAAAAAMAAQABQAAAAAAAAANAAQABwAAAAAAAAAOAAQABAAAAAAAAAAPAAQABgAAAAAAAAAFAAUABwAAAAAAAAAGAAUABgAAAAAAAAAHAAUABAAAAAAAAAAIAAUABAAAAAAAAAAJAAUABwAAAAAAAAAKAAUABQAAAAAAAAALAAUABAAAAAAAAAAMAAUABwAAAAAAAAANAAUABAAAAAAAAAAOAAUABwAAAAAAAAAPAAUABQAAAAAAAAAFAAcABAAAAAAAAAAGAAcABQAAAAAAAAAHAAcABQAAAAAAAAAIAAcABQAAAAAAAAAJAAcABgAAAAAAAAAMAAcABwAAAAAAAAANAAcABwAAAAAAAAAOAAcABQAAAAAAAAAPAAcABQAAAAAAAAAFAAgABAAAAAAAAAAGAAgABgAAAAAAAAAHAAgABgAAAAAAAAAIAAgABQAAAAAAAAAJAAgABAAAAAAAAAAKAAgABQAAAAAAAAALAAgABgAAAAAAAAAMAAgABgAAAAAAAAANAAgABQAAAAAAAAAOAAgABAAAAAAAAAAPAAgABQAAAAAAAAAFAAkABwAAAAAAAAAGAAkABAAAAAAAAAAHAAkABgAAAAAAAAAIAAkABQAAAAAAAAAJAAkABgAAAAAAAAAKAAkABAAAAAAAAAALAAkABAAAAAAAAAAMAAkABQAAAAAAAAANAAkABQAAAAAAAAAFAAoABQAAAAAAAAAGAAoABgAAAAAAAAAHAAoABQAAAAAAAAAIAAoABAAAAAAAAAAJAAoABQAAAAAAAAAKAAoABgAAAAAAAAALAAoABgAAAAAAAAAMAAoABAAAAAAAAAANAAoABQAAAAAAAAA=")
+tile_set = ExtResource("1_s1hnl")
 
-[node name="CausewayOil" type="TileMapLayer" parent="." unique_id=1133300772]
+[node name="CausewayOil" type="TileMapLayer" parent="." unique_id=1639850159]
 modulate = Color(0.32, 0.28, 0.36, 1)
 z_index = -2
 tile_map_data = PackedByteArray("AAAFAAYABwAAAAAAAAAGAAYABgAAAAAAAAAHAAYABQAAAAAAAAAIAAYABQAAAAAAAAAJAAYABAAAAAAAAAAMAAYABAAAAAAAAAANAAYABwAAAAAAAAAOAAYABQAAAAAAAAAPAAYABQAAAAAAAAA=")
-tile_set = ExtResource("1_drfxs")
+tile_set = ExtResource("1_s1hnl")
 
-[node name="IslandRim" type="Node2D" parent="." unique_id=1168785831]
+[node name="IslandRim" type="Node2D" parent="." unique_id=1963221562]
 z_index = -2
 
-[node name="Edge0" type="ColorRect" parent="IslandRim" unique_id=741729238]
+[node name="Edge0" type="ColorRect" parent="IslandRim" unique_id=2024327553]
 offset_left = 320.0
 offset_top = 192.0
 offset_right = 384.0
 offset_bottom = 194.0
 color = Color(0.2, 0.17, 0.15, 1)
 
-[node name="Edge1" type="ColorRect" parent="IslandRim" unique_id=1797594513]
+[node name="Edge1" type="ColorRect" parent="IslandRim" unique_id=1768289835]
 offset_left = 320.0
 offset_top = 192.0
 offset_right = 322.0
 offset_bottom = 256.0
 color = Color(0.2, 0.17, 0.15, 1)
 
-[node name="Edge2" type="ColorRect" parent="IslandRim" unique_id=8716179]
+[node name="Edge2" type="ColorRect" parent="IslandRim" unique_id=1954431967]
 offset_left = 320.0
 offset_top = 254.0
 offset_right = 384.0
 offset_bottom = 256.0
 color = Color(0.2, 0.17, 0.15, 1)
 
-[node name="Edge3" type="ColorRect" parent="IslandRim" unique_id=2099510504]
+[node name="Edge3" type="ColorRect" parent="IslandRim" unique_id=1287276440]
 offset_left = 382.0
 offset_top = 192.0
 offset_right = 384.0
 offset_bottom = 256.0
 color = Color(0.2, 0.17, 0.15, 1)
 
-[node name="OilRipples" type="Node2D" parent="." unique_id=1712142935]
+[node name="Edge4" type="ColorRect" parent="IslandRim" unique_id=1114710798]
+offset_left = 448.0
+offset_top = 288.0
+offset_right = 512.0
+offset_bottom = 290.0
+color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="Edge5" type="ColorRect" parent="IslandRim" unique_id=228278063]
+offset_left = 448.0
+offset_top = 288.0
+offset_right = 450.0
+offset_bottom = 352.0
+color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="Edge6" type="ColorRect" parent="IslandRim" unique_id=133231784]
+offset_left = 448.0
+offset_top = 350.0
+offset_right = 512.0
+offset_bottom = 352.0
+color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="Edge7" type="ColorRect" parent="IslandRim" unique_id=1080350999]
+offset_left = 510.0
+offset_top = 288.0
+offset_right = 512.0
+offset_bottom = 352.0
+color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="OilRipples" type="Node2D" parent="." unique_id=1441230128]
 modulate = Color(0.55, 0.5, 0.6, 1)
 z_index = -1
 
-[node name="Ripple0" type="Sprite2D" parent="OilRipples" unique_id=1799830884]
+[node name="Ripple0" type="Sprite2D" parent="OilRipples" unique_id=390535576]
+position = Vector2(217.28911, 328.85315)
+texture = ExtResource("4_hx71d")
+hframes = 4
+
+[node name="Ripple1" type="Sprite2D" parent="OilRipples" unique_id=952270772]
 position = Vector2(272.28232, 268.1203)
-texture = ExtResource("4_acbh5")
+texture = ExtResource("4_hx71d")
 hframes = 4
+frame = 1
 
-[node name="Ripple1" type="Sprite2D" parent="OilRipples" unique_id=802258646]
+[node name="Ripple2" type="Sprite2D" parent="OilRipples" unique_id=1011785328]
 position = Vector2(303.76123, 185.41592)
-texture = ExtResource("4_acbh5")
+texture = ExtResource("4_hx71d")
 hframes = 4
-frame = 1
+frame = 2
 
-[node name="Ripple2" type="Sprite2D" parent="OilRipples" unique_id=689308306]
+[node name="Ripple3" type="Sprite2D" parent="OilRipples" unique_id=483919738]
 position = Vector2(487.88818, 273.89044)
-texture = ExtResource("4_acbh5")
-hframes = 4
-frame = 2
-
-[node name="Ripple3" type="Sprite2D" parent="OilRipples" unique_id=1811710546]
-position = Vector2(205.05077, 171.09311)
-texture = ExtResource("4_acbh5")
+texture = ExtResource("4_hx71d")
 hframes = 4
 frame = 3
 
-[node name="Ripple4" type="Sprite2D" parent="OilRipples" unique_id=1524602862]
-position = Vector2(273.6596, 228.1127)
-texture = ExtResource("4_acbh5")
+[node name="Ripple4" type="Sprite2D" parent="OilRipples" unique_id=696518765]
+position = Vector2(205.05077, 171.09311)
+texture = ExtResource("4_hx71d")
 hframes = 4
 
-[node name="Ripple5" type="Sprite2D" parent="OilRipples" unique_id=142362026]
-position = Vector2(297.1125, 243.44331)
-texture = ExtResource("4_acbh5")
+[node name="Ripple5" type="Sprite2D" parent="OilRipples" unique_id=1078995757]
+position = Vector2(273.6596, 228.1127)
+texture = ExtResource("4_hx71d")
 hframes = 4
 frame = 1
 
-[node name="Ripple6" type="Sprite2D" parent="OilRipples" unique_id=2068258218]
-position = Vector2(177.47386, 205.10649)
-texture = ExtResource("4_acbh5")
+[node name="Ripple6" type="Sprite2D" parent="OilRipples" unique_id=1448721060]
+position = Vector2(297.1125, 243.44331)
+texture = ExtResource("4_hx71d")
 hframes = 4
 frame = 2
 
-[node name="Ripple7" type="Sprite2D" parent="OilRipples" unique_id=2135520877]
-position = Vector2(415.71436, 150.86005)
-texture = ExtResource("4_acbh5")
+[node name="Ripple7" type="Sprite2D" parent="OilRipples" unique_id=1587736888]
+position = Vector2(177.47386, 205.10649)
+texture = ExtResource("4_hx71d")
 hframes = 4
 frame = 3
 
-[node name="Sheen" type="Node2D" parent="." unique_id=557378841]
+[node name="Sheen" type="Node2D" parent="." unique_id=249168593]
 z_index = -1
 
-[node name="Sheen0" type="ColorRect" parent="Sheen" unique_id=265663356]
-offset_left = 376.0
-offset_top = 251.0
-offset_right = 394.0
-offset_bottom = 252.0
+[node name="Sheen0" type="ColorRect" parent="Sheen" unique_id=1030876868]
+offset_left = 363.0
+offset_top = 291.0
+offset_right = 377.0
+offset_bottom = 292.0
 color = Color(0.9, 0.4, 0.9, 0.22)
 
-[node name="Sheen1" type="ColorRect" parent="Sheen" unique_id=1129000677]
-offset_left = 362.0
-offset_top = 233.0
-offset_right = 382.0
-offset_bottom = 234.0
+[node name="Sheen1" type="ColorRect" parent="Sheen" unique_id=926155927]
+offset_left = 336.0
+offset_top = 119.0
+offset_right = 358.0
+offset_bottom = 120.0
 color = Color(0.4, 0.8, 0.9, 0.22)
 
-[node name="Sheen2" type="ColorRect" parent="Sheen" unique_id=999908379]
-offset_left = 298.0
-offset_top = 206.0
-offset_right = 320.0
-offset_bottom = 207.0
+[node name="Sheen2" type="ColorRect" parent="Sheen" unique_id=337442078]
+offset_left = 218.0
+offset_top = 118.0
+offset_right = 236.0
+offset_bottom = 119.0
 color = Color(0.9, 0.85, 0.4, 0.2)
 
-[node name="Sheen3" type="ColorRect" parent="Sheen" unique_id=173484785]
-offset_left = 316.0
-offset_top = 195.0
-offset_right = 331.0
-offset_bottom = 196.0
+[node name="Sheen3" type="ColorRect" parent="Sheen" unique_id=1054224895]
+offset_left = 437.0
+offset_top = 216.0
+offset_right = 447.0
+offset_bottom = 217.0
 color = Color(0.9, 0.4, 0.9, 0.22)
 
-[node name="Sheen4" type="ColorRect" parent="Sheen" unique_id=1528741013]
-offset_left = 191.0
-offset_top = 210.0
-offset_right = 210.0
-offset_bottom = 211.0
+[node name="Sheen4" type="ColorRect" parent="Sheen" unique_id=1509471908]
+offset_left = 417.0
+offset_top = 136.0
+offset_right = 439.0
+offset_bottom = 137.0
 color = Color(0.4, 0.8, 0.9, 0.22)
 
-[node name="Sheen5" type="ColorRect" parent="Sheen" unique_id=1934093801]
-offset_left = 324.0
-offset_top = 167.0
-offset_right = 341.0
-offset_bottom = 168.0
+[node name="Sheen5" type="ColorRect" parent="Sheen" unique_id=1858967867]
+offset_left = 444.0
+offset_top = 180.0
+offset_right = 464.0
+offset_bottom = 181.0
 color = Color(0.9, 0.85, 0.4, 0.2)
 
-[node name="Sheen6" type="ColorRect" parent="Sheen" unique_id=929496237]
-offset_left = 252.0
-offset_top = 224.0
-offset_right = 274.0
-offset_bottom = 225.0
+[node name="Sheen6" type="ColorRect" parent="Sheen" unique_id=105948664]
+offset_left = 369.0
+offset_top = 308.0
+offset_right = 379.0
+offset_bottom = 309.0
 color = Color(0.9, 0.4, 0.9, 0.22)
 
-[node name="Sheen7" type="ColorRect" parent="Sheen" unique_id=1604155841]
-offset_left = 280.0
-offset_top = 220.0
-offset_right = 291.0
-offset_bottom = 221.0
+[node name="Sheen7" type="ColorRect" parent="Sheen" unique_id=1735865261]
+offset_left = 374.0
+offset_top = 253.0
+offset_right = 390.0
+offset_bottom = 254.0
 color = Color(0.4, 0.8, 0.9, 0.22)
 
-[node name="Sheen8" type="ColorRect" parent="Sheen" unique_id=472624848]
-offset_left = 257.0
-offset_top = 333.0
-offset_right = 267.0
-offset_bottom = 334.0
+[node name="Sheen8" type="ColorRect" parent="Sheen" unique_id=1338201600]
+offset_left = 458.0
+offset_top = 225.0
+offset_right = 471.0
+offset_bottom = 226.0
 color = Color(0.9, 0.85, 0.4, 0.2)
 
-[node name="Sheen9" type="ColorRect" parent="Sheen" unique_id=744524041]
-offset_left = 317.0
-offset_top = 198.0
-offset_right = 337.0
-offset_bottom = 199.0
+[node name="Sheen9" type="ColorRect" parent="Sheen" unique_id=451350512]
+offset_left = 341.0
+offset_top = 334.0
+offset_right = 351.0
+offset_bottom = 335.0
 color = Color(0.9, 0.4, 0.9, 0.22)
 
-[node name="Sheen10" type="ColorRect" parent="Sheen" unique_id=1981484962]
-offset_left = 217.0
-offset_top = 327.0
-offset_right = 238.0
-offset_bottom = 328.0
+[node name="Sheen10" type="ColorRect" parent="Sheen" unique_id=1323181932]
+offset_left = 461.0
+offset_top = 248.0
+offset_right = 476.0
+offset_bottom = 249.0
 color = Color(0.4, 0.8, 0.9, 0.22)
 
-[node name="Sheen11" type="ColorRect" parent="Sheen" unique_id=213019375]
-offset_left = 189.0
+[node name="Sheen11" type="ColorRect" parent="Sheen" unique_id=158497005]
+offset_left = 354.0
 offset_top = 208.0
-offset_right = 201.0
+offset_right = 370.0
 offset_bottom = 209.0
 color = Color(0.9, 0.85, 0.4, 0.2)
 
-[node name="Objects" type="TileMapLayer" parent="." unique_id=1063773338]
+[node name="Sheen12" type="ColorRect" parent="Sheen" unique_id=274129016]
+offset_left = 300.0
+offset_top = 188.0
+offset_right = 316.0
+offset_bottom = 189.0
+color = Color(0.9, 0.4, 0.9, 0.22)
+
+[node name="Sheen13" type="ColorRect" parent="Sheen" unique_id=1622559229]
+offset_left = 203.0
+offset_top = 151.0
+offset_right = 216.0
+offset_bottom = 152.0
+color = Color(0.4, 0.8, 0.9, 0.22)
+
+[node name="Sheen14" type="ColorRect" parent="Sheen" unique_id=1107414575]
+offset_left = 233.0
+offset_top = 247.0
+offset_right = 250.0
+offset_bottom = 248.0
+color = Color(0.9, 0.85, 0.4, 0.2)
+
+[node name="Sheen15" type="ColorRect" parent="Sheen" unique_id=312026980]
+offset_left = 191.0
+offset_top = 195.0
+offset_right = 208.0
+offset_bottom = 196.0
+color = Color(0.9, 0.4, 0.9, 0.22)
+
+[node name="Sheen16" type="ColorRect" parent="Sheen" unique_id=51069642]
+offset_left = 234.0
+offset_top = 274.0
+offset_right = 244.0
+offset_bottom = 275.0
+color = Color(0.4, 0.8, 0.9, 0.22)
+
+[node name="Sheen17" type="ColorRect" parent="Sheen" unique_id=1159697251]
+offset_left = 408.0
+offset_top = 255.0
+offset_right = 430.0
+offset_bottom = 256.0
+color = Color(0.9, 0.85, 0.4, 0.2)
+
+[node name="Sheen18" type="ColorRect" parent="Sheen" unique_id=17696498]
+offset_left = 321.0
+offset_top = 186.0
+offset_right = 332.0
+offset_bottom = 187.0
+color = Color(0.9, 0.4, 0.9, 0.22)
+
+[node name="Sheen19" type="ColorRect" parent="Sheen" unique_id=204149981]
+offset_left = 278.0
+offset_top = 160.0
+offset_right = 294.0
+offset_bottom = 161.0
+color = Color(0.4, 0.8, 0.9, 0.22)
+
+[node name="Sheen20" type="ColorRect" parent="Sheen" unique_id=1317472548]
+offset_left = 448.0
+offset_top = 244.0
+offset_right = 459.0
+offset_bottom = 245.0
+color = Color(0.9, 0.85, 0.4, 0.2)
+
+[node name="Sheen21" type="ColorRect" parent="Sheen" unique_id=556400767]
+offset_left = 312.0
+offset_top = 171.0
+offset_right = 327.0
+offset_bottom = 172.0
+color = Color(0.9, 0.4, 0.9, 0.22)
+
+[node name="Sheen22" type="ColorRect" parent="Sheen" unique_id=876017971]
+offset_left = 463.0
+offset_top = 284.0
+offset_right = 481.0
+offset_bottom = 285.0
+color = Color(0.4, 0.8, 0.9, 0.22)
+
+[node name="Sheen23" type="ColorRect" parent="Sheen" unique_id=1273105307]
+offset_left = 204.0
+offset_top = 209.0
+offset_right = 215.0
+offset_bottom = 210.0
+color = Color(0.9, 0.85, 0.4, 0.2)
+
+[node name="Sheen24" type="ColorRect" parent="Sheen" unique_id=2107910787]
+offset_left = 382.0
+offset_top = 160.0
+offset_right = 393.0
+offset_bottom = 161.0
+color = Color(0.9, 0.4, 0.9, 0.22)
+
+[node name="Sheen25" type="ColorRect" parent="Sheen" unique_id=198399730]
+offset_left = 471.0
+offset_top = 288.0
+offset_right = 491.0
+offset_bottom = 289.0
+color = Color(0.4, 0.8, 0.9, 0.22)
+
+[node name="Objects" type="TileMapLayer" parent="." unique_id=1479194931]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAHABAABgASAAkAAAAIABAABgASAAkAAAAJABAABgASAAkAAAAHABIABgASAAkAAAAIABIABgASAAkAAAAJABIABgASAAkAAAA=")
-tile_set = ExtResource("5_rekwt")
+tile_set = ExtResource("5_ke0dr")
 
-[node name="CrateNook" type="StaticBody2D" parent="." unique_id=176830015]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1261515204]
 
-[node name="Rock0" type="CollisionShape2D" parent="CrateNook" unique_id=583027000]
-position = Vector2(120, 264)
-shape = SubResource("RectangleShape2D_mdstf")
-
-[node name="Rock1" type="CollisionShape2D" parent="CrateNook" unique_id=807839378]
-position = Vector2(136, 264)
-shape = SubResource("RectangleShape2D_gehnt")
-
-[node name="Rock2" type="CollisionShape2D" parent="CrateNook" unique_id=1841737966]
-position = Vector2(152, 264)
-shape = SubResource("RectangleShape2D_4xy0e")
-
-[node name="Rock3" type="CollisionShape2D" parent="CrateNook" unique_id=1089913618]
-position = Vector2(120, 296)
-shape = SubResource("RectangleShape2D_jj0pv")
-
-[node name="Rock4" type="CollisionShape2D" parent="CrateNook" unique_id=1426911799]
-position = Vector2(136, 296)
-shape = SubResource("RectangleShape2D_nsn0q")
-
-[node name="Rock5" type="CollisionShape2D" parent="CrateNook" unique_id=1128289283]
-position = Vector2(152, 296)
-shape = SubResource("RectangleShape2D_86eii")
-
-[node name="Walls" type="StaticBody2D" parent="." unique_id=150250266]
-
-[node name="Run0_0" type="CollisionShape2D" parent="Walls" unique_id=177916134]
+[node name="Run0_0" type="CollisionShape2D" parent="Walls" unique_id=802721985]
 position = Vector2(320, 8)
-shape = SubResource("RectangleShape2D_5ycby")
-
-[node name="Run1_0" type="CollisionShape2D" parent="Walls" unique_id=656727286]
-position = Vector2(320, 24)
-shape = SubResource("RectangleShape2D_2ey6d")
-
-[node name="Run2_0" type="CollisionShape2D" parent="Walls" unique_id=1027202034]
-position = Vector2(320, 40)
-shape = SubResource("RectangleShape2D_dma4n")
-
-[node name="Run3_0" type="CollisionShape2D" parent="Walls" unique_id=2071535930]
-position = Vector2(320, 56)
-shape = SubResource("RectangleShape2D_wfc23")
-
-[node name="Run4_0" type="CollisionShape2D" parent="Walls" unique_id=1586642153]
-position = Vector2(320, 72)
-shape = SubResource("RectangleShape2D_r8nge")
-
-[node name="Run5_0" type="CollisionShape2D" parent="Walls" unique_id=464879664]
-position = Vector2(320, 88)
-shape = SubResource("RectangleShape2D_x3vgl")
-
-[node name="Run6_0" type="CollisionShape2D" parent="Walls" unique_id=2101236975]
-position = Vector2(16, 104)
-shape = SubResource("RectangleShape2D_ar3am")
-
-[node name="Run6_38" type="CollisionShape2D" parent="Walls" unique_id=161158128]
-position = Vector2(624, 104)
-shape = SubResource("RectangleShape2D_j2uch")
-
-[node name="Run7_0" type="CollisionShape2D" parent="Walls" unique_id=1494610673]
-position = Vector2(16, 120)
-shape = SubResource("RectangleShape2D_oli5p")
-
-[node name="Run7_38" type="CollisionShape2D" parent="Walls" unique_id=59159768]
-position = Vector2(624, 120)
-shape = SubResource("RectangleShape2D_tsbsv")
-
-[node name="Run8_0" type="CollisionShape2D" parent="Walls" unique_id=783282348]
-position = Vector2(16, 136)
-shape = SubResource("RectangleShape2D_6s2a0")
-
-[node name="Run8_38" type="CollisionShape2D" parent="Walls" unique_id=660028372]
-position = Vector2(624, 136)
-shape = SubResource("RectangleShape2D_2vb0o")
-
-[node name="Run9_0" type="CollisionShape2D" parent="Walls" unique_id=42238489]
-position = Vector2(16, 152)
 shape = SubResource("RectangleShape2D_e1nq5")
 
-[node name="Run9_38" type="CollisionShape2D" parent="Walls" unique_id=174984141]
-position = Vector2(624, 152)
+[node name="Run1_0" type="CollisionShape2D" parent="Walls" unique_id=453044833]
+position = Vector2(320, 24)
 shape = SubResource("RectangleShape2D_4jc4y")
 
-[node name="Run10_0" type="CollisionShape2D" parent="Walls" unique_id=1828425209]
-position = Vector2(16, 168)
+[node name="Run2_0" type="CollisionShape2D" parent="Walls" unique_id=1552845118]
+position = Vector2(320, 40)
 shape = SubResource("RectangleShape2D_dvlyf")
 
-[node name="Run10_38" type="CollisionShape2D" parent="Walls" unique_id=305961333]
-position = Vector2(624, 168)
+[node name="Run3_0" type="CollisionShape2D" parent="Walls" unique_id=1245580589]
+position = Vector2(320, 56)
 shape = SubResource("RectangleShape2D_qeyxo")
 
-[node name="Run11_0" type="CollisionShape2D" parent="Walls" unique_id=1902699821]
-position = Vector2(16, 184)
+[node name="Run4_0" type="CollisionShape2D" parent="Walls" unique_id=1538684514]
+position = Vector2(320, 72)
 shape = SubResource("RectangleShape2D_7s6ul")
 
-[node name="Run11_38" type="CollisionShape2D" parent="Walls" unique_id=748273620]
-position = Vector2(624, 184)
+[node name="Run5_0" type="CollisionShape2D" parent="Walls" unique_id=558242182]
+position = Vector2(320, 88)
 shape = SubResource("RectangleShape2D_27l06")
 
-[node name="Run12_38" type="CollisionShape2D" parent="Walls" unique_id=171207217]
-position = Vector2(624, 200)
+[node name="Run6_0" type="CollisionShape2D" parent="Walls" unique_id=1706881613]
+position = Vector2(16, 104)
 shape = SubResource("RectangleShape2D_oonjs")
 
-[node name="Run13_38" type="CollisionShape2D" parent="Walls" unique_id=828886773]
-position = Vector2(624, 216)
+[node name="Run6_38" type="CollisionShape2D" parent="Walls" unique_id=1049126941]
+position = Vector2(624, 104)
 shape = SubResource("RectangleShape2D_s65kq")
 
-[node name="Run14_0" type="CollisionShape2D" parent="Walls" unique_id=1768486761]
-position = Vector2(16, 232)
+[node name="Run7_0" type="CollisionShape2D" parent="Walls" unique_id=745654737]
+position = Vector2(16, 120)
 shape = SubResource("RectangleShape2D_hv5o3")
 
-[node name="Run14_38" type="CollisionShape2D" parent="Walls" unique_id=577394444]
-position = Vector2(624, 232)
+[node name="Run7_38" type="CollisionShape2D" parent="Walls" unique_id=1185819228]
+position = Vector2(624, 120)
 shape = SubResource("RectangleShape2D_tpen2")
 
-[node name="Run15_0" type="CollisionShape2D" parent="Walls" unique_id=2118448343]
-position = Vector2(16, 248)
+[node name="Run8_0" type="CollisionShape2D" parent="Walls" unique_id=1804670054]
+position = Vector2(16, 136)
 shape = SubResource("RectangleShape2D_ktva3")
 
-[node name="Run15_38" type="CollisionShape2D" parent="Walls" unique_id=1995319065]
-position = Vector2(624, 248)
+[node name="Run8_38" type="CollisionShape2D" parent="Walls" unique_id=1363683541]
+position = Vector2(624, 136)
 shape = SubResource("RectangleShape2D_410qh")
 
-[node name="Run16_0" type="CollisionShape2D" parent="Walls" unique_id=918075684]
-position = Vector2(16, 264)
+[node name="Run9_0" type="CollisionShape2D" parent="Walls" unique_id=581401250]
+position = Vector2(16, 152)
 shape = SubResource("RectangleShape2D_khkfy")
 
-[node name="Run16_38" type="CollisionShape2D" parent="Walls" unique_id=915972289]
-position = Vector2(624, 264)
+[node name="Run9_38" type="CollisionShape2D" parent="Walls" unique_id=1847877621]
+position = Vector2(624, 152)
 shape = SubResource("RectangleShape2D_fi5aq")
 
-[node name="Run17_0" type="CollisionShape2D" parent="Walls" unique_id=27129496]
-position = Vector2(16, 280)
+[node name="Run10_0" type="CollisionShape2D" parent="Walls" unique_id=979625157]
+position = Vector2(16, 168)
 shape = SubResource("RectangleShape2D_e5ejq")
 
-[node name="Run17_38" type="CollisionShape2D" parent="Walls" unique_id=287528018]
-position = Vector2(624, 280)
+[node name="Run10_38" type="CollisionShape2D" parent="Walls" unique_id=1986268821]
+position = Vector2(624, 168)
 shape = SubResource("RectangleShape2D_smd3o")
 
-[node name="Run18_0" type="CollisionShape2D" parent="Walls" unique_id=2093242394]
-position = Vector2(16, 296)
+[node name="Run11_0" type="CollisionShape2D" parent="Walls" unique_id=1715623347]
+position = Vector2(16, 184)
 shape = SubResource("RectangleShape2D_335hw")
 
-[node name="Run18_38" type="CollisionShape2D" parent="Walls" unique_id=1820697217]
-position = Vector2(624, 296)
+[node name="Run11_38" type="CollisionShape2D" parent="Walls" unique_id=526053983]
+position = Vector2(624, 184)
 shape = SubResource("RectangleShape2D_l73hy")
 
-[node name="Run19_0" type="CollisionShape2D" parent="Walls" unique_id=49802264]
-position = Vector2(16, 312)
+[node name="Run12_38" type="CollisionShape2D" parent="Walls" unique_id=832607926]
+position = Vector2(624, 200)
 shape = SubResource("RectangleShape2D_m1jya")
 
-[node name="Run19_38" type="CollisionShape2D" parent="Walls" unique_id=678286508]
-position = Vector2(624, 312)
+[node name="Run13_38" type="CollisionShape2D" parent="Walls" unique_id=687150861]
+position = Vector2(624, 216)
 shape = SubResource("RectangleShape2D_rnrd1")
 
-[node name="Run20_0" type="CollisionShape2D" parent="Walls" unique_id=1286144507]
-position = Vector2(16, 328)
+[node name="Run14_0" type="CollisionShape2D" parent="Walls" unique_id=730955524]
+position = Vector2(16, 232)
 shape = SubResource("RectangleShape2D_43a1n")
 
-[node name="Run20_38" type="CollisionShape2D" parent="Walls" unique_id=1224560854]
-position = Vector2(624, 328)
+[node name="Run14_38" type="CollisionShape2D" parent="Walls" unique_id=165748346]
+position = Vector2(624, 232)
 shape = SubResource("RectangleShape2D_6yax1")
 
-[node name="Run21_0" type="CollisionShape2D" parent="Walls" unique_id=1149643789]
-position = Vector2(16, 344)
+[node name="Run15_0" type="CollisionShape2D" parent="Walls" unique_id=1099904321]
+position = Vector2(16, 248)
 shape = SubResource("RectangleShape2D_1dy1w")
 
-[node name="Run21_38" type="CollisionShape2D" parent="Walls" unique_id=1311906105]
-position = Vector2(624, 344)
+[node name="Run15_38" type="CollisionShape2D" parent="Walls" unique_id=121579048]
+position = Vector2(624, 248)
 shape = SubResource("RectangleShape2D_croqk")
 
-[node name="Run22_0" type="CollisionShape2D" parent="Walls" unique_id=116761961]
-position = Vector2(320, 360)
+[node name="Run16_0" type="CollisionShape2D" parent="Walls" unique_id=296480651]
+position = Vector2(16, 264)
 shape = SubResource("RectangleShape2D_iun6o")
 
-[node name="Run23_0" type="CollisionShape2D" parent="Walls" unique_id=373026369]
-position = Vector2(320, 376)
+[node name="Run16_38" type="CollisionShape2D" parent="Walls" unique_id=1768228698]
+position = Vector2(624, 264)
 shape = SubResource("RectangleShape2D_idj8g")
 
-[node name="ExitToClayBank" type="Area2D" parent="." unique_id=1748695083]
+[node name="Run17_0" type="CollisionShape2D" parent="Walls" unique_id=1757951607]
+position = Vector2(16, 280)
+shape = SubResource("RectangleShape2D_btttk")
+
+[node name="Run17_38" type="CollisionShape2D" parent="Walls" unique_id=303502464]
+position = Vector2(624, 280)
+shape = SubResource("RectangleShape2D_vcayn")
+
+[node name="Run18_0" type="CollisionShape2D" parent="Walls" unique_id=1045627610]
+position = Vector2(16, 296)
+shape = SubResource("RectangleShape2D_12jbi")
+
+[node name="Run18_38" type="CollisionShape2D" parent="Walls" unique_id=1762381315]
+position = Vector2(624, 296)
+shape = SubResource("RectangleShape2D_5lfd2")
+
+[node name="Run19_0" type="CollisionShape2D" parent="Walls" unique_id=1683302175]
+position = Vector2(16, 312)
+shape = SubResource("RectangleShape2D_jqcop")
+
+[node name="Run19_38" type="CollisionShape2D" parent="Walls" unique_id=190673666]
+position = Vector2(624, 312)
+shape = SubResource("RectangleShape2D_adjhi")
+
+[node name="Run20_0" type="CollisionShape2D" parent="Walls" unique_id=1929920782]
+position = Vector2(16, 328)
+shape = SubResource("RectangleShape2D_8n1me")
+
+[node name="Run20_38" type="CollisionShape2D" parent="Walls" unique_id=1146568161]
+position = Vector2(624, 328)
+shape = SubResource("RectangleShape2D_ahnvn")
+
+[node name="Run21_0" type="CollisionShape2D" parent="Walls" unique_id=450923244]
+position = Vector2(16, 344)
+shape = SubResource("RectangleShape2D_q1fnt")
+
+[node name="Run21_38" type="CollisionShape2D" parent="Walls" unique_id=752531159]
+position = Vector2(624, 344)
+shape = SubResource("RectangleShape2D_e45f8")
+
+[node name="Run22_0" type="CollisionShape2D" parent="Walls" unique_id=721949215]
+position = Vector2(320, 360)
+shape = SubResource("RectangleShape2D_fjn5w")
+
+[node name="Run23_0" type="CollisionShape2D" parent="Walls" unique_id=2017832619]
+position = Vector2(320, 376)
+shape = SubResource("RectangleShape2D_mvv8p")
+
+[node name="ExitToClayBank" type="Area2D" parent="." unique_id=903004658]
 position = Vector2(2, 208)
 collision_layer = 0
-script = ExtResource("6_jey8i")
+script = ExtResource("6_sel5m")
 target_scene = "res://Scenes/boss_areas/clay_bank.tscn"
 target_spawn = "FromOilPit"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToClayBank" unique_id=421977907]
-shape = SubResource("RectangleShape2D_btttk")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToClayBank" unique_id=490429548]
+shape = SubResource("RectangleShape2D_13dnv")
 
-[node name="FromClayBank" type="Marker2D" parent="." unique_id=1914982753 groups=["spawn"]]
+[node name="FromClayBank" type="Marker2D" parent="." unique_id=1570342124 groups=["spawn"]]
 position = Vector2(56, 208)
 
-[node name="player" type="CharacterBody2D" parent="." unique_id=1030520602 instance=ExtResource("7_5wbmj")]
+[node name="player" type="CharacterBody2D" parent="." unique_id=1030520602 instance=ExtResource("7_rd5k4")]
 position = Vector2(56, 208)
-script = ExtResource("8_x2has")
+script = ExtResource("8_e3lie")
 
-[node name="HopGrid" type="Node2D" parent="." unique_id=254178404]
+[node name="HopGrid" type="Node2D" parent="." unique_id=1535950003]
 y_sort_enabled = true
-script = ExtResource("9_7ldpl")
+script = ExtResource("9_2jfgr")
 oil_rect = Rect2i(10, 6, 22, 16)
 walk_rect = Rect2i(2, 6, 36, 16)
-dry_cells = Array[Vector2i]([Vector2i(20, 12), Vector2i(21, 12), Vector2i(22, 12), Vector2i(23, 12), Vector2i(20, 13), Vector2i(21, 13), Vector2i(22, 13), Vector2i(23, 13), Vector2i(20, 14), Vector2i(21, 14), Vector2i(22, 14), Vector2i(23, 14), Vector2i(20, 15), Vector2i(21, 15), Vector2i(22, 15), Vector2i(23, 15)])
+dry_cells = Array[Vector2i]([Vector2i(20, 12), Vector2i(21, 12), Vector2i(22, 12), Vector2i(23, 12), Vector2i(20, 13), Vector2i(21, 13), Vector2i(22, 13), Vector2i(23, 13), Vector2i(20, 14), Vector2i(21, 14), Vector2i(22, 14), Vector2i(23, 14), Vector2i(20, 15), Vector2i(21, 15), Vector2i(22, 15), Vector2i(23, 15), Vector2i(28, 18), Vector2i(29, 18), Vector2i(30, 18), Vector2i(31, 18), Vector2i(28, 19), Vector2i(29, 19), Vector2i(30, 19), Vector2i(31, 19), Vector2i(28, 20), Vector2i(29, 20), Vector2i(30, 20), Vector2i(31, 20), Vector2i(28, 21), Vector2i(29, 21), Vector2i(30, 21), Vector2i(31, 21)])
 causeway = Array[Vector2i]([Vector2i(10, 12), Vector2i(11, 12), Vector2i(10, 13), Vector2i(11, 13), Vector2i(12, 12), Vector2i(13, 12), Vector2i(12, 13), Vector2i(13, 13), Vector2i(14, 12), Vector2i(15, 12), Vector2i(14, 13), Vector2i(15, 13), Vector2i(16, 12), Vector2i(17, 12), Vector2i(16, 13), Vector2i(17, 13), Vector2i(18, 12), Vector2i(19, 12), Vector2i(18, 13), Vector2i(19, 13), Vector2i(24, 12), Vector2i(25, 12), Vector2i(24, 13), Vector2i(25, 13), Vector2i(26, 12), Vector2i(27, 12), Vector2i(26, 13), Vector2i(27, 13), Vector2i(28, 12), Vector2i(29, 12), Vector2i(28, 13), Vector2i(29, 13), Vector2i(30, 12), Vector2i(31, 12), Vector2i(30, 13), Vector2i(31, 13)])
 causeway_layer = NodePath("../CausewayOil")
-crate = NodePath("Crate")
-crate_spot = Vector2i(10, 17)
-crate_flag = &"oil_crate_in"
+crates = Array[NodePath]([NodePath("Crate0"), NodePath("Crate1")])
 
-[node name="Stones" type="Node2D" parent="HopGrid" unique_id=1399441565]
+[node name="Stones" type="Node2D" parent="HopGrid" unique_id=1499889907]
 z_index = -1
 
-[node name="Cap0" type="Node2D" parent="HopGrid/Stones" unique_id=1104500593]
-position = Vector2(200, 280)
-metadata/cell = Vector2i(12, 17)
+[node name="Cap0" type="Node2D" parent="HopGrid/Stones" unique_id=1809488124]
+position = Vector2(184, 152)
+metadata/cell = Vector2i(11, 9)
 
-[node name="Rim" type="Polygon2D" parent="HopGrid/Stones/Cap0" unique_id=179166770]
-color = Color(1, 0.95, 0.7, 1)
-polygon = PackedVector2Array(8, 0, 6.0621777, 2.625, 4, 5.196152, 4.2861222e-16, 5.25, -4, 5.196152, -6.0621777, 2.625, -8, 7.347638e-16, -6.0621777, -2.625, -4, -5.196152, -1.2858367e-15, -5.25, 4, -5.196152, 6.0621777, -2.625)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Cap0" unique_id=478367724]
+modulate = Color(0.9, 0.3, 0.3, 1)
+texture = ExtResource("10_7of3j")
 
-[node name="Top" type="Polygon2D" parent="HopGrid/Stones/Cap0" unique_id=127038174]
-color = Color(0.85, 0.2, 0.2, 1)
-polygon = PackedVector2Array(5.5, 0, 4.7631397, 2.0625, 2.75, 3.5723546, 3.3676675e-16, 4.125, -2.75, 3.5723546, -4.7631397, 2.0625, -5.5, 5.051501e-16, -4.7631397, -2.0625, -2.75, -3.5723546, -1.0103002e-15, -4.125, 2.75, -3.5723546, 4.7631397, -2.0625)
+[node name="Cap1" type="Node2D" parent="HopGrid/Stones" unique_id=1632272697]
+position = Vector2(296, 152)
+metadata/cell = Vector2i(18, 9)
 
-[node name="Cap1" type="Node2D" parent="HopGrid/Stones" unique_id=815376194]
-position = Vector2(232, 280)
-metadata/cell = Vector2i(14, 17)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Cap1" unique_id=1523110501]
+modulate = Color(0.4, 0.6, 1, 1)
+texture = ExtResource("10_7of3j")
 
-[node name="Rim" type="Polygon2D" parent="HopGrid/Stones/Cap1" unique_id=685654736]
-color = Color(1, 0.95, 0.7, 1)
-polygon = PackedVector2Array(8, 0, 6.0621777, 2.625, 4, 5.196152, 4.2861222e-16, 5.25, -4, 5.196152, -6.0621777, 2.625, -8, 7.347638e-16, -6.0621777, -2.625, -4, -5.196152, -1.2858367e-15, -5.25, 4, -5.196152, 6.0621777, -2.625)
+[node name="Cap2" type="Node2D" parent="HopGrid/Stones" unique_id=2141604989]
+position = Vector2(360, 152)
+metadata/cell = Vector2i(22, 9)
 
-[node name="Top" type="Polygon2D" parent="HopGrid/Stones/Cap1" unique_id=479180591]
-color = Color(0.2, 0.4, 0.85, 1)
-polygon = PackedVector2Array(5.5, 0, 4.7631397, 2.0625, 2.75, 3.5723546, 3.3676675e-16, 4.125, -2.75, 3.5723546, -4.7631397, 2.0625, -5.5, 5.051501e-16, -4.7631397, -2.0625, -2.75, -3.5723546, -1.0103002e-15, -4.125, 2.75, -3.5723546, 4.7631397, -2.0625)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Cap2" unique_id=1613806640]
+texture = ExtResource("10_7of3j")
 
-[node name="Cap2" type="Node2D" parent="HopGrid/Stones" unique_id=1328506287]
-position = Vector2(280, 312)
-metadata/cell = Vector2i(17, 19)
+[node name="Cap3" type="Node2D" parent="HopGrid/Stones" unique_id=777471143]
+position = Vector2(200, 264)
+metadata/cell = Vector2i(12, 16)
 
-[node name="Rim" type="Polygon2D" parent="HopGrid/Stones/Cap2" unique_id=1266840060]
-color = Color(1, 0.95, 0.7, 1)
-polygon = PackedVector2Array(8, 0, 6.0621777, 2.625, 4, 5.196152, 4.2861222e-16, 5.25, -4, 5.196152, -6.0621777, 2.625, -8, 7.347638e-16, -6.0621777, -2.625, -4, -5.196152, -1.2858367e-15, -5.25, 4, -5.196152, 6.0621777, -2.625)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Cap3" unique_id=1259078179]
+modulate = Color(1, 0.82, 0.3, 1)
+texture = ExtResource("10_7of3j")
 
-[node name="Top" type="Polygon2D" parent="HopGrid/Stones/Cap2" unique_id=1774643624]
-color = Color(0.8, 0.8, 0.85, 1)
-polygon = PackedVector2Array(5.5, 0, 4.7631397, 2.0625, 2.75, 3.5723546, 3.3676675e-16, 4.125, -2.75, 3.5723546, -4.7631397, 2.0625, -5.5, 5.051501e-16, -4.7631397, -2.0625, -2.75, -3.5723546, -1.0103002e-15, -4.125, 2.75, -3.5723546, 4.7631397, -2.0625)
+[node name="Cap4" type="Node2D" parent="HopGrid/Stones" unique_id=219954100]
+position = Vector2(216, 312)
+metadata/cell = Vector2i(13, 19)
 
-[node name="Cap3" type="Node2D" parent="HopGrid/Stones" unique_id=181257840]
-position = Vector2(328, 264)
-metadata/cell = Vector2i(20, 16)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Cap4" unique_id=1670979054]
+modulate = Color(0.5, 0.9, 0.5, 1)
+texture = ExtResource("10_7of3j")
 
-[node name="Rim" type="Polygon2D" parent="HopGrid/Stones/Cap3" unique_id=1645339510]
-color = Color(1, 0.95, 0.7, 1)
-polygon = PackedVector2Array(8, 0, 6.0621777, 2.625, 4, 5.196152, 4.2861222e-16, 5.25, -4, 5.196152, -6.0621777, 2.625, -8, 7.347638e-16, -6.0621777, -2.625, -4, -5.196152, -1.2858367e-15, -5.25, 4, -5.196152, 6.0621777, -2.625)
+[node name="Cap5" type="Node2D" parent="HopGrid/Stones" unique_id=2140469315]
+position = Vector2(360, 312)
+metadata/cell = Vector2i(22, 19)
 
-[node name="Top" type="Polygon2D" parent="HopGrid/Stones/Cap3" unique_id=886428478]
-color = Color(0.95, 0.75, 0.2, 1)
-polygon = PackedVector2Array(5.5, 0, 4.7631397, 2.0625, 2.75, 3.5723546, 3.3676675e-16, 4.125, -2.75, 3.5723546, -4.7631397, 2.0625, -5.5, 5.051501e-16, -4.7631397, -2.0625, -2.75, -3.5723546, -1.0103002e-15, -4.125, 2.75, -3.5723546, 4.7631397, -2.0625)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Cap5" unique_id=875960698]
+modulate = Color(0.9, 0.3, 0.3, 1)
+texture = ExtResource("10_7of3j")
 
-[node name="Tin0" type="Node2D" parent="HopGrid/Stones" unique_id=1393813040]
-position = Vector2(232, 312)
-metadata/cell = Vector2i(14, 19)
+[node name="Tin0" type="Node2D" parent="HopGrid/Stones" unique_id=201445604]
+position = Vector2(248, 152)
+metadata/cell = Vector2i(15, 9)
 metadata/sinks = true
 
-[node name="Top" type="Polygon2D" parent="HopGrid/Stones/Tin0" unique_id=82250433]
-color = Color(0.68, 0.7, 0.75, 1)
-polygon = PackedVector2Array(7, 0, 6.0621777, 2.1000001, 3.5, 3.6373067, 4.2861222e-16, 4.2000003, -3.5, 3.6373067, -6.0621777, 2.1000001, -7, 5.1433466e-16, -6.0621777, -2.1000001, -3.5, -3.6373067, -1.2858367e-15, -4.2000003, 3.5, -3.6373067, 6.0621777, -2.1000001)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Tin0" unique_id=522108076]
+texture = ExtResource("11_x3kjf")
 
-[node name="Band" type="Polygon2D" parent="HopGrid/Stones/Tin0" unique_id=1616965911]
-color = Color(0.5, 0.52, 0.58, 1)
-polygon = PackedVector2Array(4.5, 0, 3.8971143, 1.35, 2.25, 2.3382685, 2.7553643e-16, 2.7, -2.25, 2.3382685, -3.8971143, 1.35, -4.5, 3.3064373e-16, -3.8971143, -1.35, -2.25, -2.3382685, -8.266093e-16, -2.7, 2.25, -2.3382685, 3.8971143, -1.35)
-
-[node name="Tin1" type="Node2D" parent="HopGrid/Stones" unique_id=1804312012]
-position = Vector2(280, 264)
-metadata/cell = Vector2i(17, 16)
+[node name="Tin1" type="Node2D" parent="HopGrid/Stones" unique_id=684315099]
+position = Vector2(392, 152)
+metadata/cell = Vector2i(24, 9)
 metadata/sinks = true
 
-[node name="Top" type="Polygon2D" parent="HopGrid/Stones/Tin1" unique_id=785135176]
-color = Color(0.68, 0.7, 0.75, 1)
-polygon = PackedVector2Array(7, 0, 6.0621777, 2.1000001, 3.5, 3.6373067, 4.2861222e-16, 4.2000003, -3.5, 3.6373067, -6.0621777, 2.1000001, -7, 5.1433466e-16, -6.0621777, -2.1000001, -3.5, -3.6373067, -1.2858367e-15, -4.2000003, 3.5, -3.6373067, 6.0621777, -2.1000001)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Tin1" unique_id=2029483843]
+texture = ExtResource("11_x3kjf")
 
-[node name="Band" type="Polygon2D" parent="HopGrid/Stones/Tin1" unique_id=1414573930]
-color = Color(0.5, 0.52, 0.58, 1)
-polygon = PackedVector2Array(4.5, 0, 3.8971143, 1.35, 2.25, 2.3382685, 2.7553643e-16, 2.7, -2.25, 2.3382685, -3.8971143, 1.35, -4.5, 3.3064373e-16, -3.8971143, -1.35, -2.25, -2.3382685, -8.266093e-16, -2.7, 2.25, -2.3382685, 3.8971143, -1.35)
+[node name="Tin2" type="Node2D" parent="HopGrid/Stones" unique_id=1443775129]
+position = Vector2(232, 264)
+metadata/cell = Vector2i(14, 16)
+metadata/sinks = true
 
-[node name="Plank0" type="Node2D" parent="HopGrid/Stones" unique_id=704337127]
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Tin2" unique_id=1229099968]
+texture = ExtResource("11_x3kjf")
+
+[node name="Tin3" type="Node2D" parent="HopGrid/Stones" unique_id=759951433]
+position = Vector2(312, 312)
+metadata/cell = Vector2i(19, 19)
+metadata/sinks = true
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Tin3" unique_id=2003141061]
+texture = ExtResource("11_x3kjf")
+
+[node name="Plank0" type="Node2D" parent="HopGrid/Stones" unique_id=362181874]
 position = Vector2(184, 216)
 metadata/cell = Vector2i(11, 13)
 metadata/sinks = true
 
-[node name="Board" type="ColorRect" parent="HopGrid/Stones/Plank0" unique_id=868388965]
-offset_left = -7.0
-offset_top = -5.0
-offset_right = 7.0
-offset_bottom = 5.0
-color = Color(0.465, 0.315, 0.195, 1)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Plank0" unique_id=1051857223]
+texture = ExtResource("12_i3h78")
 
-[node name="Crack" type="ColorRect" parent="HopGrid/Stones/Plank0" unique_id=1980831446]
-offset_left = -6.0
-offset_top = -1.0
-offset_right = 4.0
-color = Color(0.24799998, 0.16799998, 0.10399999, 1)
-
-[node name="Plank1" type="Node2D" parent="HopGrid/Stones" unique_id=1145061413]
+[node name="Plank1" type="Node2D" parent="HopGrid/Stones" unique_id=1441593769]
 position = Vector2(216, 216)
 metadata/cell = Vector2i(13, 13)
 metadata/sinks = true
 
-[node name="Board" type="ColorRect" parent="HopGrid/Stones/Plank1" unique_id=1462536440]
-offset_left = -7.0
-offset_top = -5.0
-offset_right = 7.0
-offset_bottom = 5.0
-color = Color(0.465, 0.315, 0.195, 1)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Plank1" unique_id=1828781509]
+texture = ExtResource("12_i3h78")
 
-[node name="Crack" type="ColorRect" parent="HopGrid/Stones/Plank1" unique_id=802018563]
-offset_left = -6.0
-offset_top = -1.0
-offset_right = 4.0
-color = Color(0.24799998, 0.16799998, 0.10399999, 1)
-
-[node name="Plank2" type="Node2D" parent="HopGrid/Stones" unique_id=2007433763]
+[node name="Plank2" type="Node2D" parent="HopGrid/Stones" unique_id=705873906]
 position = Vector2(248, 216)
 metadata/cell = Vector2i(15, 13)
 metadata/sinks = true
 
-[node name="Board" type="ColorRect" parent="HopGrid/Stones/Plank2" unique_id=2020115738]
-offset_left = -7.0
-offset_top = -5.0
-offset_right = 7.0
-offset_bottom = 5.0
-color = Color(0.465, 0.315, 0.195, 1)
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Plank2" unique_id=893520158]
+texture = ExtResource("12_i3h78")
 
-[node name="Crack" type="ColorRect" parent="HopGrid/Stones/Plank2" unique_id=630794015]
-offset_left = -6.0
-offset_top = -1.0
-offset_right = 4.0
-color = Color(0.24799998, 0.16799998, 0.10399999, 1)
+[node name="Bobber0" type="Node2D" parent="HopGrid/Stones" unique_id=531888764]
+position = Vector2(216, 152)
+metadata/cell = Vector2i(13, 9)
+metadata/bob = 0.7
 
-[node name="Crate" type="StaticBody2D" parent="HopGrid" unique_id=1797483427]
-position = Vector2(120, 288)
-script = ExtResource("10_s1hnl")
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Bobber0" unique_id=909626773]
+texture = ExtResource("13_t2bhu")
 
-[node name="Sprite2D" type="Sprite2D" parent="HopGrid/Crate" unique_id=2133632893]
+[node name="Bobber1" type="Node2D" parent="HopGrid/Stones" unique_id=1562705033]
+position = Vector2(424, 152)
+metadata/cell = Vector2i(26, 9)
+metadata/bob = 0.0
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Bobber1" unique_id=1717718728]
+texture = ExtResource("13_t2bhu")
+
+[node name="Bobber2" type="Node2D" parent="HopGrid/Stones" unique_id=1952089351]
+position = Vector2(248, 312)
+metadata/cell = Vector2i(15, 19)
+metadata/bob = 0.0
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Bobber2" unique_id=1653410371]
+texture = ExtResource("13_t2bhu")
+
+[node name="Bobber3" type="Node2D" parent="HopGrid/Stones" unique_id=874123301]
+position = Vector2(280, 312)
+metadata/cell = Vector2i(17, 19)
+metadata/bob = 0.0
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Bobber3" unique_id=505326780]
+texture = ExtResource("13_t2bhu")
+
+[node name="Bobber4" type="Node2D" parent="HopGrid/Stones" unique_id=1377046949]
+position = Vector2(392, 312)
+metadata/cell = Vector2i(24, 19)
+metadata/bob = 1.4
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Bobber4" unique_id=1055049083]
+texture = ExtResource("13_t2bhu")
+
+[node name="Bobber5" type="Node2D" parent="HopGrid/Stones" unique_id=1392239442]
+position = Vector2(424, 312)
+metadata/cell = Vector2i(26, 19)
+metadata/bob = 1.4
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Bobber5" unique_id=1242558221]
+texture = ExtResource("13_t2bhu")
+
+[node name="Sinker0" type="Node2D" parent="HopGrid/Stones" unique_id=1323322423]
+position = Vector2(456, 232)
+metadata/cell = Vector2i(28, 14)
+metadata/flag = &"oil_valve_open"
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Sinker0" unique_id=167021409]
+texture = ExtResource("14_yb2aj")
+
+[node name="Sinker1" type="Node2D" parent="HopGrid/Stones" unique_id=1783302916]
+position = Vector2(456, 200)
+metadata/cell = Vector2i(28, 12)
+metadata/flag = &"oil_valve_open"
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Sinker1" unique_id=1676137073]
+texture = ExtResource("14_yb2aj")
+
+[node name="Sinker2" type="Node2D" parent="HopGrid/Stones" unique_id=1711476263]
+position = Vector2(456, 152)
+metadata/cell = Vector2i(28, 9)
+metadata/flag = &"oil_valve_open"
+
+[node name="Look" type="Sprite2D" parent="HopGrid/Stones/Sinker2" unique_id=1684188247]
+texture = ExtResource("14_yb2aj")
+
+[node name="Crate0" type="StaticBody2D" parent="HopGrid" unique_id=1318848739]
+position = Vector2(104, 320)
+script = ExtResource("15_krvdl")
+
+[node name="Sprite2D" type="Sprite2D" parent="HopGrid/Crate0" unique_id=807478104]
 modulate = Color(0.8, 0.62, 0.45, 1)
 position = Vector2(0, -8)
-texture = ExtResource("11_bdo5j")
+texture = ExtResource("16_e1llf")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/Crate" unique_id=1922824215]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/Crate0" unique_id=694617558]
 position = Vector2(0, -8)
-shape = SubResource("RectangleShape2D_vcayn")
+shape = SubResource("RectangleShape2D_3nrwg")
 
-[node name="InteractionZone" type="Area2D" parent="HopGrid/Crate" unique_id=2043309937]
+[node name="InteractionZone" type="Area2D" parent="HopGrid/Crate0" unique_id=1331722434]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/Crate/InteractionZone" unique_id=1168509075]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/Crate0/InteractionZone" unique_id=1429711524]
 position = Vector2(0, -4)
-shape = SubResource("CircleShape2D_12jbi")
+shape = SubResource("CircleShape2D_dlckv")
 
-[node name="Prompt" type="PanelContainer" parent="HopGrid/Crate" unique_id=346932260]
+[node name="Prompt" type="PanelContainer" parent="HopGrid/Crate0" unique_id=1137984865]
 visible = false
 z_index = 10
 offset_left = -9.0
 offset_top = -34.0
 offset_right = -9.0
 offset_bottom = -34.0
-theme = ExtResource("12_s74r5")
+theme = ExtResource("17_bawsl")
 theme_type_variation = &"Nameplate"
 
-[node name="Label" type="Label" parent="HopGrid/Crate/Prompt" unique_id=598682378]
+[node name="Label" type="Label" parent="HopGrid/Crate0/Prompt" unique_id=2102116955]
 layout_mode = 2
 theme_type_variation = &"NameLabel"
 theme_override_font_sizes/font_size = 8
 text = "!"
 
-[node name="TackleBox" type="Node2D" parent="." unique_id=2078480225]
+[node name="CrateReset0" type="StaticBody2D" parent="HopGrid" unique_id=890144927]
+position = Vector2(56, 272)
+script = ExtResource("15_krvdl")
+reset_stone = true
+slide = true
+reset_target = NodePath("../Crate0")
+reset_question = "Pull the crate out of the oil and back where it started?"
 
-[node name="Box" type="Node2D" parent="TackleBox" unique_id=760885797]
+[node name="Sprite2D" type="Sprite2D" parent="HopGrid/CrateReset0" unique_id=369601676]
+position = Vector2(0, -8)
+texture = ExtResource("18_8sv1s")
 
-[node name="Box0" type="Sprite2D" parent="TackleBox/Box" unique_id=1533451153]
-position = Vector2(344, 208)
-scale = Vector2(0.9, 0.9)
-texture = SubResource("AtlasTexture_5lfd2")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/CrateReset0" unique_id=318883763]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_uae25")
+
+[node name="InteractionZone" type="Area2D" parent="HopGrid/CrateReset0" unique_id=1008262790]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/CrateReset0/InteractionZone" unique_id=1395047564]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_slnxo")
+
+[node name="Prompt" type="PanelContainer" parent="HopGrid/CrateReset0" unique_id=832139861]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("17_bawsl")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="HopGrid/CrateReset0/Prompt" unique_id=567573405]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="Crate1" type="StaticBody2D" parent="HopGrid" unique_id=1691190014]
+position = Vector2(456, 336)
+script = ExtResource("15_krvdl")
+
+[node name="Sprite2D" type="Sprite2D" parent="HopGrid/Crate1" unique_id=1259656148]
+modulate = Color(0.8, 0.62, 0.45, 1)
+position = Vector2(0, -8)
+texture = ExtResource("16_e1llf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/Crate1" unique_id=1520254011]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_oq8n2")
+
+[node name="InteractionZone" type="Area2D" parent="HopGrid/Crate1" unique_id=344379096]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/Crate1/InteractionZone" unique_id=706107658]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_4nd7c")
+
+[node name="Prompt" type="PanelContainer" parent="HopGrid/Crate1" unique_id=860015922]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("17_bawsl")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="HopGrid/Crate1/Prompt" unique_id=1042049736]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="CrateReset1" type="StaticBody2D" parent="HopGrid" unique_id=1484341024]
+position = Vector2(504, 352)
+script = ExtResource("15_krvdl")
+reset_stone = true
+slide = true
+reset_target = NodePath("../Crate1")
+reset_question = "Pull the crate out of the oil and back where it started?"
+
+[node name="Sprite2D" type="Sprite2D" parent="HopGrid/CrateReset1" unique_id=7025686]
+position = Vector2(0, -8)
+texture = ExtResource("18_8sv1s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/CrateReset1" unique_id=1102681688]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_o6f7b")
+
+[node name="InteractionZone" type="Area2D" parent="HopGrid/CrateReset1" unique_id=1108370043]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HopGrid/CrateReset1/InteractionZone" unique_id=202347302]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_vq3nj")
+
+[node name="Prompt" type="PanelContainer" parent="HopGrid/CrateReset1" unique_id=1781830111]
+visible = false
+z_index = 10
+offset_left = -9.0
+offset_top = -34.0
+offset_right = -9.0
+offset_bottom = -34.0
+theme = ExtResource("17_bawsl")
+theme_type_variation = &"Nameplate"
+
+[node name="Label" type="Label" parent="HopGrid/CrateReset1/Prompt" unique_id=1346718694]
+layout_mode = 2
+theme_type_variation = &"NameLabel"
+theme_override_font_sizes/font_size = 8
+text = "!"
+
+[node name="Valve" type="StaticBody2D" parent="." unique_id=705800882 instance=ExtResource("19_pj2uh")]
+position = Vector2(504, 304)
+script = ExtResource("20_vi4ed")
+
+[node name="Look" type="Sprite2D" parent="Valve" unique_id=1764840750]
+position = Vector2(0, -8)
+texture = ExtResource("21_i5wcu")
+
+[node name="Lures" type="Node2D" parent="." unique_id=1972397501]
+z_index = -1
+
+[node name="Lure4_8" type="Sprite2D" parent="Lures" unique_id=960177979]
+position = Vector2(72, 136)
+texture = ExtResource("22_ecei1")
+flip_h = true
+
+[node name="Lure7_14" type="Sprite2D" parent="Lures" unique_id=1404384768]
+position = Vector2(120, 232)
+texture = ExtResource("22_ecei1")
+
+[node name="Lure3_19" type="Sprite2D" parent="Lures" unique_id=1208222358]
+position = Vector2(56, 312)
+texture = ExtResource("22_ecei1")
+flip_h = true
+
+[node name="Lure8_21" type="Sprite2D" parent="Lures" unique_id=1859254225]
+position = Vector2(136, 344)
+texture = ExtResource("22_ecei1")
+
+[node name="Lure23_15" type="Sprite2D" parent="Lures" unique_id=887353843]
+position = Vector2(376, 248)
+texture = ExtResource("22_ecei1")
+flip_h = true
+
+[node name="Lure20_14" type="Sprite2D" parent="Lures" unique_id=118805597]
+position = Vector2(328, 232)
+texture = ExtResource("22_ecei1")
+flip_h = true
+
+[node name="Lure29_21" type="Sprite2D" parent="Lures" unique_id=948795800]
+position = Vector2(472, 344)
+texture = ExtResource("22_ecei1")
+flip_h = true
+
+[node name="Lure34_15" type="Sprite2D" parent="Lures" unique_id=1333014913]
+position = Vector2(552, 248)
+texture = ExtResource("22_ecei1")
+
+[node name="Lure36_11" type="Sprite2D" parent="Lures" unique_id=646748512]
+position = Vector2(584, 184)
+texture = ExtResource("22_ecei1")
+
+[node name="Lure33_19" type="Sprite2D" parent="Lures" unique_id=1917577959]
+position = Vector2(536, 312)
+texture = ExtResource("22_ecei1")
+flip_h = true
+
+[node name="TackleBox" type="Node2D" parent="." unique_id=885941973]
+
+[node name="Box" type="Node2D" parent="TackleBox" unique_id=692232728]
+
+[node name="Box0" type="Sprite2D" parent="TackleBox/Box" unique_id=1083076874]
+position = Vector2(344, 212)
+texture = ExtResource("23_mdstf")
 offset = Vector2(0, -16)
 
-[node name="Box1" type="Sprite2D" parent="TackleBox/Box" unique_id=1981998403]
-position = Vector2(360, 208)
-scale = Vector2(0.7, 0.7)
-texture = SubResource("AtlasTexture_jqcop")
-offset = Vector2(0, -16)
-
-[node name="OilCan" type="Area2D" parent="." unique_id=93401542]
+[node name="OilCan" type="Area2D" parent="." unique_id=120225954]
 position = Vector2(360, 232)
 collision_layer = 0
-script = ExtResource("14_ke0dr")
+script = ExtResource("24_gehnt")
 flag = &"oil_can_found"
 message = "You found the Tin Oil Can!"
 item = &"tin_oil_can"
 quest = &"oil_spring"
 
-[node name="Sprite2D" type="Sprite2D" parent="OilCan" unique_id=1837100902]
-texture = ExtResource("15_sel5m")
+[node name="Sprite2D" type="Sprite2D" parent="OilCan" unique_id=175697221]
+texture = ExtResource("25_4xy0e")
 
-[node name="Sparkle" type="CPUParticles2D" parent="OilCan" unique_id=53489997]
+[node name="Sparkle" type="CPUParticles2D" parent="OilCan" unique_id=1813356116]
 amount = 6
 lifetime = 0.9
 emission_shape = 1
@@ -855,52 +1164,52 @@ gravity = Vector2(0, -12)
 scale_amount_max = 2.0
 color = Color(1, 0.95, 0.5, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="OilCan" unique_id=1494646153]
-shape = SubResource("CircleShape2D_adjhi")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OilCan" unique_id=1340074456]
+shape = SubResource("CircleShape2D_3i5fc")
 
-[node name="BoxTalk" type="Area2D" parent="." unique_id=369050771]
+[node name="BoxTalk" type="Area2D" parent="." unique_id=839304423]
 position = Vector2(112, 208)
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxTalk" unique_id=1375763403]
-shape = SubResource("RectangleShape2D_8n1me")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxTalk" unique_id=911021132]
+shape = SubResource("RectangleShape2D_y7eqs")
 
-[node name="SignOilPit" type="StaticBody2D" parent="." unique_id=705800882 instance=ExtResource("16_rd5k4")]
+[node name="SignOilPit" type="StaticBody2D" parent="." unique_id=361775544 instance=ExtResource("19_pj2uh")]
 position = Vector2(72, 190)
-script = ExtResource("17_e3lie")
-message = SubResource("Resource_ahnvn")
+script = ExtResource("26_jj0pv")
+message = SubResource("Resource_brnns")
 
-[node name="SignDrift" type="StaticBody2D" parent="." unique_id=2120668906 instance=ExtResource("16_rd5k4")]
+[node name="SignDrift" type="StaticBody2D" parent="." unique_id=438359225 instance=ExtResource("19_pj2uh")]
 position = Vector2(568, 206)
-script = ExtResource("17_e3lie")
-message = SubResource("Resource_q1fnt")
+script = ExtResource("26_jj0pv")
+message = SubResource("Resource_cxad8")
 
-[node name="Bush1" type="Area2D" parent="." unique_id=1167336705 instance=ExtResource("19_7of3j")]
+[node name="Bush1" type="Area2D" parent="." unique_id=1167336705 instance=ExtResource("28_86eii")]
 position = Vector2(72, 334)
 collision_layer = 0
-script = ExtResource("20_x3kjf")
-data = ExtResource("21_i3h78")
+script = ExtResource("29_5ycby")
+data = ExtResource("30_2ey6d")
 encounter_id = "oilpit_bush_1"
-group_pool = Array[ExtResource("22_t2bhu")]([ExtResource("21_i3h78"), ExtResource("23_yb2aj"), ExtResource("24_krvdl")])
-look = SubResource("AtlasTexture_e45f8")
+group_pool = Array[ExtResource("31_dma4n")]([ExtResource("30_2ey6d"), ExtResource("32_wfc23"), ExtResource("33_r8nge")])
+look = SubResource("AtlasTexture_ow5av")
 rustle = true
 respawn_seconds = 45.0
 
-[node name="Bush2" type="Area2D" parent="." unique_id=235400273 instance=ExtResource("19_7of3j")]
+[node name="Bush2" type="Area2D" parent="." unique_id=851247536 instance=ExtResource("28_86eii")]
 position = Vector2(568, 158)
 collision_layer = 0
-script = ExtResource("20_x3kjf")
-data = ExtResource("23_yb2aj")
+script = ExtResource("29_5ycby")
+data = ExtResource("32_wfc23")
 encounter_id = "oilpit_bush_2"
-group_pool = Array[ExtResource("22_t2bhu")]([ExtResource("21_i3h78"), ExtResource("23_yb2aj"), ExtResource("24_krvdl")])
-look = SubResource("AtlasTexture_e45f8")
+group_pool = Array[ExtResource("31_dma4n")]([ExtResource("30_2ey6d"), ExtResource("32_wfc23"), ExtResource("33_r8nge")])
+look = SubResource("AtlasTexture_ow5av")
 rustle = true
 respawn_seconds = 45.0
 
-[node name="Music" type="AudioStreamPlayer" parent="." unique_id=858775600]
-stream = ExtResource("26_bawsl")
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1890889489]
+stream = ExtResource("35_ar3am")
 volume_db = -6.0
 autoplay = true
 
-[node name="OilPitScene" type="Node" parent="." unique_id=320072037]
-script = ExtResource("27_8sv1s")
+[node name="OilPitScene" type="Node" parent="." unique_id=161927091]
+script = ExtResource("36_j2uch")

@@ -33,6 +33,9 @@ func _ready() -> void:
 		GameState.flag_set.connect(_on_flag)
 	if not GameState.has_flag(&"oil_box_seen"):
 		(_level.get_node("BoxTalk") as Area2D).body_entered.connect(_on_box_talk)
+	(_level.get_node("Valve") as UsePoint).used.connect(_on_valve)
+	if GameState.has_flag(&"oil_valve_open"):
+		(_level.get_node("Valve/Look") as Node2D).rotation = PI
 	_bubbles()
 
 
@@ -108,6 +111,25 @@ func _after_can() -> void:
 	await _hop.drain(true)
 	GameState.set_flag(&"oil_pit_drained")
 	GameState.unlock(&"cutscene")
+
+
+## Turning the drain valve lowers the oil over the north-east line of lead sinkers.
+func _on_valve() -> void:
+	if GameState.has_flag(&"oil_valve_open"):
+		await _say("", "The valve is open as far as it goes.")
+		return
+	GameState.lock(&"cutscene")
+	var look := _level.get_node("Valve/Look") as Node2D
+	_sound(CREAK_SOUND, 0.0, 0.5)
+	var t := create_tween()
+	t.tween_property(look, "rotation", PI, 0.9).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	_sound(GLUG_SOUND, 2.0, 0.45)
+	_shake(0.6, 2.5)
+	GameState.set_flag(&"oil_valve_open")
+	await get_tree().create_timer(1.2).timeout
+	GameState.unlock(&"cutscene")
+	await _say("", "Glug... The oil drops a little, and a line of lead sinkers rises out of the muck to the north.")
 
 
 func _on_box_talk(body: Node2D) -> void:

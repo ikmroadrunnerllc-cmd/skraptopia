@@ -8,6 +8,7 @@ const TILE := 16.0
 @export var reset_stone: bool = false
 @export var slide: bool = false
 @export var reset_target: NodePath = ^""
+@export var reset_question: String = ""
 
 var start := Vector2.ZERO
 
@@ -42,7 +43,10 @@ func interact(player: Node2D) -> void:
 
 func _ask_reset() -> void:
 	var ask := DialogueData.new()
-	ask.lines.append("Put this urn back where it started?" if reset_target != ^"" else "Put the blocks back where they started?")
+	if reset_question != "":
+		ask.lines.append(reset_question)
+	else:
+		ask.lines.append("Put this urn back where it started?" if reset_target != ^"" else "Put the blocks back where they started?")
 	ask.choices.append("Yes")
 	ask.choices.append("No")
 	if await Dialogue.play(ask) == 0:
