@@ -1,11 +1,12 @@
 extends Node
 
-const THIEF_SHEET: Texture2D = preload("res://assets/characters/ninja_adventure/Character/CamouflageGreen/SpriteSheet.png")
+## The guard sprite with one sleeve torn off, so he looks like a guard but not quite.
+const THIEF_SHEET: Texture2D = preload("res://assets/characters/thief/thief_sheet.png")
 ## His clay model photographed in 6 frames, outlined so it sits in the pixel world; it loops like stop-motion.
 const ZEPHYRION_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/overworld_idle.png")
 const ZEPHYRION_FRAMES := 6
 const BADGE_ICON: Texture2D = preload("res://assets/items/lair/needle_badge.png")
-const THIEF_SPOT :=Vector2(216, 248)
+const THIEF_SPOT := Vector2(216, 248)
 const ZEPHYRION_SPOT := Vector2(280, 248)
 const TRAPDOOR := Vector2(488, 72)
 const BACK_DOOR := Vector2(600, 330)
@@ -70,6 +71,8 @@ func _play() -> void:
 	await _say("", "Zephyrion flips the table! Mugs and plates fly everywhere!")
 	var run := create_tween()
 	run.tween_property(_thief, "position", BACK_DOOR, 0.6)
+	# Face right and cycle the four walk frames (column 3 of the sheet) while running.
+	run.parallel().tween_method(func(step: int) -> void: _thief.frame = (step % 4) * 4 + 3, 0, 8, 0.6)
 	var badge := _drop_badge()
 	for line in ESCAPE:
 		await _say(line[0], line[1])
