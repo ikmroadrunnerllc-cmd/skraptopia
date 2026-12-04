@@ -47,7 +47,13 @@ const KEY_ITEMS := {
 	&"block_c": ["Block C", "A wooden letter block with a parade ribbon tied on.", "res://assets/items/toys/toyset_32.png"],
 	&"new_spring": ["New Spring", "A shiny wind-up spring for Bobber. Fresh from the Clay Bank.", "res://assets/items/creek/new_spring.png"],
 	&"tin_oil_can": ["Tin Oil Can", "Bobber's oil can, from his old tackle box. Good for rusty springs.", "res://assets/items/ninja_adventure/Object/Gourd.png"],
+	&"boss_rush_trophy": ["Boss Rush Trophy", "A gold cup with four little gems. Proof Demari beat all four bosses back to back.", "res://assets/items/boss_rush_trophy.png"],
 }
+## Boss Rush order (the final boss last) and the encounters that unlock it.
+const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crackjack", &"zephyrion"]
+const RUSH_HP := 1.5
+const RUSH_ATTACK := 1.25
+const RUSH_SPEED := 2
 const BOSS_DROPS := {
 	&"iron_jaws": [&"steel_fang", &"block_a"],
 	&"kilnoxx": [&"phoenix_feather", &"block_b"],
@@ -115,6 +121,8 @@ var exp: int = 0
 var level: int = HERO.level
 var defeated_encounters: Dictionary = {}
 var pending_battle: Dictionary = {}
+## While a Boss Rush runs: {"step": fights won so far, "scene", "position"} to come back to. Empty otherwise.
+var rush: Dictionary = {}
 var _locks: Dictionary = {}
 var boss_music_lyrics: bool = false
 var show_party_in_battle: bool = true
@@ -267,6 +275,7 @@ func new_game() -> void:
 	atlas.clear()
 	defeated_encounters.clear()
 	pending_battle = {}
+	rush = {}
 	inventory.clear()
 	key_items.clear()
 	equipped.clear()
@@ -345,6 +354,7 @@ func load_game() -> Dictionary:
 	for id: String in data.defeated:
 		defeated_encounters[id] = 0
 	pending_battle = {}
+	rush = {}
 	equipped = data.get("equipped", {}).duplicate(true)
 	gear_bag = data.get("gear", {}).duplicate()
 	play_time = data.get("play_time", 0.0)
@@ -504,6 +514,10 @@ func mark_defeated(encounter_id: String, enemy_id: StringName) -> void:
 	if encounter_id != "":
 		defeated_encounters[encounter_id] = Time.get_ticks_msec()
 	enemy_defeated.emit(enemy_id)
+
+
+func rush_unlocked() -> bool:
+	return RUSH_BOSSES.all(func(id: StringName) -> bool: return is_defeated("boss_%s" % id))
 
 
 func is_defeated(encounter_id: String) -> bool:
