@@ -12,7 +12,7 @@ const SPEED := 70.0
 const SPACING := 18.0
 const ORDER := ["red", "white", "blue"]
 const FIRST_LINES := [
-	["Asmara", "Those are the parade floats. Red, white and blue, all over the place."],
+	["Demari", "Those are the parade floats. Red, white and blue, all over the place."],
 	["Casimir", "A parade without floats is just people walking."],
 ]
 

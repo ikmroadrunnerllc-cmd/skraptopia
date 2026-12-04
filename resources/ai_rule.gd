@@ -10,6 +10,13 @@ enum Pick { THREAT_TARGET, LOWEST_HP, RANDOM, ALL }
 @export var pick: Pick = Pick.THREAT_TARGET
 @export var effect: StringName = &"na_claw"
 @export var conditions: Array[AICondition] = []
+## Hits in a row (each hit re-picks a random hero when pick is RANDOM).
+@export var hits: int = 1
+## Status put on each hero it hits: burn, def_down, weak, stun.
+@export var status: StringName = &""
+@export var status_turns: int = 2
+## A move on itself instead of an attack: "shield" (Defense up) or "heal" (once per half of its HP).
+@export var self_effect: StringName = &""
 
 
 func passes(ctx: Dictionary) -> bool:

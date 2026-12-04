@@ -29,7 +29,8 @@ const SKILLS: Array[SkillData] = [
 	preload("res://data/skills/steal.tres"),
 	preload("res://data/skills/inspect.tres"),
 ]
-const EXP_TABLE: Array[int] = [0, 0, 20, 50, 100, 170, 260, 380, 530, 720, 950]
+## About 1.6x the old curve, so the party levels up slower.
+const EXP_TABLE: Array[int] = [0, 0, 32, 80, 160, 272, 416, 608, 848, 1152, 1520]
 const MAX_LEVEL := 10
 const ITEMS: Array[ItemData] = [
 	preload("res://data/items/glue_stick.tres"),
@@ -61,14 +62,16 @@ const BOSS_DROPS := {
 }
 const STATS: Array[String] = ["max_hp", "max_mp", "attack", "defense", "speed"]
 const CATALOG: EquipmentCatalog = preload("res://data/equipment/catalog.tres")
+## Gear that is no longer in the game: Asmara's (she stays at the castle) and the Sticky Gloves (no more stealing).
+const RETIRED_GEAR: Array[StringName] = [&"twig_wand", &"crayon_staff", &"star_scepter", &"felt_wizard_head", &"felt_wizard_body", &"felt_wizard_feet", &"sticky_gloves"]
 const FLAG_GEAR := {
 	&"bridge_down": [&"ice_blade", &"fishbowl_diver_head", &"fishbowl_diver_body", &"fishbowl_diver_feet"],
 	&"kiln_cooled": [&"flame_blade", &"kiln_fired_clay_head", &"kiln_fired_clay_body", &"kiln_fired_clay_feet"],
 	&"platform_open": [&"candy_cane_saber", &"parade_captain_head", &"parade_captain_body", &"parade_captain_feet"],
-	&"tavern_open": [&"royal_guard_head", &"royal_guard_body", &"royal_guard_feet"],
+	&"alley_open": [&"royal_guard_head", &"royal_guard_body", &"royal_guard_feet"],
 	&"chest_wing_a": [&"vine_sword", &"bounty_hunter_head", &"bounty_hunter_body", &"bounty_hunter_feet"],
 	&"chest_wing_b": [&"lightning_sword", &"dragon_scale_head", &"dragon_scale_body", &"dragon_scale_feet"],
-	&"chest_wing_c": [&"star_scepter"],
+	&"chest_wing_c": [&"jeweled_sword"],
 	&"skrapbook_recovered": [&"feather_blade"],
 	&"lemonade_done": [&"lemon_slice_sword"],
 	&"creek_chest": [&"bottle_cap_head"],
@@ -336,6 +339,7 @@ func load_game() -> Dictionary:
 	if not data is Dictionary or not data.has("scene"):
 		return {}
 	party.assign(data.party)
+	party.erase(&"asmara")   # older saves: she stays at the castle now
 	exp = data.exp
 	buttons = data.buttons
 	inventory = data.inventory.duplicate()
@@ -548,7 +552,7 @@ func equipment(id: StringName) -> EquipmentData:
 func gear_for_sale() -> Array[EquipmentData]:
 	var out: Array[EquipmentData] = []
 	for e in CATALOG.items:
-		if e.price > 0 and (e.unlock_flag == &"" or has_flag(e.unlock_flag)):
+		if e.price > 0 and e.id not in RETIRED_GEAR and (e.unlock_flag == &"" or has_flag(e.unlock_flag)):
 			out.append(e)
 	return out
 

@@ -1,13 +1,57 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
+[ext_resource type="Script" path="res://resources/ai_rule.gd" id="1_4w5n1"]
 [ext_resource type="SpriteFrames" path="res://assets/characters/bosses/kilnoxx/kilnoxx_frames.tres" id="1_frames"]
+[ext_resource type="Script" path="res://resources/ai_condition.gd" id="2_1mwkq"]
 [ext_resource type="Script" path="res://resources/enemy_data.gd" id="2_script"]
+
+[sub_resource type="Resource" id="Resource_84j2b"]
+script = ExtResource("1_4w5n1")
+move_name = "Ember Peck"
+power = 0.8
+effect = &"sp_explosion"
+status = &"burn"
+status_turns = 3
+
+[sub_resource type="Resource" id="Resource_manmc"]
+script = ExtResource("1_4w5n1")
+move_name = "Feather Storm"
+power = 0.7
+pick = 3
+effect = &"na_cut_x"
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_myxo6"]
+script = ExtResource("1_4w5n1")
+move_name = "Kiln Blast"
+power = 1.6
+weight = 6
+pick = 1
+effect = &"sp_explosion"
+status_turns = 0
+
+[sub_resource type="Resource" id="Resource_0yyvn"]
+script = ExtResource("2_1mwkq")
+value = 75
+
+[sub_resource type="Resource" id="Resource_jdxce"]
+script = ExtResource("2_1mwkq")
+check = 4
+
+[sub_resource type="Resource" id="Resource_jdepg"]
+script = ExtResource("1_4w5n1")
+move_name = "Fired Clay Shell"
+power = 0.0
+priority = 2
+effect = &""
+conditions = Array[ExtResource("2_1mwkq")]([SubResource("Resource_0yyvn"), SubResource("Resource_jdxce")])
+self_effect = &"shield"
 
 [resource]
 script = ExtResource("2_script")
-family = &"boss"
 id = &"kilnoxx"
 display_name = "Kilnoxx"
+family = &"boss"
 frames = ExtResource("1_frames")
 max_hp = 260
 attack = 17
@@ -16,6 +60,7 @@ speed = 8
 exp_reward = 100
 buttons_reward = 80
 can_run = false
+ai_rules = Array[ExtResource("1_4w5n1")]([SubResource("Resource_84j2b"), SubResource("Resource_manmc"), SubResource("Resource_myxo6"), SubResource("Resource_jdepg")])
 description = "The Kiln Phoenix. A patchwork clay dragon that went through the kiln."
 steal_item = &"bandage_tape"
 steal_chance = 0.25

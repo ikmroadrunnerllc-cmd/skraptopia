@@ -63,6 +63,19 @@ func Movement_Process(delta: float) -> void:
 	play_animation(Get_Direction, delta, Last_Direction)
 
 
+## Turn to look at a spot (used in cutscenes when someone talks).
+func face_toward(at: Vector2) -> void:
+	var d := at - global_position
+	if d.length() < 1.0:
+		return
+	Last_Direction = d
+	Idle_Timer = 0.0
+	if Special_Animation:
+		_stop_idle()
+	Special_Animation = false
+	play_animation(Vector2.ZERO, 0.0, Last_Direction)
+
+
 func play_animation(dir: Vector2, delta: float, last_dir: Vector2) -> void:
 	if dir != Vector2.ZERO:
 		Idle_Timer = 0.0

@@ -462,7 +462,12 @@ func _quest_text() -> String:
 			status = "Return to the quest giver"
 		elif state == QuestManager.State.COMPLETED:
 			status = "Complete"
+			if q.id == &"three_blocks" and not GameState.has_flag(&"alley_open"):
+				status += "\nNext: open the back alley in Block Town."
 		out += "%s\n%s\n%s\n\n" % [q.title, q.description, status]
+	var step := SceneManager.lair_step()
+	if step != "":
+		out += "Zephyrion's Lair\n%s\n\n" % step
 	return out.strip_edges()
 
 
@@ -489,9 +494,9 @@ func _show_notebook() -> void:
 
 func _page_text(entry: Dictionary) -> String:
 	var e: EnemyData = entry.data
-	var full: bool = entry.inspected
+	var full: bool = entry.defeated > 0
 	var lines: Array[String] = [e.display_name, e.description, "", "Defeated: %d" % entry.defeated]
-	lines.append("HP %d  ATK %d  DEF %d  SPD %d" % [e.max_hp, e.attack, e.defense, e.speed] if full else "Stats: ???  (use Inspect)")
+	lines.append("HP %d  ATK %d  DEF %d  SPD %d" % [e.max_hp, e.attack, e.defense, e.speed] if full else "Stats: ???  (beat one to learn more)")
 	var drops: Array[String] = []
 	for id: StringName in e.drops:
 		if full or id in entry.drops:
@@ -499,8 +504,6 @@ func _page_text(entry: Dictionary) -> String:
 		else:
 			drops.append("???")
 	lines.append("Drops: %s" % (", ".join(PackedStringArray(drops)) if not drops.is_empty() else "nothing"))
-	var steal := GameState.item(e.steal_item)
-	lines.append("Steal: %s" % ((steal.display_name if steal else "nothing") if full or entry.steal else "???"))
 	return "\n".join(PackedStringArray(lines))
 
 

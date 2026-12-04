@@ -23,6 +23,7 @@
 [ext_resource type="PackedScene" path="res://npcs/shrine.tscn" id="21_xrmwe"]
 [ext_resource type="Script" path="res://npcs/shrine.gd" id="22_ooidy"]
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/area_playroom_woods.ogg" id="23_dbof4"]
+[ext_resource type="Texture2D" path="res://assets/items/entrances/fishbowl_gate.png" id="ent_bowl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yfe13"]
 size = Vector2(304, 16)
@@ -721,3 +722,22 @@ script = ExtResource("22_ooidy")
 stream = ExtResource("23_dbof4")
 volume_db = -6.0
 autoplay = true
+
+[node name="FishbowlGate" type="Sprite2D" parent="FishbowlEntrance"]
+texture_filter = 1
+position = Vector2(536, 208)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("ent_bowl")
+
+[node name="Bubbles" type="CPUParticles2D" parent="FishbowlEntrance"]
+position = Vector2(536, 194)
+amount = 8
+lifetime = 1.4
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 5.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.7, 0.9, 1, 0.8)

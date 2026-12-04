@@ -9,7 +9,7 @@ const TOOT_SOUND := preload("res://assets/audio/game/sfx/ui/confirm.wav")
 const SPEED := 70.0
 const FIRST_LINES := [
 	["Casimir", "A whole yard of tracks. I sense a puzzle."],
-	["Asmara", "That's the Conductor's whistle! It's stuck on the little engine's smokestack."],
+	["Demari", "That's the Conductor's whistle! It's stuck on the little engine's smokestack."],
 ]
 
 var ways := {"S1": 0, "S2": 0, "S3": 0}
