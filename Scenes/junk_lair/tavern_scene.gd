@@ -56,7 +56,8 @@ func _ready() -> void:
 	_zephyrion.texture = ZEPHYRION_LOOK
 	_zephyrion.hframes = ZEPHYRION_FRAMES
 	_zephyrion.offset.y = -ZEPHYRION_LOOK.get_height() * 0.5
-	var loop := create_tween().set_loops()
+	# Bound to Zephyrion so the endless loop stops when he drops through the trapdoor.
+	var loop := create_tween().bind_node(_zephyrion).set_loops()
 	loop.tween_property(_zephyrion, "frame", ZEPHYRION_FRAMES - 1, ZEPHYRION_FRAMES / 6.0).from(0)
 	_zephyrion.position = ZEPHYRION_SPOT
 	for actor: Sprite2D in [_thief, _zephyrion]:
