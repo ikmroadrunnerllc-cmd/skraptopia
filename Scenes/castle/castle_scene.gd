@@ -134,6 +134,11 @@ func _knight() -> void:
 		await _say(line[0], line[1])
 	GameState.set_flag(&"knighted")
 	GameState.unlock(&"cutscene")
+	# Save here so Continue after the ending lands in the castle with every boss beaten.
+	var player := get_tree().get_first_node_in_group("player") as Node2D
+	if player:
+		GameState.restore_party()
+		GameState.save_game(get_tree().current_scene.scene_file_path, player.global_position)
 	SceneManager.change_to(ENDING)
 
 
