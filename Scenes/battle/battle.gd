@@ -1183,7 +1183,7 @@ func _boss_guard(i: int, dmg: int) -> int:
 ## The enemy at its fight level: never below its area level, at most 2 above the party (bosses 2 above).
 func _scaled(e: EnemyData) -> EnemyData:
 	var base: int = BASE_LEVEL.get(e.id, 0)
-	if base <= 0:
+	if base <= 0 or GameState.presenting():
 		return e
 	var party := GameState.level
 	var level := maxi(base, party + (1 if _strong_gear() else 0))

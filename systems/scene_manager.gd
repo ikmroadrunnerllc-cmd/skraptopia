@@ -261,6 +261,12 @@ const ALL_BLOCKS_TALK := [
 	["Demari", "The back alley in Block Town. Let's go!"],
 ]
 
+## Presentation run: the other two bosses give up their blocks once Iron Jaws falls.
+const PRESENTATION_BLOCKS_TALK := [
+	["Casimir", "Look who dropped these by the water! The other two blocks!"],
+	["Casimir", "Kilnoxx and Captain CrackJack must have heard Iron Jaws lost. They ran off without them!"],
+]
+
 
 func return_from_battle() -> void:
 	var b := GameState.pending_battle
@@ -276,7 +282,8 @@ func _all_blocks_talk() -> void:
 		await get_tree().process_frame
 	GameState.set_flag(&"alley_told")
 	GameState.lock(&"cutscene")
-	for line: Array in ALL_BLOCKS_TALK:
+	var talk: Array = (PRESENTATION_BLOCKS_TALK if GameState.presenting() else []) + ALL_BLOCKS_TALK
+	for line: Array in talk:
 		var d := DialogueData.new()
 		d.speaker = line[0]
 		d.lines.append(line[1])

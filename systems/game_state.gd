@@ -55,6 +55,15 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
+## Presentation run (about 10 minutes): one boss area stands in for all three, one ice wing for all three.
+## When the first flag is set, the listed flags follow. Block flags come with their key items.
+const PRESENTATION_SKIPS := {
+	&"block_a": [&"block_b", &"block_c"],
+	&"wing_a_done": [&"socket_b", &"socket_c", &"wing_b_done", &"wing_c_done"],
+}
+const PRESENTATION_START_LEVEL := 5
+## The party's level once the skipped bosses count as beaten.
+const PRESENTATION_SKIP_LEVEL := 8
 const BOSS_DROPS := {
 	&"iron_jaws": [&"steel_fang", &"block_a"],
 	&"kilnoxx": [&"phoenix_feather", &"block_b"],
@@ -299,6 +308,8 @@ func has_save() -> bool:
 
 
 func save_game(scene_path: String, at: Vector2) -> bool:
+	if presenting():
+		return true   # a presentation run never overwrites the real save
 	var book := {}
 	for id: StringName in atlas:
 		var e: Dictionary = atlas[id].duplicate()
@@ -376,6 +387,7 @@ func set_flag(id: StringName) -> void:
 		return
 	flags[id] = true
 	flag_set.emit(id)
+	_presentation_skip(id)
 	if FLAG_GEAR.has(id):
 		var names: Array[String] = []
 		for g: StringName in FLAG_GEAR[id]:
@@ -389,6 +401,31 @@ func set_flag(id: StringName) -> void:
 
 func has_flag(id: StringName) -> bool:
 	return flags.has(id)
+
+
+## A fresh game cut down for showing Level 1 in about 10 minutes.
+func new_presentation() -> void:
+	new_game()
+	set_flag(&"presentation")
+	set_level(PRESENTATION_START_LEVEL)
+	restore_party()
+
+
+func presenting() -> bool:
+	return flags.has(&"presentation")
+
+
+func _presentation_skip(id: StringName) -> void:
+	if not presenting() or not PRESENTATION_SKIPS.has(id):
+		return
+	for next: StringName in PRESENTATION_SKIPS[id]:
+		if KEY_ITEMS.has(next):
+			give_key_item(next)
+		else:
+			set_flag(next)
+	if id == &"block_a":
+		set_level(maxi(level, PRESENTATION_SKIP_LEVEL))
+		restore_party()
 
 
 func join_party(id: StringName) -> void:
