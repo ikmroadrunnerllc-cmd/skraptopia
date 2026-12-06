@@ -29,7 +29,7 @@ const CREDITS: Array[String] = [
 	"Co-Scenario Writer, Character Writer",
 	"",
 	"BOSS SONGS",
-	"Written by the team, made with Suno",
+	"Written and produced by the team",
 	"",
 	"ART",
 	"Ninja Adventure by Pixel-boy & AAA (CC0)",

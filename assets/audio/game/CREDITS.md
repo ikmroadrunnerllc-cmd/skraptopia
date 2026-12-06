@@ -4,7 +4,7 @@ Only the sounds and music the game uses. The full packs stay outside the project
 
 | Folder | Source | License |
 |---|---|---|
-| `music/boss_zephyrion.mp3` | Made by the team with Suno ("Zephyrion - Clay Doesn't Pay") | Free plan: non-commercial only |
+| `music/boss_zephyrion.mp3` | Made by the team ("Zephyrion - Clay Doesn't Pay") | Custom track |
 | `music/*.ogg` | Ninja Adventure by Pixel-boy & AAA | CC0 |
 | `sfx/world/splash.wav` (Elemental Water2) | Ninja Adventure by Pixel-boy & AAA | CC0 |
 | `sfx/battle/enemy_hit, patch_up, enemy_defeated, battle_start, run_away, poison, sleep, debuff, def_buff`, `sfx/ui/*` (except buttons_coin), `sfx/world/*` | RPG Essentials SFX by Leohpaz | Free, see the itch.io page |
