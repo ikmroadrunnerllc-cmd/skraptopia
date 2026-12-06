@@ -12,6 +12,7 @@ const SILENT_SPEAKERS := ["", "Sign"]
 const PORTRAITS := {
 	"Asmara": "res://assets/characters/portraits/asmara.png",
 	"Princess Asmara": "res://assets/characters/portraits/asmara.png",
+	"Demari": "res://assets/characters/portraits/demari.png",
 }
 const PORTRAIT_WIDTH := 92.0
 const BOX_LEFT := 12.0

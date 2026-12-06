@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/tavern_tension.ogg-6db61b6ed2d1910021c26cc119
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

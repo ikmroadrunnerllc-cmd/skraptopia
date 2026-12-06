@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/area_block_town.ogg-1fedcbc77c681ebd0a57ab269
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

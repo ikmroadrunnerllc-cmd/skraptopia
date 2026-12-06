@@ -454,11 +454,6 @@ position = Vector2(248, 152)
 scale = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_lp23i")
 
-[node name="Rock3" type="Sprite2D" parent="Rocks" unique_id=645925336]
-position = Vector2(312, 136)
-scale = Vector2(0.5, 0.5)
-texture = SubResource("AtlasTexture_lp23i")
-
 [node name="Rock4" type="Sprite2D" parent="Rocks" unique_id=643730534]
 position = Vector2(328, 168)
 scale = Vector2(0.5, 0.5)
@@ -904,10 +899,6 @@ shape = SubResource("RectangleShape2D_k8aeh")
 [node name="Wall27" type="CollisionShape2D" parent="Walls" unique_id=1957415542]
 position = Vector2(216, 136)
 shape = SubResource("RectangleShape2D_w8d7n")
-
-[node name="Wall28" type="CollisionShape2D" parent="Walls" unique_id=446235075]
-position = Vector2(312, 136)
-shape = SubResource("RectangleShape2D_63hxf")
 
 [node name="Wall29" type="CollisionShape2D" parent="Walls" unique_id=591942024]
 position = Vector2(408, 136)

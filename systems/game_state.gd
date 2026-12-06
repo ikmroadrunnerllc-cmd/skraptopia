@@ -55,11 +55,10 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
-## Presentation run (about 10 minutes): one boss area stands in for all three, one ice wing for all three.
+## Presentation run (about 10 minutes): one boss area stands in for all three.
 ## When the first flag is set, the listed flags follow. Block flags come with their key items.
 const PRESENTATION_SKIPS := {
 	&"block_a": [&"block_b", &"block_c"],
-	&"wing_a_done": [&"socket_b", &"socket_c", &"wing_b_done", &"wing_c_done"],
 }
 const PRESENTATION_START_LEVEL := 5
 ## The party's level once the skipped bosses count as beaten.
