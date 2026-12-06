@@ -8,6 +8,13 @@ const VOICE_DIR := "res://assets/audio/game/sfx/voices/"
 const VOWELS := "aeiou"
 const DEEP_VOICES := ["Casimir", "Royal Guard", "Battalion Guard", "Zephyrion", "Clay Sludge", "Village Elder", "???", "Captain CrackJack", "Pip", "The Conductor", "Nutcracker Cadet"]
 const SILENT_SPEAKERS := ["", "Sign"]
+## Painted portraits shown at the left of the talk box while that character speaks.
+const PORTRAITS := {
+	"Asmara": "res://assets/characters/portraits/asmara.png",
+	"Princess Asmara": "res://assets/characters/portraits/asmara.png",
+}
+const PORTRAIT_WIDTH := 92.0
+const BOX_LEFT := 12.0
 
 @onready var _root: Control = %DialogueRoot
 @onready var _nameplate: PanelContainer = %Nameplate
@@ -26,6 +33,8 @@ var _voice_set: String = ""
 var _voice_pitch: float = 1.0
 var _voiced_chars: int = 0
 var voice_count: int = 0
+var _portrait_frame: PanelContainer
+var _portrait: TextureRect
 
 
 func _ready() -> void:
@@ -38,6 +47,37 @@ func _ready() -> void:
 	_root.hide()
 	_choice_panel.hide()
 	_choices.chosen.connect(func(i: int) -> void: _step.emit(i))
+	_make_portrait()
+
+
+## A framed picture the same height as the talk box, at its left edge.
+func _make_portrait() -> void:
+	var box := _root.get_node("Box") as Control
+	_portrait_frame = PanelContainer.new()
+	_portrait_frame.name = "PortraitFrame"
+	_portrait_frame.anchor_top = 1.0
+	_portrait_frame.anchor_bottom = 1.0
+	_portrait_frame.offset_left = BOX_LEFT
+	_portrait_frame.offset_right = BOX_LEFT + PORTRAIT_WIDTH
+	_portrait_frame.offset_top = box.offset_top
+	_portrait_frame.offset_bottom = box.offset_bottom
+	_portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_portrait_frame)
+	_portrait = TextureRect.new()
+	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	_portrait_frame.add_child(_portrait)
+	_portrait_frame.hide()
+
+
+func _show_portrait(speaker: String) -> void:
+	var path: String = PORTRAITS.get(speaker, "")
+	var box := _root.get_node("Box") as Control
+	_portrait_frame.visible = path != ""
+	if path != "":
+		_portrait.texture = load(path)
+	box.offset_left = BOX_LEFT + (PORTRAIT_WIDTH + 4.0 if path != "" else 0.0)
 
 
 func is_active() -> bool:
@@ -86,6 +126,7 @@ func play(data: DialogueData, default_speaker: String = "") -> int:
 	_face_speaker(speaker)
 	_name.text = speaker
 	_nameplate.visible = speaker != ""
+	_show_portrait(speaker)
 	_set_voice(speaker)
 	_root.show()
 	var result := -1
