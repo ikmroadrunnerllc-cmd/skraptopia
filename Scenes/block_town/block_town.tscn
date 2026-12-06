@@ -812,7 +812,7 @@ radius = 18.0
 radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m0vom"]
-size = Vector2(24, 54)
+size = Vector2(80, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xa5as"]
 atlas = ExtResource("33_83qml")
@@ -2041,15 +2041,15 @@ flags = Array[StringName]([&"alley_open"])
 show_when_set = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AlleyGate" unique_id=774365593]
-position = Vector2(124, 123)
+position = Vector2(72, 126)
 shape = SubResource("RectangleShape2D_m0vom")
 
 [node name="Bars" type="Sprite2D" parent="AlleyGate" unique_id=1487431154]
 texture_repeat = 2
-position = Vector2(124, 123)
+position = Vector2(72, 126)
 texture = ExtResource("lair_gate_bars")
 region_enabled = true
-region_rect = Rect2(0, 0, 32, 48)
+region_rect = Rect2(0, 0, 80, 32)
 
 [node name="BlockPuzzle" type="Node2D" parent="." unique_id=1404168735]
 y_sort_enabled = true
