@@ -56,12 +56,12 @@ const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
 ## Presentation run: the woods tutorial, the castle theft, then one puzzle and the boss in each area
-## (creek bridge > Iron Jaws, Kiln Yard vents > Kilnoxx, parade floats > CrackJack), then the tavern,
+## (creek bridge > Iron Jaws, Kiln Yard vents > Kilnoxx, parade floats > CrackJack), then the Block Town alley puzzle, the tavern,
 ## the lair (blocks in the wall, all three ice wings) and Zephyrion.
 const PRESENTATION_START := "res://Scenes/castle/throne_room.tscn"
 const PRESENTATION_START_SPAWN := "FromTown"
-const PRESENTATION_SCENE := "res://Scenes/junk_lair/tavern.tscn"
-const PRESENTATION_SPAWN := "FromTown"
+const PRESENTATION_SCENE := "res://Scenes/block_town/block_town.tscn"
+const PRESENTATION_SPAWN := "FromRoadCarpet"
 const PRESENTATION_LEVEL := 8
 const PRESENTATION_FLAGS: Array[StringName] = [
 	&"alley_told",

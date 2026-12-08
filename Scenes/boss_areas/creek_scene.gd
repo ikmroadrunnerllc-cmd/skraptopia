@@ -28,6 +28,11 @@ var _time := 0.0
 
 func _ready() -> void:
 	_bobber = get_parent().get_node_or_null("Bobber")
+	if _bobber and not GameState.has_flag(&"bridge_down"):
+		var pointer := Pickup.AddPointer(_bobber, 30.0)
+		GameState.flag_set.connect(func(id: StringName) -> void:
+			if id == &"bridge_down" and is_instance_valid(pointer):
+				pointer.queue_free())
 	_fin = get_parent().get_node_or_null("Fin")
 	var level := get_parent()
 	for group in ["Ripples", "Fish"]:

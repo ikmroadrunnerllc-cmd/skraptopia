@@ -24,6 +24,12 @@ func _ready() -> void:
 	GameState.flag_set.connect(_on_flag)
 	QuestManager.quest_started.connect(_on_quest_started)
 	_sync(false)
+	var pip := _level.get_node_or_null("Pip") as Node2D
+	if pip and not GameState.has_flag(&"kiln_cooled"):
+		var pointer := Pickup.AddPointer(pip, 30.0)
+		GameState.flag_set.connect(func(id: StringName) -> void:
+			if id == &"kiln_cooled" and is_instance_valid(pointer):
+				pointer.queue_free())
 	var talk := _level.get_node_or_null("PipTalk") as Area2D
 	if talk and not GameState.has_flag(&"pip_yard_seen"):
 		talk.body_entered.connect(_on_pip_talk)

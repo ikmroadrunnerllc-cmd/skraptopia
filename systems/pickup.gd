@@ -25,7 +25,13 @@ func _ready() -> void:
 
 
 func _add_pointer() -> void:
+	AddPointer(self, 0.0)
+
+
+## A yellow arrow bouncing above `target`, `height` pixels above its origin. Free it to remove it.
+static func AddPointer(target: Node2D, height: float) -> Node2D:
 	var arrow := Polygon2D.new()
+	arrow.name = "Pointer"
 	arrow.polygon = PackedVector2Array([Vector2(-6, -8), Vector2(6, -8), Vector2(0, 0)])
 	arrow.color = Color(1.0, 0.85, 0.2)
 	var outline := Line2D.new()
@@ -33,13 +39,13 @@ func _add_pointer() -> void:
 	outline.width = 1.5
 	outline.default_color = Color(0.15, 0.08, 0.05)
 	arrow.add_child(outline)
-	arrow.position = Vector2(0, -2)
+	arrow.position = Vector2(0, -2 - height)
 	arrow.z_index = 5
-	add_child(arrow)
-	var bob := create_tween().set_loops()
-	bob.tween_property(arrow, "position:y", -8.0, 0.45).set_trans(Tween.TRANS_SINE)
-	bob.tween_property(arrow, "position:y", -2.0, 0.45).set_trans(Tween.TRANS_SINE)
-
+	target.add_child(arrow)
+	var bob := arrow.create_tween().set_loops()
+	bob.tween_property(arrow, "position:y", -8.0 - height, 0.45).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(arrow, "position:y", -2.0 - height, 0.45).set_trans(Tween.TRANS_SINE)
+	return arrow
 
 func _on_quest_started(q: QuestData) -> void:
 	if q.id != quest:

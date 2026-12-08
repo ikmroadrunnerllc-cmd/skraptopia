@@ -281,7 +281,6 @@ func present_next() -> void:
 		if not GameState.is_defeated(stop[0]):
 			change_to(stop[1], "Arrive")
 			return
-	GameState.set_flag(&"alley_open")
 	change_to(GameState.PRESENTATION_SCENE, GameState.PRESENTATION_SPAWN)
 
 func return_from_battle() -> void:
