@@ -56,6 +56,6 @@ func _face(d: Vector2) -> void:
 	if d.length() < 0.1:
 		return
 	if absf(d.x) > absf(d.y):
-		_dir = 3 if d.x > 0 else 2
+		_dir = 2 if d.x > 0 else 3
 	else:
 		_dir = 0 if d.y > 0 else 1
