@@ -15,6 +15,17 @@ const FALLBACK_ENEMY: EnemyData = preload("res://data/enemies/slime.tres")
 const PALETTE: Shader = preload("res://resources/shaders/palette_shift.gdshader")
 const FX_PATH := "res://assets/effects/battle/%s.tres"
 const BACKDROP_PATH := "res://assets/backgrounds/battle_%s.png"
+## Backdrop colour per area, matched against the map's file path.
+const AREA_TINT := {
+	"clay_bank": Color(0.8, 0.95, 1.0),
+	"oil_pit": Color(0.8, 0.85, 0.9),
+	"sunken_cove": Color(0.7, 0.9, 1.0),
+	"kiln": Color(1.0, 0.75, 0.55),
+	"switch_yard": Color(0.85, 0.8, 0.9),
+	"parade": Color(0.8, 0.75, 0.9),
+	"block_town": Color(1.0, 0.95, 0.85),
+	"junk_lair": Color(0.6, 0.5, 0.75),
+}
 const BATTLE_MUSIC := "res://assets/audio/game/music/battle_oh_dear.mp3"
 const BOSS_MUSIC := {
 	&"zephyrion": "res://assets/audio/game/music/boss_zephyrion.mp3",
@@ -242,6 +253,11 @@ func _setup_view() -> void:
 	var bd := BACKDROP_PATH % GameState.pending_battle.get("backdrop", "woods")
 	if ResourceLoader.exists(bd):
 		_backdrop.texture = load(bd)
+	var mapPath: String = GameState.pending_battle.get("return_scene", "")
+	for key: String in AREA_TINT:
+		if key in mapPath:
+			_backdrop.modulate = AREA_TINT[key]
+			break
 	var list: Array = GameState.pending_battle.get("enemies", [FALLBACK_ENEMY])
 	_front = not list.any(func(e: EnemyData) -> bool: return BOSS_RAGE.has(e.id) and e.id != &"zephyrion")
 	for id: StringName in _sprites:
