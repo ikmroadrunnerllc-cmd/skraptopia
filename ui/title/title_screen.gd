@@ -50,6 +50,14 @@ func _ready() -> void:
 	name_label.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.1))
 	name_label.add_theme_constant_override("outline_size", 8)
 	_title.add_child(name_label)
+	var edition := Label.new()
+	edition.text = "Definitive Edition"
+	edition.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	edition.add_theme_font_size_override("font_size", 20)
+	edition.add_theme_color_override("font_color", Color(0.95, 0.76, 0.31))
+	edition.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.1))
+	edition.add_theme_constant_override("outline_size", 6)
+	_title.add_child(edition)
 	var sub := Label.new()
 	sub.text = "Level 1: Toy Box Kingdom"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -62,7 +70,7 @@ func _ready() -> void:
 	_menu = ChoiceList.new()
 	_menu.vertical = true
 	center.add_child(_menu)
-	_choices = ["New Game", "Presentation"]
+	_choices = ["New Game"]
 	if GameState.has_save():
 		_choices.push_front("Continue")
 	_menu.set_choices(_choices)
@@ -94,10 +102,7 @@ func _on_chosen(index: int) -> void:
 		if not spot.is_empty():
 			SceneManager.change_to(spot.scene, "", spot.position)
 			return
-	if _choices[index] == "Presentation":
-		GameState.new_presentation()
-	else:
-		GameState.new_game()
+	GameState.new_game()
 	_title.hide()
 	if _art:
 		create_tween().tween_property(_art, "modulate:a", 0.0, 0.5)
