@@ -42,6 +42,9 @@ func _ready() -> void:
 func _on_body_entered(body: Node) -> void:
 	if played or not body.is_in_group("player") or SceneManager.busy:
 		return
+	if not GameState.has_flag(&"notebook"):
+		_turn_back(body as Node2D)
+		return
 	played = true
 	GameState.lock(&"cutscene")
 	for line in INTRO:
@@ -53,6 +56,14 @@ func _on_body_entered(body: Node) -> void:
 	var sludge := get_node_or_null(sludge_path)
 	var data: EnemyData = sludge.get("data") if sludge else load("res://data/enemies/clay_sludge.tres")
 	SceneManager.start_battle(data, ENCOUNTER, "woods", false)
+
+
+## The fight waits until Demari has picked up the paper by the start.
+func _turn_back(player: Node2D) -> void:
+	GameState.lock(&"cutscene")
+	player.global_position = global_position + Vector2(0, 18)
+	await _say("Demari", "Wait... there's a paper on the ground back there. I should pick it up first.")
+	GameState.unlock(&"cutscene")
 
 
 func _thanks() -> void:

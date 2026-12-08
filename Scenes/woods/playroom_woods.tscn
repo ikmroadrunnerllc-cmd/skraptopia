@@ -710,6 +710,7 @@ script = ExtResource("19_owfyl")
 flag = &"notebook"
 message = "You found a plain notebook!"
 pages = Array[Texture2D]([ExtResource("paper_controls"), ExtResource("paper_battle")])
+pointer = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Notebook" unique_id=246576635]
 rotation = 0.3
