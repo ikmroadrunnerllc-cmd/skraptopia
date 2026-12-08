@@ -20,6 +20,16 @@ var ink_time: float = 0.0
 var time_left: float = 0.0
 var golden: bool = false
 var _skills: Array[SkillData] = []
+## A few words under each shape guide saying what the drawing does.
+const HINTS := {
+	&"scribble_strike": "Hit hard",
+	&"patch_up": "Heal ally",
+	&"ink_splash": "Poison",
+	&"lullaby_doodle": "Sleep",
+	&"group_patch": "Heal all",
+	&"eraser_blast": "Hit all",
+}
+const KIND_HINTS := {"damage": "Attack", "heal": "Heal", "shield": "Shield", "buff": "Boost", "charge": "Charge", "status": "Status", "steal": "Steal", "inspect": "Inspect"}
 var _shapes: Dictionary = {}
 var _guides: Array[Control] = []
 var _strokes: Array[PackedVector2Array] = []
@@ -46,8 +56,8 @@ func setup(skills: Array[SkillData], mp: int, discount := 0) -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.position = Vector2(PAGE.position.x, PAGE.end.y - GUIDE.y - 22)
-	row.size = Vector2(PAGE.size.x, GUIDE.y + 18)
+	row.position = Vector2(PAGE.position.x, PAGE.end.y - GUIDE.y - 31)
+	row.size = Vector2(PAGE.size.x, GUIDE.y + 27)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(row)
 	for s in skills:
@@ -65,6 +75,12 @@ func setup(skills: Array[SkillData], mp: int, discount := 0) -> void:
 		name_label.add_theme_font_size_override("font_size", 8)
 		name_label.add_theme_color_override("font_color", INK)
 		box.add_child(name_label)
+		var hint := Label.new()
+		hint.text = HINTS.get(s.id, KIND_HINTS.get(s.kind, ""))
+		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hint.add_theme_font_size_override("font_size", 8)
+		hint.add_theme_color_override("font_color", Color(INK, 0.7))
+		box.add_child(hint)
 		row.add_child(box)
 		_guides.append(box)
 	set_mp(mp)
