@@ -4,6 +4,8 @@ const HISS_SOUND := preload("res://assets/audio/game/sfx/battle/poison.wav")
 const BURN_SOUND := preload("res://assets/audio/ninja_adventure/Sounds/Elemental/Fire2.wav")
 const SMOKE := preload("res://assets/effects/ninja_adventure/Particle/Fire.png")
 const NEST_COUNT := 5
+## Presentation run: only this many sludges are left to beat; the rest count as already cleared.
+const PRESENTATION_NESTS := 2
 const PIP_LINES := [
 	["Pip", "Whoa there! That fire wall's way too hot to cross."],
 	["Pip", "The Magma Sludges by the wall vents keep feeding it. Knock out 5 of them and it'll die down!"],
@@ -63,6 +65,8 @@ func _on_flag(id: StringName) -> void:
 
 func _on_quest_started(quest: QuestData) -> void:
 	if quest.id == &"cool_kiln":
+		if GameState.presenting():
+			QuestManager._progress[&"cool_kiln"] = NEST_COUNT - PRESENTATION_NESTS
 		_show_nests(true)
 
 
