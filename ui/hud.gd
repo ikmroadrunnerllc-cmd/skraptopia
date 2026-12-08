@@ -19,6 +19,8 @@ func _ready() -> void:
 
 
 func notify(text: String) -> void:
+	if GameState.quiet_setup:
+		return   # no pop-ups while a game is being set up behind the title screen
 	_queue.append(text)
 	if not _showing:
 		_show_next()

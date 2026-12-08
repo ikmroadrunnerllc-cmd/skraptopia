@@ -16,7 +16,7 @@
 [ext_resource type="PackedScene" path="res://npcs/signpost.tscn" id="14_atco5"]
 [ext_resource type="Script" path="res://npcs/signpost.gd" id="15_svo47"]
 [ext_resource type="Script" path="res://resources/dialogue_data.gd" id="16_nb36b"]
-[ext_resource type="Texture2D" path="res://assets/characters/ninja_adventure/Character/Knight/SpriteSheet.png" id="17_x5yqw"]
+[ext_resource type="Texture2D" path="res://assets/characters/party/casimir/casimir.png" id="17_x5yqw"]
 [ext_resource type="Script" path="res://Scenes/woods/tutorial_scene.gd" id="18_h46bu"]
 [ext_resource type="Script" path="res://systems/pickup.gd" id="19_owfyl"]
 [ext_resource type="Texture2D" path="res://assets/items/toys/toyset_32.png" id="20_f6dwm"]
@@ -685,9 +685,11 @@ message = SubResource("Resource_3febv")
 [node name="CasimirActor" type="Sprite2D" parent="." unique_id=192780929]
 position = Vector2(348, 334)
 texture = ExtResource("17_x5yqw")
-offset = Vector2(0, -8)
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+offset = Vector2(0, -20)
 hframes = 4
-vframes = 7
+vframes = 4
 
 [node name="TutorialScene" type="Area2D" parent="." unique_id=1045018741]
 position = Vector2(328, 376)

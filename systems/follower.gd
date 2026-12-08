@@ -1,7 +1,7 @@
 class_name Follower
 extends Node2D
 
-const SHEET := "res://assets/characters/ninja_adventure/Character/Knight/SpriteSheet.png"
+const SHEET := "res://assets/characters/party/casimir/casimir.png"
 const GAP := 18.0
 
 var target: Node2D
@@ -16,8 +16,10 @@ func _ready() -> void:
 	_sprite = Sprite2D.new()
 	_sprite.texture = load(SHEET)
 	_sprite.hframes = 4
-	_sprite.vframes = 7
-	_sprite.position = Vector2(0, -8)
+	_sprite.vframes = 4
+	_sprite.position = Vector2(0, -10)
+	_sprite.scale = Vector2(0.5, 0.5)
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
 	if target:
 		global_position = target.global_position + Vector2(0, -2)
@@ -42,12 +44,12 @@ func _physics_process(delta: float) -> void:
 		_step += delta * 8.0
 	else:
 		_step = 0.0
-	_sprite.frame = _dir + 4 * (int(_step) % 4)
+	_sprite.frame = _dir * 4 + int(_step) % 4
 
 
 func face_toward(at: Vector2) -> void:
 	_face(at - global_position)
-	_sprite.frame = _dir
+	_sprite.frame = _dir * 4
 
 
 func _face(d: Vector2) -> void:

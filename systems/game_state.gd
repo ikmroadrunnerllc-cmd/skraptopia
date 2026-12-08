@@ -55,14 +55,20 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
-## Presentation run (about 10 minutes): one boss area stands in for all three.
-## When the first flag is set, the listed flags follow. Block flags come with their key items.
-const PRESENTATION_SKIPS := {
-	&"block_a": [&"block_b", &"block_c"],
-}
-const PRESENTATION_START_LEVEL := 5
-## The party's level once the skipped bosses count as beaten.
-const PRESENTATION_SKIP_LEVEL := 8
+## Presentation run: starts in Block Town with the three area bosses already beaten,
+## so the run is the back alley, the tavern, the lair and Zephyrion.
+const PRESENTATION_SCENE := "res://Scenes/block_town/block_town.tscn"
+const PRESENTATION_SPAWN := "FromRoadCarpet"
+const PRESENTATION_LEVEL := 8
+const PRESENTATION_FLAGS: Array[StringName] = [
+	&"casimir_joined", &"quest_skrapbook", &"bosses_revealed", &"alley_told",
+	&"creek_intro", &"cove_intro", &"creek_done", &"bank_dammed", &"clay_boat_docked", &"clay_chain_seen", &"clay_dam_seen",
+	&"oil_box_seen", &"oil_pit_drained", &"oil_valve_open", &"spring_found", &"oil_can_found",
+	&"kiln_maze_seen", &"kiln_gate_1", &"kiln_gate_2", &"kiln_maze_open", &"pip_yard_seen", &"yard_burned_seen",
+	&"yard_crates_down", &"yard_toot", &"heart_intro", &"kiln_done",
+	&"parade_line_seen", &"parade_started", &"switch_yard_seen", &"whistle_found",
+]
+const PRESENTATION_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crackjack"]
 const BOSS_DROPS := {
 	&"iron_jaws": [&"steel_fang", &"block_a"],
 	&"kilnoxx": [&"phoenix_feather", &"block_b"],
@@ -121,6 +127,8 @@ const SET_BONUS := {
 }
 const GROWTH: Array[String] = ["hp_growth", "mp_growth", "attack_growth", "defense_growth", "speed_growth"]
 
+## True while a game is being set up off screen, so quest and reward pop-ups stay hidden.
+var quiet_setup := false
 var party: Array[StringName] = [&"demari", &"casimir", &"asmara"]
 var hp: int = HERO.max_hp
 var mp: int = HERO.max_mp
@@ -386,7 +394,6 @@ func set_flag(id: StringName) -> void:
 		return
 	flags[id] = true
 	flag_set.emit(id)
-	_presentation_skip(id)
 	if FLAG_GEAR.has(id):
 		var names: Array[String] = []
 		for g: StringName in FLAG_GEAR[id]:
@@ -402,29 +409,30 @@ func has_flag(id: StringName) -> bool:
 	return flags.has(id)
 
 
-## A fresh game cut down for showing Level 1 in about 10 minutes.
+## A fresh game cut down to the finale: the three blocks are back and only Zephyrion is left.
 func new_presentation() -> void:
+	quiet_setup = true
 	new_game()
 	set_flag(&"presentation")
-	set_level(PRESENTATION_START_LEVEL)
+	party.assign([&"demari", &"casimir"])
+	set_level(PRESENTATION_LEVEL)
+	for id: StringName in PRESENTATION_FLAGS:
+		set_flag(id)
+	QuestManager.accept(load("res://data/quests/skrapbook.tres"))
+	QuestManager.accept(load("res://data/quests/three_blocks.tres"))
+	for boss: StringName in PRESENTATION_BOSSES:
+		mark_defeated("boss_%s" % boss, boss)
+		for drop: StringName in BOSS_DROPS[boss]:
+			give_key_item(drop)
+	for item: ItemData in ITEMS:
+		add_item(item.id, 5)
+	add_buttons(400)
 	restore_party()
+	quiet_setup = false
 
 
 func presenting() -> bool:
 	return flags.has(&"presentation")
-
-
-func _presentation_skip(id: StringName) -> void:
-	if not presenting() or not PRESENTATION_SKIPS.has(id):
-		return
-	for next: StringName in PRESENTATION_SKIPS[id]:
-		if KEY_ITEMS.has(next):
-			give_key_item(next)
-		else:
-			set_flag(next)
-	if id == &"block_a":
-		set_level(maxi(level, PRESENTATION_SKIP_LEVEL))
-		restore_party()
 
 
 func join_party(id: StringName) -> void:
