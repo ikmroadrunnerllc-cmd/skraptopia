@@ -17,6 +17,8 @@ const PORTRAITS := {
 }
 const PORTRAIT_WIDTH := 92.0
 const BOX_LEFT := 12.0
+## Lines of text the talk box shows at once; longer lines continue in another box.
+const MAX_LINES := 3
 
 @onready var _root: Control = %DialogueRoot
 @onready var _nameplate: PanelContainer = %Nameplate
@@ -50,6 +52,10 @@ func _ready() -> void:
 	_choice_panel.hide()
 	_choices.chosen.connect(func(i: int) -> void: _step.emit(i))
 	_make_portrait()
+	# The blinking "more" arrow floats in the box's corner instead of taking a text row.
+	_more.reparent(_root.get_node("Box/Panel"))
+	_more.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_more.size_flags_vertical = Control.SIZE_SHRINK_END
 
 
 ## A framed picture the same height as the talk box, at its left edge.
@@ -131,10 +137,14 @@ func play(data: DialogueData, default_speaker: String = "") -> int:
 	_show_portrait(speaker)
 	_set_voice(speaker)
 	_root.show()
+	await get_tree().process_frame
+	var pages: Array[String] = []
+	for line: String in data.lines:
+		pages.append_array(SplitToFit(line))
 	var result := -1
-	for i in data.lines.size():
-		var last := i == data.lines.size() - 1
-		_show_line(data.lines[i])
+	for i in pages.size():
+		var last := i == pages.size() - 1
+		_show_line(pages[i])
 		if last and not data.choices.is_empty():
 			while _typing:
 				await get_tree().process_frame
@@ -154,6 +164,22 @@ func play(data: DialogueData, default_speaker: String = "") -> int:
 	_close()
 	return result
 
+
+## Break a line that is too tall for the box into several boxes, cutting between words.
+func SplitToFit(line: String) -> Array[String]:
+	var out: Array[String] = []
+	var words := line.split(" ")
+	var current := ""
+	for word in words:
+		var attempt := word if current == "" else current + " " + word
+		_text.text = attempt
+		if current != "" and _text.get_line_count() > MAX_LINES:
+			out.append(current)
+			current = word
+		else:
+			current = attempt
+	out.append(current)
+	return out
 
 func abort() -> void:
 	if _active:
