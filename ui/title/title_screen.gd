@@ -70,7 +70,7 @@ func _ready() -> void:
 	_menu = ChoiceList.new()
 	_menu.vertical = true
 	center.add_child(_menu)
-	_choices = ["New Game"]
+	_choices = ["New Game", "Demo / Presentation"]
 	if GameState.has_save():
 		_choices.push_front("Continue")
 	_menu.set_choices(_choices)
@@ -102,7 +102,10 @@ func _on_chosen(index: int) -> void:
 		if not spot.is_empty():
 			SceneManager.change_to(spot.scene, "", spot.position)
 			return
-	GameState.new_game()
+	if _choices[index] == "Demo / Presentation":
+		GameState.new_presentation()
+	else:
+		GameState.new_game()
 	_title.hide()
 	if _art:
 		create_tween().tween_property(_art, "modulate:a", 0.0, 0.5)
