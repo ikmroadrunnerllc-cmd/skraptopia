@@ -55,13 +55,15 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
-## Presentation run: a short tour of the whole story. It plays the woods tutorial, then the castle theft,
-## then jumps straight to each area boss in turn (the puzzles on the way count as solved),
-## then goes on from Block Town: the back alley, the tavern, the lair and Zephyrion.
+## Presentation run (about 10 minutes): the woods tutorial, the castle theft, then Iron Jaws stands in
+## for all three area bosses. After him it goes straight to the tavern, the lair (Ice Wing A counts
+## for all three wings) and Zephyrion.
 const PRESENTATION_START := "res://Scenes/castle/throne_room.tscn"
 const PRESENTATION_START_SPAWN := "FromTown"
-const PRESENTATION_SCENE := "res://Scenes/block_town/block_town.tscn"
-const PRESENTATION_SPAWN := "FromRoadCarpet"
+const PRESENTATION_SCENE := "res://Scenes/junk_lair/tavern.tscn"
+const PRESENTATION_SPAWN := "FromTown"
+## Presentation: solving the first ice wing also solves the other two.
+const PRESENTATION_WINGS: Array[StringName] = [&"wing_b_done", &"wing_c_done"]
 const PRESENTATION_LEVEL := 8
 const PRESENTATION_FLAGS: Array[StringName] = [
 	&"alley_told",
@@ -417,6 +419,9 @@ func set_flag(id: StringName) -> void:
 		return
 	flags[id] = true
 	flag_set.emit(id)
+	if id == &"wing_a_done" and presenting():
+		for w: StringName in PRESENTATION_WINGS:
+			set_flag(w)
 	if FLAG_GEAR.has(id):
 		var names: Array[String] = []
 		for g: StringName in FLAG_GEAR[id]:

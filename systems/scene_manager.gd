@@ -261,11 +261,19 @@ const ALL_BLOCKS_TALK := [
 	["Demari", "The back alley in Block Town. Let's go!"],
 ]
 
-## Presentation run: after each story stop, go straight on: castle, each area boss, then Block Town.
+## Presentation run: after each story stop, go straight on: castle, Iron Jaws, then the tavern.
 const PRESENT_ROUTE := [
 	["boss_iron_jaws", "res://Scenes/boss_areas/sunken_cove.tscn"],
-	["boss_kilnoxx", "res://Scenes/boss_areas/kiln_heart.tscn"],
-	["boss_captain_crackjack", "res://Scenes/boss_areas/parade_line.tscn"],
+]
+## Presentation: the two area bosses that are skipped, with their encounter and their drops.
+const PRESENT_SKIPPED := [
+	["boss_kilnoxx", &"kilnoxx"],
+	["boss_captain_crackjack", &"captain_crackjack"],
+]
+const PRESENTATION_BLOCKS_TALK := [
+	["Casimir", "Look who dropped these by the water! The other two blocks!"],
+	["Casimir", "Kilnoxx and Captain CrackJack must have heard Iron Jaws lost. They ran off without them!"],
+	["Demari", "Then the back alley is open. Let's go!"],
 ]
 
 
@@ -282,7 +290,27 @@ func present_next() -> void:
 		if not GameState.is_defeated(stop[0]):
 			change_to(stop[1], "Arrive")
 			return
+	if not GameState.is_defeated(PRESENT_SKIPPED[0][0]):
+		await _present_skip_bosses()
 	change_to(GameState.PRESENTATION_SCENE, GameState.PRESENTATION_SPAWN)
+
+
+## Presentation: the other two bosses count as beaten and their blocks and drops are handed over.
+func _present_skip_bosses() -> void:
+	GameState.lock(&"cutscene")
+	for line: Array in PRESENTATION_BLOCKS_TALK:
+		var d := DialogueData.new()
+		d.speaker = line[0]
+		d.lines.append(line[1])
+		await Dialogue.play(d)
+		while Dialogue.is_active():
+			await get_tree().process_frame
+	for skip: Array in PRESENT_SKIPPED:
+		GameState.mark_defeated(skip[0], skip[1])
+		for drop: StringName in GameState.BOSS_DROPS[skip[1]]:
+			GameState.give_key_item(drop)
+	GameState.set_flag(&"alley_open")
+	GameState.unlock(&"cutscene")
 
 
 func return_from_battle() -> void:
