@@ -70,6 +70,7 @@ func _thanks() -> void:
 	if player and player.has_method("spawn_follower"):
 		player.spawn_follower()
 	GameState.unlock(&"cutscene")
+	SceneManager.present_next()
 
 
 func _say(speaker: String, text: String) -> void:

@@ -119,10 +119,7 @@ func _on_chosen(index: int) -> void:
 		_hint.modulate.a = 0.0
 		await _fade(_story, 0.0)
 	page = OPENING.size()
-	if GameState.presenting():
-		SceneManager.change_to(GameState.PRESENTATION_START, GameState.PRESENTATION_START_SPAWN)
-	else:
-		SceneManager.change_to(FIRST_SCENE, "Start")
+	SceneManager.change_to(FIRST_SCENE, "Start")
 
 
 func _fade(node: CanvasItem, alpha: float) -> void:

@@ -15,12 +15,19 @@ const FALLBACK_ENEMY: EnemyData = preload("res://data/enemies/slime.tres")
 const PALETTE: Shader = preload("res://resources/shaders/palette_shift.gdshader")
 const FX_PATH := "res://assets/effects/battle/%s.tres"
 const BACKDROP_PATH := "res://assets/backgrounds/battle_%s.png"
-const BATTLE_MUSIC := "res://assets/audio/game/music/battle.ogg"
+const BATTLE_MUSIC := "res://assets/audio/game/music/battle_oh_dear.mp3"
 const BOSS_MUSIC := {
 	&"zephyrion": "res://assets/audio/game/music/boss_zephyrion.mp3",
-	&"iron_jaws": "res://assets/audio/game/music/boss_iron_jaws.mp3",
-	&"kilnoxx": "res://assets/audio/game/music/boss_kilnoxx.mp3",
-	&"captain_crackjack": "res://assets/audio/game/music/boss_captain_crackjack.mp3",
+	&"iron_jaws": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
+	&"kilnoxx": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
+	&"captain_crackjack": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
+}
+## The three area bosses share one theme; each starts it at its own point (seconds) and speed,
+## so every fight sounds different.
+const BOSS_MUSIC_TWIST := {
+	&"iron_jaws": [0.0, 1.0],
+	&"kilnoxx": [60.0, 0.9],
+	&"captain_crackjack": [120.0, 1.1],
 }
 const BOSS_FONTS := "res://assets/ui/fonts/bosses/%s.ttf"
 ## Enraged look (glow colour, shining eyes) and the thing each boss throws.
@@ -324,7 +331,7 @@ func _build_hud() -> void:
 		var key := "f:%d" % i
 		_cards[key] = _card(layer, {"name": f.label, "hp": f.hp, "hpMax": f.data.max_hp}, false, Vector2(12, 30 + 46 * i))
 		var portrait: Texture2D = f.data.portrait if f.data.portrait else f.sprite.sprite_frames.get_frame_texture(&"idle", 0)
-		_turn_who[key] = {"portrait": portrait, "isMember": false}
+		_turn_who[key] = {"portrait": portrait, "isMember": false, "material": f.sprite.material}
 	_turn_bar = TurnOrderBar.new()
 	_turn_bar.position = Vector2(150, 338)  # leaves the bottom-left corner for the command menu
 	var strip := NinePatchRect.new()
@@ -557,8 +564,10 @@ func _make_row(id: StringName, y: float) -> Dictionary:
 	_party_rows.add_child(slot)
 	var portrait := TextureRect.new()
 	portrait.texture = _portrait(id)
-	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	portrait.position = Vector2(32, y + 16) - portrait.texture.get_size() / 2.0
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.size = Vector2(20, 20)
+	portrait.position = Vector2(22, y + 6)
 	_party_rows.add_child(portrait)
 	var name_label := Label.new()
 	name_label.text = GameState.member(id).display_name
@@ -567,7 +576,14 @@ func _make_row(id: StringName, y: float) -> Dictionary:
 	return {"name": name_label, "hp": _make_heart_bar(Vector2(100, y + 8), HP_FILL), "mp": _make_heart_bar(Vector2(228, y + 8), MP_FILL)}
 
 
+## The hero's face for the turn strip: a square crop of the painted talk-box portrait.
 func _portrait(id: StringName) -> Texture2D:
+	var painted := "res://assets/characters/portraits/%s.png" % id
+	if ResourceLoader.exists(painted):
+		var face := AtlasTexture.new()
+		face.atlas = load(painted)
+		face.region = Rect2(17, 0, 150, 150)
+		return face
 	var tex: AtlasTexture = _sprites[id].sprite_frames.get_frame_texture(&"Walking_Down", 0)
 	var r := tex.region
 	var side := minf(r.size.x, 20.0)
@@ -713,9 +729,11 @@ func _enemy_anim(i: int, anim: StringName) -> void:
 
 func _play_music() -> void:
 	var path := BATTLE_MUSIC
+	var twist: Array = [0.0, 1.0]
 	for f in foes:
 		if BOSS_MUSIC.has(f.data.id):
 			path = BOSS_MUSIC[f.data.id]
+			twist = BOSS_MUSIC_TWIST.get(f.data.id, twist)
 	if not ResourceLoader.exists(path):
 		return
 	var stream: AudioStream = load(path)
@@ -723,8 +741,9 @@ func _play_music() -> void:
 	music = AudioStreamPlayer.new()
 	music.stream = stream
 	music.volume_db = -8.0
+	music.pitch_scale = twist[1]
 	add_child(music)
-	music.play()
+	music.play(twist[0])
 
 
 func _refresh() -> void:

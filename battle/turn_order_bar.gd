@@ -93,6 +93,8 @@ func CreateView(entry: Dictionary) -> Dictionary:
 		rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		node.add_child(rect)
 	node.get_node("PortraitShadow").self_modulate = BattleStyle.SHADOW_COLOR
+	# Recoloured monsters (like the molten Kilnoxx) keep their colour in the strip.
+	node.get_node("Portrait").material = battler.get("material")
 	var indicator := TextureRect.new()
 	indicator.name = "InputIndicator"
 	indicator.texture = inputIndicatorTexture

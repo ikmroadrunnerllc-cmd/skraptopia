@@ -55,8 +55,8 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
-## Presentation run: a short tour of the whole story. It opens in the castle with the theft,
-## jumps straight to each area boss in turn (the puzzles on the way count as solved),
+## Presentation run: a short tour of the whole story. It plays the woods tutorial, then the castle theft,
+## then jumps straight to each area boss in turn (the puzzles on the way count as solved),
 ## then goes on from Block Town: the back alley, the tavern, the lair and Zephyrion.
 const PRESENTATION_START := "res://Scenes/castle/throne_room.tscn"
 const PRESENTATION_START_SPAWN := "FromTown"
@@ -64,7 +64,7 @@ const PRESENTATION_SCENE := "res://Scenes/block_town/block_town.tscn"
 const PRESENTATION_SPAWN := "FromRoadCarpet"
 const PRESENTATION_LEVEL := 8
 const PRESENTATION_FLAGS: Array[StringName] = [
-	&"casimir_joined", &"alley_told",
+	&"alley_told",
 	&"creek_intro", &"bank_dammed", &"clay_boat_docked", &"clay_chain_seen", &"clay_dam_seen",
 	&"oil_box_seen", &"oil_pit_drained", &"oil_valve_open", &"spring_found", &"oil_can_found",
 	&"kiln_maze_seen", &"kiln_gate_1", &"kiln_gate_2", &"kiln_maze_open", &"pip_yard_seen", &"yard_burned_seen",
@@ -73,9 +73,8 @@ const PRESENTATION_FLAGS: Array[StringName] = [
 ]
 ## Shown before the castle scene, so the audience knows where the party and its skills came from.
 const PRESENTATION_CATCH_UP: Array[String] = [
-	"Presentation: a short run through the whole adventure.",
-	"Earlier, in the Playroom Woods, Demari saved Casimir, a wind-up toy soldier, from a Clay Sludge.",
-	"On the road to the castle the two fought side by side and grew to level 8.",
+	"Presentation: the walk to the castle is skipped.",
+	"On the road, Demari and Casimir fought side by side and grew to level 8.",
 	"Demari learned to cast skills by drawing them on a notebook page.",
 	"Casimir learned his soldier drills: Dent Strike, March Order, Wind-Up Charge and more.",
 ]
@@ -438,7 +437,6 @@ func new_presentation() -> void:
 	quiet_setup = true
 	new_game()
 	set_flag(&"presentation")
-	party.assign([&"demari", &"casimir"])
 	set_level(PRESENTATION_LEVEL)
 	for id: StringName in PRESENTATION_FLAGS:
 		set_flag(id)
