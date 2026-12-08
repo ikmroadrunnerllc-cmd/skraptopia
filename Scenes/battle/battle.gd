@@ -28,17 +28,18 @@ const AREA_TINT := {
 }
 const BATTLE_MUSIC := "res://assets/audio/game/music/battle_oh_dear.mp3"
 const BOSS_MUSIC := {
-	&"zephyrion": "res://assets/audio/game/music/boss_zephyrion.mp3",
+	&"zephyrion": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
 	&"iron_jaws": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
 	&"kilnoxx": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
 	&"captain_crackjack": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
 }
-## The three area bosses share one theme; each starts it at its own point (seconds) and speed,
+## Every boss shares one theme; each starts it at its own point (seconds) and speed,
 ## so every fight sounds different.
 const BOSS_MUSIC_TWIST := {
 	&"iron_jaws": [0.0, 1.0],
 	&"kilnoxx": [60.0, 0.9],
 	&"captain_crackjack": [120.0, 1.1],
+	&"zephyrion": [30.0, 1.05],
 }
 const BOSS_FONTS := "res://assets/ui/fonts/bosses/%s.ttf"
 ## Enraged look (glow colour, shining eyes) and the thing each boss throws.

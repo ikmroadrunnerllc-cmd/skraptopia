@@ -13,7 +13,7 @@ Instrumental boss themes. The versions with sung lyrics were removed.
   assets/audio/game/music/boss_iron_jaws.mp3          "Iron Jaws of the Deep"
   assets/audio/game/music/boss_kilnoxx.mp3            "The Phonix"
   assets/audio/game/music/boss_captain_crackjack.mp3  Captain CrackJack theme
-  assets/audio/game/music/boss_zephyrion.mp3          Zephyrion theme
+  assets/audio/game/music/boss_zephyrion.mp3          Zephyrion theme (no longer played)
 
 
 ART: PixelLab (pixellab.ai), AI pixel-art generator
