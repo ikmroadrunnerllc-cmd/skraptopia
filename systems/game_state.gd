@@ -55,9 +55,9 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
-## Presentation run (about 10 minutes): the woods tutorial, the castle theft, then Iron Jaws stands in
-## for all three area bosses. After him it goes straight to the tavern, the lair (all three wings
-## are played) and Zephyrion.
+## Presentation run: the woods tutorial, the castle theft, then one puzzle and the boss in each area
+## (creek bridge > Iron Jaws, Kiln Yard vents > Kilnoxx, parade floats > CrackJack), then the tavern,
+## the lair (blocks in the wall, all three ice wings) and Zephyrion.
 const PRESENTATION_START := "res://Scenes/castle/throne_room.tscn"
 const PRESENTATION_START_SPAWN := "FromTown"
 const PRESENTATION_SCENE := "res://Scenes/junk_lair/tavern.tscn"
@@ -65,11 +65,11 @@ const PRESENTATION_SPAWN := "FromTown"
 const PRESENTATION_LEVEL := 8
 const PRESENTATION_FLAGS: Array[StringName] = [
 	&"alley_told",
-	&"creek_intro", &"bank_dammed", &"clay_boat_docked", &"clay_chain_seen", &"clay_dam_seen",
+	&"bank_dammed", &"clay_boat_docked", &"clay_chain_seen", &"clay_dam_seen",
 	&"oil_box_seen", &"oil_pit_drained", &"oil_valve_open", &"spring_found", &"oil_can_found",
 	&"kiln_maze_seen", &"kiln_gate_1", &"kiln_gate_2", &"kiln_maze_open", &"pip_yard_seen", &"yard_burned_seen",
 	&"yard_crates_down", &"yard_toot",
-	&"parade_line_seen", &"parade_started", &"switch_yard_seen", &"whistle_found",
+	&"switch_yard_seen", &"whistle_found",
 ]
 ## Shown before the castle scene, so the audience knows where the party and its skills came from.
 const PRESENTATION_CATCH_UP: Array[String] = [
