@@ -24,6 +24,8 @@
 [ext_resource type="Script" path="res://npcs/shrine.gd" id="22_ooidy"]
 [ext_resource type="AudioStream" path="res://assets/audio/game/music/area_playroom_woods.ogg" id="23_dbof4"]
 [ext_resource type="Texture2D" path="res://assets/items/entrances/fishbowl_gate.png" id="ent_bowl"]
+[ext_resource type="Texture2D" path="res://assets/ui/how_to_play/controls.png" id="paper_controls"]
+[ext_resource type="Texture2D" path="res://assets/ui/how_to_play/battle_info.png" id="paper_battle"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yfe13"]
 size = Vector2(304, 16)
@@ -707,6 +709,7 @@ collision_layer = 0
 script = ExtResource("19_owfyl")
 flag = &"notebook"
 message = "You found a plain notebook!"
+pages = Array[Texture2D]([ExtResource("paper_controls"), ExtResource("paper_battle")])
 
 [node name="Sprite2D" type="Sprite2D" parent="Notebook" unique_id=246576635]
 rotation = 0.3

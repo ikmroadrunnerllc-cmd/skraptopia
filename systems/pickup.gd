@@ -5,6 +5,8 @@ extends Area2D
 @export_multiline var message: String = ""
 @export var item: StringName = &""
 @export var quest: StringName = &""
+## Hand-drawn pages that open over the game after the pickup message.
+@export var pages: Array[Texture2D] = []
 
 
 func _ready() -> void:
@@ -37,4 +39,7 @@ func _on_body_entered(body: Node) -> void:
 	var d := DialogueData.new()
 	d.lines.append(message)
 	await Dialogue.play(d)
+	while Dialogue.is_active():
+		await get_tree().process_frame
+	await PaperPages.Open(pages)
 	queue_free()

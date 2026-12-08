@@ -9,12 +9,6 @@ const OPENING: Array[String] = [
 	"Back home, Demari pressed Start. The screen flashed... and pulled them right inside!",
 	"Demari woke up in a forest made of paper and toys. A plain notebook lay in the grass nearby.",
 ]
-## Hand-drawn how-to-play pages, shown one by one after the opening story.
-const HOW_TO_PLAY: Array[String] = [
-	"res://assets/ui/how_to_play/controls.png",
-	"res://assets/ui/how_to_play/battle_info.png",
-]
-
 var page: int = -1
 var _menu: ChoiceList
 var _title: Control
@@ -124,32 +118,7 @@ func _on_chosen(index: int) -> void:
 		_hint.modulate.a = 0.0
 		await _fade(_story, 0.0)
 	page = OPENING.size()
-	await _show_how_to_play()
 	SceneManager.change_to(FIRST_SCENE, "Start")
-
-
-func _show_how_to_play() -> void:
-	for path in HOW_TO_PLAY:
-		if not ResourceLoader.exists(path):
-			continue
-		var paper := TextureRect.new()
-		paper.texture = load(path)
-		paper.set_anchors_preset(Control.PRESET_FULL_RECT)
-		paper.offset_top = 8
-		paper.offset_bottom = -8
-		paper.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		paper.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		paper.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		paper.modulate.a = 0.0
-		add_child(paper)
-		move_child(_hint, -1)
-		await _fade(paper, 1.0)
-		_hint.modulate.a = 0.6
-		_waiting = true
-		await _next
-		_hint.modulate.a = 0.0
-		await _fade(paper, 0.0)
-		paper.queue_free()
 
 
 func _fade(node: CanvasItem, alpha: float) -> void:
