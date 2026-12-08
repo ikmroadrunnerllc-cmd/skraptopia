@@ -27,6 +27,8 @@ const AREA_TINT := {
 	"junk_lair": Color(0.6, 0.5, 0.75),
 }
 const BATTLE_MUSIC := "res://assets/audio/game/music/battle_oh_dear.mp3"
+## Normal battles skip the song's slow intro: they start, and loop back, at this point (seconds).
+const BATTLE_MUSIC_START := 11.0
 const BOSS_MUSIC := {
 	&"zephyrion": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
 	&"iron_jaws": "res://assets/audio/game/music/boss_why_dont_u_like_me.mp3",
@@ -746,7 +748,7 @@ func _enemy_anim(i: int, anim: StringName) -> void:
 
 func _play_music() -> void:
 	var path := BATTLE_MUSIC
-	var twist: Array = [0.0, 1.0]
+	var twist: Array = [BATTLE_MUSIC_START, 1.0]
 	for f in foes:
 		if BOSS_MUSIC.has(f.data.id):
 			path = BOSS_MUSIC[f.data.id]
@@ -755,6 +757,8 @@ func _play_music() -> void:
 		return
 	var stream: AudioStream = load(path)
 	stream.set("loop", true)
+	if path == BATTLE_MUSIC:
+		stream.set("loop_offset", BATTLE_MUSIC_START)
 	music = AudioStreamPlayer.new()
 	music.stream = stream
 	music.volume_db = -8.0
