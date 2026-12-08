@@ -12,6 +12,7 @@ const OPENING: Array[String] = [
 ## Hand-drawn how-to-play pages, shown one by one after the opening story.
 const HOW_TO_PLAY: Array[String] = [
 	"res://assets/ui/how_to_play/controls.png",
+	"res://assets/ui/how_to_play/battle_info.png",
 ]
 
 var page: int = -1
