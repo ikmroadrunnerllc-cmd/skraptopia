@@ -7,6 +7,10 @@ enum Command { ATTACK, SKILLS, ITEMS, DEFEND, RUN }
 
 const COMMANDS: Array[String] = ["Attack", "Skills", "Items", "Defend", "Run"]
 const STEP_TIME := 0.9
+const DOODLE_HELP := "Demari casts skills by drawing them on a notebook page.
+Copy one of the shapes at the top of the page: hold the left mouse button and draw (controller: left stick to move, hold the confirm button to draw).
+You have 5 seconds of ink: draw up to 3 in a row to chain them. Neat, quick drawings hit harder.
+Right-click or Esc to cast. New shapes come as Demari levels up."
 const FALLBACK_ENEMY: EnemyData = preload("res://data/enemies/slime.tres")
 const PALETTE: Shader = preload("res://resources/shaders/palette_shift.gdshader")
 const FX_PATH := "res://assets/effects/battle/%s.tres"
@@ -22,9 +26,6 @@ const BOSS_FONTS := "res://assets/ui/fonts/bosses/%s.ttf"
 ## Enraged look (glow colour, shining eyes) and the thing each boss throws.
 ## "aim" is the direction the projectile art points, "arc" lobs it instead of a straight line.
 const RAGE_LOOK := {
-	&"iron_jaws": {"color": Color(0.16, 0.85, 0.95), "shot": "key_bolt", "aim": PI, "arc": false},
-	&"kilnoxx": {"color": Color(1.0, 0.47, 0.08), "shot": "fire_feather", "aim": -0.7, "arc": false},
-	&"captain_crackjack": {"color": Color(0.95, 0.16, 0.2), "shot": "cannonball", "aim": 0.0, "arc": true},
 	&"zephyrion": {"color": Color(0.67, 0.27, 0.9), "shot": "clay_glob", "aim": 0.0, "arc": true},
 }
 const RAGE_SHADER: Shader = preload("res://resources/shaders/rage_glow.gdshader")
@@ -36,22 +37,6 @@ const SHOT_TIME := 0.35
 const SHOT_SIZE := 30.0
 const SHOT_ARC := 70.0
 const BOSS_RAGE := {
-	&"iron_jaws": {
-		"line": "CRANK IT TO THE RED! CHOMP 'EM TO SCRAPS!", "font": "NewRocker-Regular", "color": Color(0.16, 0.78, 0.86),
-		"special": "Wind-Up Chomp", "both": false, "power": 2.2, "sparks": true,
-		"warn": "%s winds its key back... CRRRANK! Something big is coming. Defend!",
-		"quips": [[&"demari", "A wind-up fish... with anger issues."], [&"casimir", "Who keeps winding that thing?!"]],
-	},
-	&"kilnoxx": {
-		"line": "我が羽よ、燃え上がれ！", "font": "WDXLLubrifontTC-Regular", "color": Color(1.0, 0.47, 0.08),
-		"special": "Inferno Wings", "both": true,
-		"quips": [[&"demari", "...Does anyone here speak Japanese?"], [&"casimir", "No, but I'm pretty sure it means \"run.\""]],
-	},
-	&"captain_crackjack": {
-		"line": "He blasts off into the air!", "font": "Ewert-Regular", "color": Color(0.9, 0.16, 0.2),
-		"special": "Liberty Dash", "both": true,
-		"quips": [[&"demari", "Since when do nutcrackers FLY?!"], [&"casimir", "Since when do they have cannons?!"]],
-	},
 	&"zephyrion": {
 		"line": "CLAY DOESN'T BREAK. IT RESHAPES!", "font": "Creepster-Regular", "color": Color(0.67, 0.27, 0.9),
 		"special": "Landslide", "both": true,
@@ -731,9 +716,6 @@ func _play_music() -> void:
 	for f in foes:
 		if BOSS_MUSIC.has(f.data.id):
 			path = BOSS_MUSIC[f.data.id]
-	var lyrics := path.replace(".mp3", "_lyrics.mp3")
-	if GameState.boss_music_lyrics and lyrics != path and ResourceLoader.exists(lyrics):
-		path = lyrics
 	if not ResourceLoader.exists(path):
 		return
 	var stream: AudioStream = load(path)
@@ -948,6 +930,7 @@ func _show_skill_menu() -> void:
 	_message.text = _menu_skills[0].description if not _menu_skills.is_empty() else ""
 	_disarm_commands()
 	_skill_list.set_choices(names, disabled)
+	_describe_on_focus(_menu_skills.map(func(sk: SkillData) -> String: return sk.description))
 	_skill_panel.show()
 	_skill_list.focus_first()
 	_refresh()
@@ -966,9 +949,18 @@ func _show_item_menu() -> void:
 	_message.text = GameState.item(_items[0]).description if not _items.is_empty() else ""
 	_disarm_commands()
 	_skill_list.set_choices(names)
+	_describe_on_focus(_items.map(func(id: StringName) -> String: return "%s: %s" % [GameState.item(id).display_name, GameState.item(id).description]))
 	_skill_panel.show()
 	_skill_list.focus_first()
 	_refresh()
+
+
+## Show the highlighted entry's description in the message line while scrolling.
+func _describe_on_focus(texts: Array) -> void:
+	for i in _skill_list.get_child_count():
+		var b := _skill_list.get_child(i) as Button
+		var text: String = texts[i] if i < texts.size() else ""
+		b.focus_entered.connect(func() -> void: _message.text = text)
 
 
 func _show_item_targets() -> void:
@@ -1042,6 +1034,10 @@ func _on_command(index: int) -> void:
 		Command.SKILLS:
 			if _doodle_skills().is_empty():
 				_show_skill_menu()
+			elif not GameState.has_flag(&"doodle_help_seen"):
+				GameState.set_flag(&"doodle_help_seen")
+				_menu = "doodle_help"
+				_show_result("Drawing skills", DOODLE_HELP, ["Got it, let me draw!"])
 			else:
 				_open_doodle()
 		Command.ITEMS:
@@ -1977,12 +1973,14 @@ func _rush_won() -> void:
 
 
 func _level_up_text(up: Dictionary) -> String:
-	var lines: Array[String] = ["The party reached level %d!" % up.to]
+	var lines: Array[String] = ["The party reached level %d! HP and MP are fully restored." % up.to]
 	for id: StringName in up.gains:
 		var g: Array = up.gains[id]
 		lines.append("%s  HP+%d MP+%d ATK+%d DEF+%d SPD+%d" % [GameState.member(id).display_name, g[0], g[1], g[2], g[3], g[4]])
 	if not up.skills.is_empty():
 		lines.append("New skills learned: %s" % ", ".join(PackedStringArray(up.skills.map(func(s: SkillData) -> String: return s.display_name))))
+	else:
+		lines.append("Keep leveling up to learn new skills (see Skills in the menu).")
 	return "\n".join(PackedStringArray(lines))
 
 
@@ -2007,6 +2005,10 @@ func _show_result(title: String, text: String, choices: Array[String]) -> void:
 
 
 func _on_result_choice(index: int) -> void:
+	if _menu == "doodle_help":
+		_result.hide()
+		_open_doodle()
+		return
 	if state == State.VICTORY and not _pages.is_empty():
 		var page: Array = _pages.pop_front()
 		if page[0] == "Level up!":

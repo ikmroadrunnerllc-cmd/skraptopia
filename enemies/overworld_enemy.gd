@@ -29,7 +29,16 @@ func _ready() -> void:
 			await get_tree().create_timer(wait).timeout
 		GameState.forget_defeat(encounter_id)
 		show()
-	if look:
+	if data and GameState.BOSS_LOOKS.has(data.id):
+		# Area bosses share one map look with their cutscenes; a slow breath keeps the still picture alive.
+		var boss := GameState.boss_look(data.id)
+		_sprite.texture = boss.texture
+		_sprite.scale = boss.scale
+		_sprite.offset = boss.offset
+		_sprite.material = boss.material
+		boss.free()
+		_start_breathing()
+	elif look:
 		_sprite.texture = look
 		_sprite.scale = Vector2.ONE * look_scale
 		_sprite.offset.y = -look.get_height() * 0.5 + 8.0 / look_scale

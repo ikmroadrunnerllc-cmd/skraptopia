@@ -1,0 +1,60 @@
+SKRAPTOPIA: DEFINITIVE EDITION
+List of AI-made assets
+======================
+
+Every file below is stored in this project. Everything not listed here is the
+team's own work or a licensed asset pack named in the in-game credits.
+
+
+MUSIC: Suno (usesuno.com), AI music generator
+---------------------------------------------
+Instrumental boss themes. The versions with sung lyrics were removed.
+
+  assets/audio/game/music/boss_iron_jaws.mp3          "Iron Jaws of the Deep"
+  assets/audio/game/music/boss_kilnoxx.mp3            "The Phonix"
+  assets/audio/game/music/boss_captain_crackjack.mp3  Captain CrackJack theme
+  assets/audio/game/music/boss_zephyrion.mp3          Zephyrion theme
+
+
+ART: PixelLab (pixellab.ai), AI pixel-art generator
+---------------------------------------------------
+Boss-area entrances
+  assets/items/entrances/kiln_arch.png
+  assets/items/entrances/fishbowl_gate.png
+  assets/items/entrances/parade_arch.png
+
+Kiln Heart and Kiln Maze
+  assets/items/kiln/kiln_fire_pit.png
+  assets/items/kiln/maze_urn.png
+  assets/items/kiln/maze_plate.png
+  assets/items/kiln/maze_reset_basin.png
+  assets/items/kiln/maze_grate.png
+  assets/items/kiln/maze_brick.png
+
+Sunken Cove
+  assets/items/creek/cove_tin_can_island.png
+  assets/items/creek/toy_boat.png
+
+Oil Pit (the bobber and cap were drawn by hand and are not AI-made)
+  assets/items/oil_pit/tackle_box.png
+  assets/items/oil_pit/lure.png
+  assets/items/oil_pit/plank.png
+  assets/items/oil_pit/sinker.png
+  assets/items/oil_pit/tin.png
+  assets/items/oil_pit/valve.png
+
+Parade Depot
+  assets/items/parade/parade_stage.png
+  assets/items/parade/float_red.png
+  assets/items/parade/float_white.png
+  assets/items/parade/float_blue.png
+
+Zephyrion's lair
+  assets/tiles/custom/lair_cave.png
+  assets/items/lair/clay_door.png   (generated gray, then tinted to clay)
+
+Earlier boss animations (still in the project, no longer shown in the game
+since the area bosses now use the team's clay creature art)
+  assets/characters/bosses/iron_jaws/
+  assets/characters/bosses/kilnoxx/
+  assets/characters/bosses/captain_crackjack/

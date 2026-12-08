@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3]
 
 [ext_resource type="Script" path="res://resources/ai_rule.gd" id="1_4w5n1"]
-[ext_resource type="SpriteFrames" path="res://assets/characters/bosses/kilnoxx/kilnoxx_frames.tres" id="1_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/characters/clay_enemies/clay_sludge/clay_sludge_frames.tres" id="1_frames"]
 [ext_resource type="Script" path="res://resources/ai_condition.gd" id="2_1mwkq"]
 [ext_resource type="Script" path="res://resources/enemy_data.gd" id="2_script"]
 
 [sub_resource type="Resource" id="Resource_84j2b"]
 script = ExtResource("1_4w5n1")
-move_name = "Ember Peck"
+move_name = "Ember Splat"
 power = 0.8
 effect = &"sp_explosion"
 status = &"burn"
@@ -15,7 +15,7 @@ status_turns = 3
 
 [sub_resource type="Resource" id="Resource_manmc"]
 script = ExtResource("1_4w5n1")
-move_name = "Feather Storm"
+move_name = "Magma Rain"
 power = 0.7
 pick = 3
 effect = &"na_cut_x"
@@ -53,14 +53,15 @@ id = &"kilnoxx"
 display_name = "Kilnoxx"
 family = &"boss"
 frames = ExtResource("1_frames")
-max_hp = 260
-attack = 17
+hue_shift = -0.27
+max_hp = 190
+attack = 14
 defense = 8
 speed = 8
 exp_reward = 100
 buttons_reward = 80
 can_run = false
 ai_rules = Array[ExtResource("1_4w5n1")]([SubResource("Resource_84j2b"), SubResource("Resource_manmc"), SubResource("Resource_myxo6"), SubResource("Resource_jdepg")])
-description = "The Kiln Phoenix. A patchwork clay dragon that went through the kiln."
+description = "The Kiln Blob. A huge sludge of molten clay that crawled out of the kiln."
 steal_item = &"bandage_tape"
 steal_chance = 0.25

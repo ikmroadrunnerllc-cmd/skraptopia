@@ -1,6 +1,8 @@
 class_name NPC
 extends CharacterBody2D
 
+const SHOP_MARKER: Texture2D = preload("res://assets/items/ninja_adventure/Object/MoneyBag.png")
+
 @export var data: NPCData
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -24,8 +26,22 @@ func _ready() -> void:
 	else:
 		_sprite.hide()
 		$Placeholder.show()
+	if data and not data.sells.is_empty():
+		_add_shop_marker()
 	_zone.body_entered.connect(func(b: Node) -> void: if b.has_method("add_interactable"): b.add_interactable(self))
 	_zone.body_exited.connect(func(b: Node) -> void: if b.has_method("remove_interactable"): b.remove_interactable(self))
+
+
+## A small money bag bobbing over the head, so shopkeepers stand out from a distance.
+func _add_shop_marker() -> void:
+	var bag := Sprite2D.new()
+	bag.texture = SHOP_MARKER
+	bag.position = Vector2(0, -34)
+	bag.scale = Vector2(0.75, 0.75)
+	add_child(bag)
+	var bob := bag.create_tween().set_loops()
+	bob.tween_property(bag, "position:y", -38.0, 0.6).set_trans(Tween.TRANS_SINE)
+	bob.tween_property(bag, "position:y", -34.0, 0.6).set_trans(Tween.TRANS_SINE)
 
 
 func set_prompt_visible(value: bool) -> void:

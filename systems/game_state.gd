@@ -55,20 +55,36 @@ const RUSH_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crac
 const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
-## Presentation run: starts in Block Town with the three area bosses already beaten,
-## so the run is the back alley, the tavern, the lair and Zephyrion.
+## Presentation run: a short tour of the whole story. It opens in the castle with the theft,
+## jumps straight to each area boss in turn (the puzzles on the way count as solved),
+## then goes on from Block Town: the back alley, the tavern, the lair and Zephyrion.
+const PRESENTATION_START := "res://Scenes/castle/throne_room.tscn"
+const PRESENTATION_START_SPAWN := "FromTown"
 const PRESENTATION_SCENE := "res://Scenes/block_town/block_town.tscn"
 const PRESENTATION_SPAWN := "FromRoadCarpet"
 const PRESENTATION_LEVEL := 8
 const PRESENTATION_FLAGS: Array[StringName] = [
-	&"casimir_joined", &"quest_skrapbook", &"bosses_revealed", &"alley_told",
-	&"creek_intro", &"cove_intro", &"creek_done", &"bank_dammed", &"clay_boat_docked", &"clay_chain_seen", &"clay_dam_seen",
+	&"casimir_joined", &"alley_told",
+	&"creek_intro", &"bank_dammed", &"clay_boat_docked", &"clay_chain_seen", &"clay_dam_seen",
 	&"oil_box_seen", &"oil_pit_drained", &"oil_valve_open", &"spring_found", &"oil_can_found",
 	&"kiln_maze_seen", &"kiln_gate_1", &"kiln_gate_2", &"kiln_maze_open", &"pip_yard_seen", &"yard_burned_seen",
-	&"yard_crates_down", &"yard_toot", &"heart_intro", &"kiln_done",
+	&"yard_crates_down", &"yard_toot",
 	&"parade_line_seen", &"parade_started", &"switch_yard_seen", &"whistle_found",
 ]
-const PRESENTATION_BOSSES: Array[StringName] = [&"iron_jaws", &"kilnoxx", &"captain_crackjack"]
+## Shown before the castle scene, so the audience knows where the party and its skills came from.
+const PRESENTATION_CATCH_UP: Array[String] = [
+	"Presentation: a short run through the whole adventure.",
+	"Earlier, in the Playroom Woods, Demari saved Casimir, a wind-up toy soldier, from a Clay Sludge.",
+	"On the road to the castle the two fought side by side and grew to level 8.",
+	"Demari learned to cast skills by drawing them on a notebook page.",
+	"Casimir learned his soldier drills: Dent Strike, March Order, Wind-Up Charge and more.",
+]
+## How each area boss looks on the map: [picture, scale]. Colours come from its enemy data.
+const BOSS_LOOKS := {
+	&"iron_jaws": [preload("res://assets/characters/clay_enemies/pipe_spider/idle/01.png"), 0.105],
+	&"kilnoxx": [preload("res://assets/characters/clay_enemies/clay_sludge/idle/01.png"), 0.1],
+	&"captain_crackjack": [preload("res://assets/characters/clay_enemies/mecha_orc_knight/idle/01.png"), 0.11],
+}
 const BOSS_DROPS := {
 	&"iron_jaws": [&"steel_fang", &"block_a"],
 	&"kilnoxx": [&"phoenix_feather", &"block_b"],
@@ -143,7 +159,8 @@ var pending_battle: Dictionary = {}
 ## While a Boss Rush runs: {"step": fights won so far, "scene", "position"} to come back to. Empty otherwise.
 var rush: Dictionary = {}
 var _locks: Dictionary = {}
-var boss_music_lyrics: bool = false
+## Overall sound volume in percent (music and effects together).
+var sound_volume: int = 100
 var show_party_in_battle: bool = true
 ## Changed control rows from the Controls page (see Controls); empty means all defaults.
 var controls: Dictionary = {}
@@ -181,18 +198,25 @@ func _ready() -> void:
 		_base[m.id] = STATS.map(func(s: String) -> int: return m.get(s))
 	var cfg := ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
-		boss_music_lyrics = cfg.get_value("audio", "boss_music_lyrics", false)
+		sound_volume = cfg.get_value("audio", "volume", 100)
 		show_party_in_battle = cfg.get_value("battle", "show_party", true)
 		controls = cfg.get_value("input", "controls", {})
 		Controls.apply(controls)
+	_apply_volume()
 
 
-func set_boss_music_lyrics(on: bool) -> void:
-	boss_music_lyrics = on
+func set_sound_volume(percent: int) -> void:
+	sound_volume = clampi(percent, 0, 100)
+	_apply_volume()
 	var cfg := ConfigFile.new()
 	cfg.load(SETTINGS_PATH)
-	cfg.set_value("audio", "boss_music_lyrics", on)
+	cfg.set_value("audio", "volume", sound_volume)
 	cfg.save(SETTINGS_PATH)
+
+
+func _apply_volume() -> void:
+	AudioServer.set_bus_mute(0, sound_volume == 0)
+	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(sound_volume, 1) / 100.0))
 
 
 func set_show_party_in_battle(on: bool) -> void:
@@ -418,12 +442,6 @@ func new_presentation() -> void:
 	set_level(PRESENTATION_LEVEL)
 	for id: StringName in PRESENTATION_FLAGS:
 		set_flag(id)
-	QuestManager.accept(load("res://data/quests/skrapbook.tres"))
-	QuestManager.accept(load("res://data/quests/three_blocks.tres"))
-	for boss: StringName in PRESENTATION_BOSSES:
-		mark_defeated("boss_%s" % boss, boss)
-		for drop: StringName in BOSS_DROPS[boss]:
-			give_key_item(drop)
 	for item: ItemData in ITEMS:
 		add_item(item.id, 5)
 	add_buttons(400)
@@ -440,6 +458,22 @@ func join_party(id: StringName) -> void:
 		party.append(id)
 		set_member_hp(id, member(id).max_hp)
 		set_member_mp(id, member(id).max_mp)
+
+
+## A map sprite of an area boss, feet at the node's position.
+func boss_look(id: StringName) -> Sprite2D:
+	var look: Array = BOSS_LOOKS[id]
+	var spr := Sprite2D.new()
+	spr.texture = look[0]
+	spr.scale = Vector2.ONE * float(look[1])
+	spr.offset.y = -spr.texture.get_height() * 0.5 + 8.0 / float(look[1])
+	var e: EnemyData = load("res://data/enemies/%s.tres" % id)
+	if e.hue_shift != 0.0:
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://resources/shaders/palette_shift.gdshader")
+		m.set_shader_parameter("hue_shift", e.hue_shift)
+		spr.material = m
+	return spr
 
 
 func restore_party() -> void:
@@ -467,8 +501,7 @@ func add_exp(amount: int) -> Dictionary:
 		gains[id] = []
 		for k in STATS.size():
 			gains[id].append(m.get(STATS[k]) - before[id][k])
-		set_member_hp(id, get_hp(id) + gains[id][0])
-		set_member_mp(id, get_mp(id) + gains[id][1])
+	restore_party()
 	var learned: Array[SkillData] = []
 	for s in SKILLS:
 		if s.unlock_level > from and s.unlock_level <= to:

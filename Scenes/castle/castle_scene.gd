@@ -3,11 +3,6 @@ extends Node
 const QUEST: QuestData = preload("res://data/quests/skrapbook.tres")
 const BLOCKS_QUEST: QuestData = preload("res://data/quests/three_blocks.tres")
 const SHADOW_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/zephyrion/idle/01.png")
-const BOSS_LOOKS := {
-	&"iron_jaws": preload("res://assets/characters/bosses/iron_jaws/idle/00.png"),
-	&"kilnoxx": preload("res://assets/characters/bosses/kilnoxx/idle/00.png"),
-	&"captain_crackjack": preload("res://assets/characters/bosses/captain_crackjack/idle/00.png"),
-}
 const BUTTONS := 100
 const TALK := [
 	["Asmara", "Casimir! There you are. And who is this brave stranger?"],
@@ -39,15 +34,15 @@ const REVEAL := [
 	["", "", "*CRACK!* The ceiling splits open!"],
 	["", "???", "Want your little book back, princess?"],
 	["", "???", "Then get past my crew. I'm on a deadline."],
-	["iron_jaws", "", "A wind-up piranha drops in, ticking! It snaps up a letter block."],
-	["kilnoxx", "", "A clay phoenix bursts down in flames and grabs another block!"],
+	["iron_jaws", "", "A giant pipe-cleaner spider drops in on a thread! It snaps up a letter block."],
+	["kilnoxx", "", "A blob of molten clay oozes down, sizzling, and swallows another block!"],
 	["captain_crackjack", "Captain CrackJack", "Attention! The Captain takes this block into protective custody!"],
 	["", "???", "Subcontractors. Cheaper than wings."],
 	["", "", "The shadow and its crew blast out through the roof!"],
 	["", "Casimir", "Your Highness! They took the alphabet blocks!"],
 	["", "Asmara", "The blocks that lock the old back alley... That's no accident."],
-	["", "Asmara", "The fish dove into the woods pond. The bird flew to the kiln off the Road Carpet."],
-	["", "Asmara", "And that pompous nutcracker marched to the train depot, east of town."],
+	["", "Asmara", "The spider hid in the woods pond. The blob oozed off to the kiln by the Road Carpet."],
+	["", "Asmara", "And that pompous tin knight marched to the train depot, east of town."],
 	["", "Demari", "So we win back the blocks, and they lead us to the book?"],
 	["", "Asmara", "Exactly. Now go!"],
 	["", "", "New quest: The Three Blocks."],
@@ -104,6 +99,9 @@ func _play() -> void:
 	GameState.lock(&"cutscene")
 	var asmara := get_node_or_null(asmara_path) as Node2D
 	var guard := get_node_or_null(guard_path) as Node2D
+	if GameState.presenting():
+		for line in GameState.PRESENTATION_CATCH_UP:
+			await _say("", line)
 	for line in TALK:
 		await _say(line[0], line[1])
 	if guard:
@@ -124,6 +122,7 @@ func _play() -> void:
 	if asmara:
 		await _walk(asmara, throne_spot, 0.4)
 	GameState.unlock(&"cutscene")
+	SceneManager.present_next()
 
 
 func _knight() -> void:
@@ -161,9 +160,7 @@ func _reveal() -> void:
 			stage.add_child(shadow)
 			await _drop(shadow, top)
 		if row[0] != "":
-			var boss := Sprite2D.new()
-			boss.texture = BOSS_LOOKS[StringName(row[0])]
-			boss.scale = Vector2(0.25, 0.25)
+			var boss := GameState.boss_look(StringName(row[0]))
 			boss.z_index = 5
 			var spot: Vector2 = throne_spot + BOSS_SPOTS[drops.size()]
 			boss.position = spot + Vector2(0, -220)

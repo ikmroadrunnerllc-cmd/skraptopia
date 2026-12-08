@@ -261,6 +261,27 @@ const ALL_BLOCKS_TALK := [
 	["Demari", "The back alley in Block Town. Let's go!"],
 ]
 
+## Presentation run: after each story stop, go straight to the next area boss, then to Block Town.
+const PRESENT_ROUTE := [
+	["boss_iron_jaws", "res://Scenes/boss_areas/sunken_cove.tscn"],
+	["boss_kilnoxx", "res://Scenes/boss_areas/kiln_heart.tscn"],
+	["boss_captain_crackjack", "res://Scenes/boss_areas/parade_line.tscn"],
+]
+
+
+func present_next() -> void:
+	if not GameState.presenting():
+		return
+	await get_tree().create_timer(0.6).timeout
+	while busy or GameState.is_locked():
+		await get_tree().process_frame
+	for stop: Array in PRESENT_ROUTE:
+		if not GameState.is_defeated(stop[0]):
+			change_to(stop[1], "Arrive")
+			return
+	change_to(GameState.PRESENTATION_SCENE, GameState.PRESENTATION_SPAWN)
+
+
 func return_from_battle() -> void:
 	var b := GameState.pending_battle
 	change_to(b.get("return_scene", VILLAGE_SCENE), "", b.get("return_position", null))

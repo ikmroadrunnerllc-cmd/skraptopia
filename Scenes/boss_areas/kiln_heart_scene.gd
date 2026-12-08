@@ -1,6 +1,5 @@
 extends Node
 
-const KILNOXX_LOOK: Texture2D = preload("res://assets/characters/bosses/kilnoxx/idle/00.png")
 const PIP_LOOK: Texture2D = preload("res://assets/characters/ninja_adventure/Character/OldMan2/SpriteSheet.png")
 const FEATHER_LOOK: Texture2D = preload("res://assets/items/ninja_adventure/Resource/feather.png")
 const CRUMBLE_SOUND := preload("res://assets/audio/game/sfx/battle/zephyrion_crumble.wav")
@@ -93,10 +92,7 @@ func _intro() -> void:
 
 
 func _after_win() -> void:
-	var bird := Sprite2D.new()
-	bird.texture = KILNOXX_LOOK
-	bird.scale = Vector2(0.25, 0.25)
-	bird.offset.y = -KILNOXX_LOOK.get_height() * 0.5 + 32.0
+	var bird := GameState.boss_look(&"kilnoxx")
 	bird.position = _boss_spot
 	_level.add_child(bird)
 	await _wait_ready()
@@ -118,7 +114,7 @@ func _after_win() -> void:
 	(_level.get_node("FirePit/Flames") as CPUParticles2D).emitting = false
 	(_level.get_node("Embers") as CPUParticles2D).emitting = false
 	fade.tween_property(_level.get_node("FirePit/Coals"), "modulate", Color(0.4, 0.3, 0.3), 1.4)
-	await _say("", "Kilnoxx drops, wings cracking, the kiln goes dark.")
+	await _say("", "Kilnoxx slumps and cracks as it cools. The kiln goes dark.")
 	var pip := Sprite2D.new()
 	pip.texture = PIP_LOOK
 	pip.hframes = 4
@@ -153,11 +149,12 @@ func _after_win() -> void:
 	arc.tween_method(func(k: float) -> void: block.position = start.lerp(land, k) + Vector2(0, -40 * sin(k * PI)), 0.0, 1.0, 0.7)
 	await arc.finished
 	_shake(0.15, 2.0)
-	await _say("", "Block B clatters out of Kilnoxx's shattered wing.")
+	await _say("", "Block B clatters out of Kilnoxx's cracked shell.")
 	var gone := create_tween().set_parallel()
 	gone.tween_property(bird, "modulate:a", 0.0, 1.0)
 	gone.tween_property(block, "modulate:a", 0.0, 0.6)
 	GameState.set_flag(&"kiln_done")
+	SceneManager.present_next()
 	await _pan_back()
 	GameState.unlock(&"cutscene")
 

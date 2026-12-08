@@ -52,6 +52,8 @@ func _ready() -> void:
 			boss.process_mode = Node.PROCESS_MODE_DISABLED
 	if not GameState.has_flag(&"parade_line_seen"):
 		(_level.get_node("LineTalk") as Area2D).body_entered.connect(_on_first_visit)
+	if GameState.is_defeated("boss_captain_crackjack"):
+		SceneManager.present_next()
 
 
 func flip(nm: String) -> void:

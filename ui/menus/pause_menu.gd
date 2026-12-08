@@ -247,7 +247,8 @@ func _on_chosen(index: int) -> void:
 			return
 		"settings":
 			if index == 0:
-				GameState.set_boss_music_lyrics(not GameState.boss_music_lyrics)
+				# Each press turns the sound down a step; from off it goes back to full.
+				GameState.set_sound_volume(100 if GameState.sound_volume == 0 else GameState.sound_volume - 25)
 			elif index == 1:
 				GameState.set_show_party_in_battle(not GameState.show_party_in_battle)
 			elif index == 2:
@@ -307,7 +308,7 @@ func _on_chosen(index: int) -> void:
 func _open_settings(focus := 0) -> void:
 	_sub_page("settings")
 	_menu_panel.modulate = Color.WHITE
-	_info.text = "Boss music: play the boss songs with or without lyrics.\n\nParty in battle: show the heroes on the battlefield, or only their cards.\n\nControls: change the keys and controller buttons."
+	_info.text = "Sound: press to turn the volume down a step (100%, 75%, 50%, 25%, off).\n\nParty in battle: show the heroes on the battlefield, or only their cards.\n\nControls: change the keys and controller buttons."
 	_show_left(_info)
 	_list.set_choices(_settings_items())
 	(_list.get_child(focus) as Button).grab_focus()
@@ -315,7 +316,7 @@ func _open_settings(focus := 0) -> void:
 
 func _settings_items() -> Array[String]:
 	return [
-		"Boss music: %s" % ("Lyrics" if GameState.boss_music_lyrics else "Instrumental"),
+		"Sound: %s" % ("Off" if GameState.sound_volume == 0 else "%d%%" % GameState.sound_volume),
 		"Party in battle: %s" % ("On" if GameState.show_party_in_battle else "Off"),
 		"Controls",
 		"Back",
@@ -387,9 +388,12 @@ func _show_bag() -> void:
 	var keys: Array[String] = []
 	for k in GameState.key_items:
 		keys.append("%s: %s" % [GameState.KEY_ITEMS[k][0], GameState.KEY_ITEMS[k][1]])
-	_info.text = "%s\n\nKey items\n%s" % ["Pick an item to use it." if not _bag.is_empty() else "The bag is empty.", "\n".join(PackedStringArray(keys)) if not keys.is_empty() else "None yet."]
+	var bag_text := "%s\n\nKey items\n%s" % ["Pick an item to use it." if not _bag.is_empty() else "The bag is empty.", "\n".join(PackedStringArray(keys)) if not keys.is_empty() else "None yet."]
+	_info.text = bag_text
 	_show_left(_info)
 	_list.set_choices(names)
+	_focus_hooks(_list, func(i: int) -> void:
+		_info.text = "%s\n%s" % [GameState.item(_bag[i]).display_name, GameState.item(_bag[i]).description] if i < _bag.size() else bag_text)
 	for n in _bag.size():
 		(_list.get_child(n) as Button).icon = GameState.item(_bag[n]).icon
 		(_list.get_child(n) as Button).expand_icon = false
@@ -433,8 +437,13 @@ func _skills_text() -> String:
 		var names: Array[String] = []
 		for s in skills:
 			names.append("%s (%d MP)" % [s.display_name, maxi(0, s.mp_cost - (1 if GameState.full_set(id) == &"felt_wizard" else 0))])
-		out += "%s\n%s\n\n" % [GameState.member(id).display_name, ", ".join(PackedStringArray(names)) if not names.is_empty() else "No skills yet."]
-	return out.strip_edges()
+		var locked: Array[String] = []
+		for s in GameState.SKILLS:
+			if s.user == id and s.unlock_level > GameState.level:
+				locked.append("Lv %d: ???" % s.unlock_level)
+		var next := "" if locked.is_empty() else "\nComing up: %s" % ", ".join(PackedStringArray(locked))
+		out += "%s\n%s%s\n\n" % [GameState.member(id).display_name, ", ".join(PackedStringArray(names)) if not names.is_empty() else "No skills yet.", next]
+	return ("Leveling up teaches new skills. Demari's skills are drawn: in battle, pick Skills and copy a shape on the page.\n\n" + out).strip_edges()
 
 
 func _status_text() -> String:

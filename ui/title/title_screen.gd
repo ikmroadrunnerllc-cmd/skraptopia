@@ -120,7 +120,7 @@ func _on_chosen(index: int) -> void:
 		await _fade(_story, 0.0)
 	page = OPENING.size()
 	if GameState.presenting():
-		SceneManager.change_to(GameState.PRESENTATION_SCENE, GameState.PRESENTATION_SPAWN)
+		SceneManager.change_to(GameState.PRESENTATION_START, GameState.PRESENTATION_START_SPAWN)
 	else:
 		SceneManager.change_to(FIRST_SCENE, "Start")
 

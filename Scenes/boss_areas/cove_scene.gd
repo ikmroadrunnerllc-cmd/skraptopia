@@ -1,6 +1,5 @@
 extends Node
 
-const JAWS_LOOK: Texture2D = preload("res://assets/characters/bosses/iron_jaws/idle/00.png")
 const FROG_LOOK: Texture2D = preload("res://assets/characters/ninja_adventure/Character/MaskFrog/SpriteSheet.png")
 const BLOCK_LOOK: Texture2D = preload("res://assets/items/toys/toyset_32.png")
 const SPLASH := preload("res://assets/items/creek/splash.png")
@@ -103,7 +102,7 @@ func _intro() -> void:
 		t.tween_property(boss, "position", home, 0.5).set_trans(Tween.TRANS_BACK)
 		t.tween_property(boss, "modulate:a", 1.0, 0.3)
 		await t.finished
-	await _say("", "Iron Jaws bursts out of the water, Block A snapped between its hinged jaws!")
+	await _say("", "Iron Jaws bursts out of the water, Block A clamped in its iron fangs!")
 	await _say("Iron Jaws", "KRRK-CHOMP! Shiny block! Shiny scraps! All mine!")
 	await _pan_back()
 	GameState.set_flag(&"cove_intro")
@@ -176,11 +175,8 @@ func _gear_spray(at: Vector2) -> void:
 
 
 func _after_win() -> void:
-	var jaws := Sprite2D.new()
-	jaws.texture = JAWS_LOOK
-	jaws.scale = Vector2(0.25, 0.25)
+	var jaws := GameState.boss_look(&"iron_jaws")
 	jaws.position = _boss_spot
-	jaws.offset.y = -JAWS_LOOK.get_height() * 0.5 + 32.0
 	_level.add_child(jaws)
 	await _wait_ready()
 	GameState.lock(&"cutscene")
@@ -238,6 +234,7 @@ func _after_win() -> void:
 		await _say(line[0], line[1])
 	GameState.set_flag(&"creek_done")
 	GameState.unlock(&"cutscene")
+	SceneManager.present_next()
 
 
 func _splash(at: Vector2, size: float) -> void:
