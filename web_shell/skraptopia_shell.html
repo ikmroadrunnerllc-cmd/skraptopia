@@ -9,19 +9,21 @@
 html, body { margin: 0; height: 100%; background: #1a1220; overflow: hidden; }
 #canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; outline: none; }
 #cover {
-  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 47vh; box-sizing: border-box;
   font-family: "Skrap", monospace; color: #f2f0e6; text-align: center; word-spacing: 0.35em;
-  background: linear-gradient(rgba(20, 14, 24, 0.55), rgba(20, 14, 24, 0.55)), url("skrap_backdrop.png") center / cover;
-  image-rendering: pixelated; transition: opacity 0.4s;
+  background: #1a1220 url("skrap_backdrop.png") center / cover;
+  transition: opacity 0.4s;
 }
 #cover.gone { opacity: 0; pointer-events: none; }
 .logo, .edition {
   color: #f2c24f; margin: 0;
   text-shadow: -4px 0 #1a0f1a, 4px 0 #1a0f1a, 0 -4px #1a0f1a, 0 4px #1a0f1a, -3px -3px #1a0f1a, 3px 3px #1a0f1a, -3px 3px #1a0f1a, 3px -3px #1a0f1a;
 }
-.logo { font-size: 96px; letter-spacing: 2px; }
+/* The backdrop picture has the logo painted in; this heading is for screen readers only. */
+.logo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.card { display: flex; flex-direction: column; align-items: center; padding: 18px 32px; background: rgba(20, 14, 24, 0.82); border-radius: 10px; }
 .edition { font-size: 40px; margin-top: 4px; text-shadow: -3px 0 #1a0f1a, 3px 0 #1a0f1a, 0 -3px #1a0f1a, 0 3px #1a0f1a; }
-.level { font-size: 28px; margin: 12px 0 40px; text-shadow: 2px 2px #1a0f1a; }
+.level { font-size: 28px; margin: 12px 0 24px; text-shadow: 2px 2px #1a0f1a; }
 #bar { width: 420px; height: 20px; border: 3px solid #f2c24f; background: #2a1f2c; box-shadow: 3px 3px 0 #1a0f1a; }
 #fill { height: 100%; width: 100%; background: #f2c24f; transform: scaleX(0); transform-origin: left; transition: transform 0.2s; }
 #status { font-size: 22px; margin-top: 12px; min-height: 28px; text-shadow: 2px 2px #1a0f1a; }
@@ -42,11 +44,13 @@ $GODOT_HEAD_INCLUDE
 <canvas id="canvas" tabindex="0">Your browser can't show the game.</canvas>
 <div id="cover">
   <h1 class="logo">SkrapTopia</h1>
+  <div class="card">
   <p class="edition">Definitive Edition</p>
   <p class="level">Level 1: Toy Box Kingdom</p>
   <div id="bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
   <div id="status" role="status">Opening the toy box...</div>
   <button id="play" type="button">Click to Play</button>
+  </div>
   <div id="keys"><b>Move</b> arrows / WASD &nbsp; <b>Confirm</b> Enter / Space / E &nbsp; <b>Back</b> Esc &nbsp; <b>Menu</b> Tab</div>
 </div>
 <script src="$GODOT_URL"></script>
