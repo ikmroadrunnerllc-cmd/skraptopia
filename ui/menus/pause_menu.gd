@@ -310,7 +310,7 @@ func _on_chosen(index: int) -> void:
 func _open_settings(focus := 0) -> void:
 	_sub_page("settings")
 	_menu_panel.modulate = Color.WHITE
-	_info.text = "Sound: press to turn the volume down a step (100%, 75%, 50%, 25%, off).\n\nParty in battle: show the heroes on the battlefield, or only their cards.\n\nControls: change the keys and controller buttons."
+	_info.text = "Sound: press to turn the volume down a step (100%, 75%, 50%, 25%, off).\n\nParty in battle: show the heroes on the battlefield, or only their cards.\n\nFullscreen: fill the whole screen, or play in a window.\n\nControls: change the keys and controller buttons."
 	_show_left(_info)
 	_list.set_choices(_settings_items())
 	(_list.get_child(focus) as Button).grab_focus()

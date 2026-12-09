@@ -8,9 +8,22 @@ enum Command { ATTACK, SKILLS, ITEMS, DEFEND, RUN }
 const COMMANDS: Array[String] = ["Attack", "Skills", "Items", "Defend", "Run"]
 const STEP_TIME := 0.9
 const DOODLE_HELP := "Demari casts skills by drawing them on a notebook page.
-Copy one of the shapes at the top of the page: hold the left mouse button and draw (controller: left stick to move, hold the confirm button to draw).
-You have 5 seconds of ink: draw up to 3 in a row to chain them. Neat, quick drawings hit harder.
+Copy a shape from the top of the page: hold the left mouse button and draw (controller: move with the left stick, hold confirm).
+You have 5 seconds of ink. Neat, quick drawings hit harder.
 Right-click or Esc to cast. New shapes come as Demari levels up."
+const LINK_HELP := "Draw again before the ink runs out to link up to 3 drawings in one turn.
+Each link hits harder: the 2nd +15%, the 3rd +30%.
+Some pairs make a combo, like Ink Splash then Scribble Strike.
+Each link costs MP, and a messy drawing ends the chain."
+## Help pages need a wider window than the victory/defeat boxes.
+const HELP_WIDTH := 600
+## Short reminder of what each status does, shown after the line that inflicts it.
+const STATUS_INFO := {
+	&"poison": "loses HP every turn", &"burn": "loses HP every turn",
+	&"sleep": "skips turns until it wakes", &"def_down": "takes more damage",
+	&"slow": "only one move per turn", &"weak": "hits softer",
+	&"stun": "loses the next turn", &"atk_up": "hits 50% harder", &"def_up": "takes less damage",
+}
 const FALLBACK_ENEMY: EnemyData = preload("res://data/enemies/slime.tres")
 const PALETTE: Shader = preload("res://resources/shaders/palette_shift.gdshader")
 const FX_PATH := "res://assets/effects/battle/%s.tres"
@@ -1077,7 +1090,13 @@ func _on_command(index: int) -> void:
 			elif not GameState.has_flag(&"doodle_help_seen"):
 				GameState.set_flag(&"doodle_help_seen")
 				_menu = "doodle_help"
+				_result.custom_minimum_size.x = HELP_WIDTH
 				_show_result("Drawing skills", DOODLE_HELP, ["Got it, let me draw!"])
+			elif not GameState.has_flag(&"link_help_seen"):
+				GameState.set_flag(&"link_help_seen")
+				_menu = "doodle_help"
+				_result.custom_minimum_size.x = HELP_WIDTH
+				_show_result("Linking drawings", LINK_HELP, ["Got it, let me draw!"])
 			else:
 				_open_doodle()
 		Command.ITEMS:
@@ -1290,7 +1309,7 @@ func _weapon_effect(t: int, dmg: int) -> void:
 		f.status[w.effect] = WEAPON_STATUS[w.effect][0]
 		_sfx("battle/" + STATUS_SFX[w.effect])
 		_refresh()
-		await _say(WEAPON_STATUS[w.effect][1] % f.label)
+		await _say(WEAPON_STATUS[w.effect][1] % f.label + _note(w.effect))
 
 
 func _doodle_skills() -> Array[SkillData]:
@@ -1411,7 +1430,7 @@ func _use_skill(s: SkillData, t: int, mult := 1.0) -> void:
 					foes[t].status[&"def_down"] = 3
 					_sfx("battle/" + STATUS_SFX[&"def_down"])
 					_refresh()
-					await _say("The ink seeps in! %s's Defense drops!" % foes[t].label)
+					await _say("The ink seeps in! %s's Defense drops!" % foes[t].label + _note(&"def_down"))
 		"status":
 			_play_fx(s.effect, _enemy_center(t))
 			await _inflict(t, s, "%s uses %s! " % [who, s.display_name])
@@ -1447,12 +1466,12 @@ func _use_skill(s: SkillData, t: int, mult := 1.0) -> void:
 				guard_turns = s.turns
 				_sfx("battle/def_buff")
 				_refresh()
-				await _say("%s gives a Royal Salute! The party's Defense rises." % who)
+				await _say("%s gives a Royal Salute! The party's Defense rises." % who + _note(&"def_up"))
 			else:
 				buff_turns = s.turns
 				_sfx("battle/march_order")
 				_refresh()
-				await _say("%s calls a March Order! The party's Attack rises." % who)
+				await _say("%s calls a March Order! The party's Attack rises." % who + _note(&"atk_up"))
 		"steal":
 			await _steal(t, s)
 		"inspect":
@@ -1495,6 +1514,11 @@ func _inspect(t: int, s: SkillData) -> void:
 	await _say("Its notebook page is filled in!")
 
 
+## " (what it does)" for a status, or "" when there is nothing to explain.
+func _note(status: StringName) -> String:
+	return " (%s)" % STATUS_INFO[status] if STATUS_INFO.has(status) else ""
+
+
 func _inflict(t: int, s: SkillData, lead := "") -> void:
 	var f: Dictionary = foes[t]
 	if s.status == &"sleep" and BOSS_MUSIC.has(f.data.id):
@@ -1504,7 +1528,7 @@ func _inflict(t: int, s: SkillData, lead := "") -> void:
 	_sfx("battle/" + STATUS_SFX[s.status])
 	_refresh()
 	var text: String = {&"poison": "%s is poisoned!", &"sleep": "%s falls asleep!", &"def_down": "%s's Defense drops!"}[s.status]
-	await _say(lead + text % f.label)
+	await _say(lead + text % f.label + _note(s.status))
 
 
 func _foe_status_turn(i: int) -> bool:
@@ -1720,7 +1744,7 @@ func _foe_attacks(i: int) -> void:
 					_hero_status[id] = {}
 				_hero_status[id][rule.status] = rule.status_turns
 				_refresh()
-				await _say(HERO_STATUS_TEXT.get(rule.status, "%s is hurt!") % GameState.member(id).display_name)
+				await _say(HERO_STATUS_TEXT.get(rule.status, "%s is hurt!") % GameState.member(id).display_name + _note(rule.status))
 	for id in targets:
 		if GameState.get_hp(id) <= 0:
 			await _say("%s is knocked out!" % GameState.member(id).display_name)
@@ -2047,6 +2071,7 @@ func _show_result(title: String, text: String, choices: Array[String]) -> void:
 func _on_result_choice(index: int) -> void:
 	if _menu == "doodle_help":
 		_result.hide()
+		_result.custom_minimum_size.x = 280
 		_open_doodle()
 		return
 	if state == State.VICTORY and not _pages.is_empty():
