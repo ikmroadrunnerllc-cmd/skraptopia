@@ -3,7 +3,9 @@ extends Control
 signal _next
 
 const FIRST_SCENE := "res://Scenes/woods/playroom_woods.tscn"
-const BACKDROP := "res://assets/backgrounds/battle_woods.png"
+const BACKDROP := "res://assets/backgrounds/title_page.png"
+## The title picture has the logo painted in; the menu sits under it.
+const LOGO_ROOM := 150
 const OPENING: Array[String] = [
 	"Demari found a strange old game at a little game shop. It was called SkrapTopia.",
 	"Back home, Demari pressed Start. The screen flashed... and pulled them right inside!",
@@ -33,22 +35,28 @@ func _ready() -> void:
 		art.set_anchors_preset(Control.PRESET_FULL_RECT)
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.modulate = Color(0.45, 0.45, 0.55)
-		art.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		art.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		add_child(art)
 
 	_title = VBoxContainer.new()
 	_title.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_title.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(_title)
-	var name_label := Label.new()
-	name_label.text = "SkrapTopia"
-	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_label.add_theme_font_size_override("font_size", 48)
-	name_label.add_theme_color_override("font_color", Color(0.95, 0.76, 0.31))
-	name_label.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.1))
-	name_label.add_theme_constant_override("outline_size", 8)
-	_title.add_child(name_label)
+	var logo_room := Control.new()
+	logo_room.custom_minimum_size = Vector2(0, LOGO_ROOM)
+	_title.add_child(logo_room)
+	# A dark card keeps the menu readable on the bright paper.
+	var card_spot := CenterContainer.new()
+	_title.add_child(card_spot)
+	var card := PanelContainer.new()
+	var card_look := StyleBoxFlat.new()
+	card_look.bg_color = Color(0.08, 0.07, 0.12, 0.82)
+	card_look.set_corner_radius_all(6)
+	card_look.set_content_margin_all(10)
+	card.add_theme_stylebox_override("panel", card_look)
+	card_spot.add_child(card)
+	var box := VBoxContainer.new()
+	card.add_child(box)
 	var edition := Label.new()
 	edition.text = "Definitive Edition"
 	edition.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -56,16 +64,18 @@ func _ready() -> void:
 	edition.add_theme_color_override("font_color", Color(0.95, 0.76, 0.31))
 	edition.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.1))
 	edition.add_theme_constant_override("outline_size", 6)
-	_title.add_child(edition)
+	box.add_child(edition)
 	var sub := Label.new()
 	sub.text = "Level 1: Toy Box Kingdom"
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title.add_child(sub)
+	sub.add_theme_color_override("font_outline_color", Color(0.1, 0.06, 0.1))
+	sub.add_theme_constant_override("outline_size", 6)
+	box.add_child(sub)
 	var gap := Control.new()
-	gap.custom_minimum_size = Vector2(0, 24)
-	_title.add_child(gap)
+	gap.custom_minimum_size = Vector2(0, 8)
+	box.add_child(gap)
 	var center := CenterContainer.new()
-	_title.add_child(center)
+	box.add_child(center)
 	_menu = ChoiceList.new()
 	_menu.vertical = true
 	center.add_child(_menu)
