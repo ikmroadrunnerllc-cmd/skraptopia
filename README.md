@@ -4,10 +4,11 @@ A top-down 2D JRPG made in Godot 4.7.2. Demari and Casimir chase a stolen SkrapB
 through the Toy Box Kingdom: four bosses, a clay-cave lair, doodle-casting battles
 and a Boss Rush after the ending.
 
-## Play it (Windows, no install)
+## Play it (no install)
 
 1. Open the [Releases page](https://github.com/ikmroadrunnerllc-cmd/skraptopia/releases/latest).
-2. Download `SkrapTopia-Windows.zip`, unzip it, and run `SkrapTopia.exe`.
+2. Windows: download `SkrapTopia-v2.1-Windows.zip`, unzip it, and run `SkrapTopia.exe`.
+   Linux: download `SkrapTopia-v2.1-Linux.tar.gz`, extract it, and run `SkrapTopia.x86_64`.
 
 If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 
@@ -39,14 +40,14 @@ Press these while walking around to jump into a fight. Each one refills HP and M
 
 | Key | Fight |
 |---|---|
-| F1 | Iron Jaws |
-| F2 | Kilnoxx, the Kiln Phoenix |
-| F3 | Captain CrackJack |
+| F1 | Giant Pipe Spider |
+| F2 | Giant Magma Sludge |
+| F3 | Giant Mecha Orc Knight |
 | F4 | Zephyrion, the Dirt Clay Mercenary |
 | F6 | A random group of 1-3 clay monsters |
-| F7 | Mecha Orc Knight |
+| F7 | Mecha Orc Knight (regular monster) |
 
-F1-F4 raise the party to about level 8 so you can push each boss into its rage form.
+F1-F4 raise the party to about level 8 first. Only Zephyrion has a rage form; the three area bosses are easier fights.
 
 ## Credits and licenses
 
