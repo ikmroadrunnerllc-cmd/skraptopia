@@ -11,6 +11,11 @@ extends Area2D
 @export var rustle: bool = false
 @export var respawn_seconds: float = 0.0
 
+## Random encounters show a little clay blob instead of a bush.
+const ENCOUNTER_LOOK: Texture2D = preload("res://assets/characters/clay_enemies/encounter_blob.png")
+const ENCOUNTER_FRAMES := 6
+const ENCOUNTER_SCALE := 0.6
+
 @onready var _sprite: Sprite2D = $Sprite2D
 
 var _triggered: bool = true
@@ -29,6 +34,10 @@ func _ready() -> void:
 			await get_tree().create_timer(wait).timeout
 		GameState.forget_defeat(encounter_id)
 		show()
+	if rustle:
+		look = ENCOUNTER_LOOK
+		look_frames = ENCOUNTER_FRAMES
+		look_scale = ENCOUNTER_SCALE
 	if data and GameState.BOSS_LOOKS.has(data.id):
 		# Area bosses share one map look with their cutscenes; a slow breath keeps the still picture alive.
 		var boss := GameState.boss_look(data.id)
@@ -55,8 +64,6 @@ func _ready() -> void:
 	else:
 		_sprite.hide()
 		$Placeholder.show()
-	if rustle:
-		_start_rustle()
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 	while SceneManager.busy:
@@ -81,13 +88,6 @@ func _start_breathing() -> void:
 	t.parallel().tween_property(_sprite, "position:y", -1.0, 0.9)
 	t.tween_property(_sprite, "scale", rest, 0.9)
 	t.parallel().tween_property(_sprite, "position:y", 0.0, 0.9)
-
-
-func _start_rustle() -> void:
-	var t := create_tween().set_loops()
-	t.tween_interval(randf_range(1.0, 2.0))
-	for x: float in [1.0, -1.0, 1.0, 0.0]:
-		t.tween_property(_sprite, "position:x", x, 0.06)
 
 
 func _on_body_exited(body: Node) -> void:
