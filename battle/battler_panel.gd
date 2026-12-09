@@ -44,6 +44,9 @@ func Setup(data: Dictionary, member: bool) -> void:
 		panel.size = contentSize + Vector2(8, 6)
 	panelActive.visible = member
 	nameText.text = data.name
+	# Long names are squeezed sideways to stay inside the card.
+	var nameWidth := UiText.Measure(nameText.font, data.name) if nameText.font else 0.0
+	nameText.scale.x = minf(1.0, contentSize.x / nameWidth) if nameWidth > 0.0 else 1.0
 	nameText.color = BattleStyle.HpColor(data.hp, data.hpMax, BattleStyle.COLOR_BASE)
 	hpGauge.gaugeWidth = int(contentSize.x)
 	hpGauge.showMax = member

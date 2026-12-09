@@ -7,6 +7,13 @@ enum Command { ATTACK, SKILLS, ITEMS, DEFEND, RUN }
 
 const COMMANDS: Array[String] = ["Attack", "Skills", "Items", "Defend", "Run"]
 const STEP_TIME := 0.9
+## Battle lines stay up long enough to read: a base time plus a bit per letter (confirm skips ahead).
+const READ_BASE := 1.0
+const READ_PER_CHAR := 0.025
+const READ_MAX := 3.0
+const SKIP_AFTER := 0.3
+const DAMAGE_COLOR := Color(1.0, 0.35, 0.3)
+const HEAL_COLOR := Color(0.45, 1.0, 0.5)
 const DOODLE_HELP := "Demari casts skills by drawing them on a notebook page.
 Copy a shape from the top of the page: hold the left mouse button and draw (controller: move with the left stick, hold confirm).
 You have 5 seconds of ink. Neat, quick drawings hit harder.
@@ -245,6 +252,8 @@ var _member_input: bool = false
 var _eyes: Dictionary = {}
 ## Hero statuses from boss moves: {hero id: {status: turns left}}.
 var _hero_status: Dictionary = {}
+## HP each fighter showed at the last refresh ("p:<id>" / "f:<index>"), so changes pop up as numbers.
+var _last_hp: Dictionary = {}
 
 
 func _ready() -> void:
@@ -796,6 +805,7 @@ func _refresh() -> void:
 		_rows[id].name.modulate = GOLD if id == actor and state in [State.PLAYER_TURN, State.TARGETING] else Color.WHITE
 		var spr: AnimatedSprite2D = _sprites[id]
 		spr.modulate = Color(0.45, 0.45, 0.45) if GameState.get_hp(id) <= 0 else Color.WHITE
+	_pop_hp_changes()
 	var spot: Vector2 = _above(actor) if _sprites.has(actor) and state in [State.PLAYER_TURN, State.TARGETING] else Vector2.INF
 	_hero_arrow.visible = spot.is_finite()
 	if _hero_arrow.visible:
@@ -2101,7 +2111,64 @@ func _on_result_choice(index: int) -> void:
 
 func _say(text: String, time := STEP_TIME) -> void:
 	_message.text = text
-	await get_tree().create_timer(time).timeout
+	var shown := 0.0
+	var total := maxf(time, minf(READ_BASE + text.length() * READ_PER_CHAR, READ_MAX))
+	var tree := get_tree()
+	while shown < total:
+		await tree.process_frame
+		if not is_inside_tree():
+			return
+		shown += get_process_delta_time()
+		if shown > SKIP_AFTER and Input.is_action_just_pressed("ui_accept"):
+			break
+
+
+## Floats a damage (red) or heal (green) number for every HP change since the last refresh:
+## over each fighter, or under the hero's card when the party is hidden.
+func _pop_hp_changes() -> void:
+	for i in foes.size():
+		var change := _hp_change("f:%d" % i, foes[i].hp)
+		if change != 0:
+			_pop_number(change, (%Stage as Node2D).to_global(_enemy_center(i)) - global_position, self)
+	for id: StringName in GameState.party:
+		var change := _hp_change("p:" + id, GameState.get_hp(id))
+		if change == 0:
+			continue
+		var at := _center_of(id) if _sprites.has(id) else Vector2.INF
+		var card: Control = _cards.get("p:" + id)
+		if at.is_finite():
+			_pop_number(change, (%Stage as Node2D).to_global(at) - global_position, self)
+		elif card:
+			_pop_number(change, Vector2(card.size.x * 0.5, card.size.y + 24), card)
+		if card and change < 0:
+			_flash(card)
+
+
+func _hp_change(key: String, hp: int) -> int:
+	var before: int = _last_hp.get(key, hp)
+	_last_hp[key] = hp
+	return hp - before
+
+
+func _pop_number(change: int, at: Vector2, parent: Control) -> void:
+	var l := Label.new()
+	l.text = str(change) if change < 0 else "+%d" % change
+	l.add_theme_font_override("font", HUD_FONT)
+	l.add_theme_font_size_override("font_size", 16)
+	l.add_theme_color_override("font_color", DAMAGE_COLOR if change < 0 else HEAL_COLOR)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 4)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.z_index = 50
+	l.size = Vector2(60, 20)
+	parent.add_child(l)
+	l.position = at - Vector2(30, 20)
+	var t := l.create_tween()
+	t.tween_property(l, "position:y", l.position.y - 18, 0.6).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_interval(0.6)
+	t.tween_property(l, "modulate:a", 0.0, 0.4)
+	t.tween_callback(l.queue_free)
 
 
 func _step(id: StringName) -> void:
