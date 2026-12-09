@@ -252,6 +252,8 @@ func _on_chosen(index: int) -> void:
 			elif index == 1:
 				GameState.set_show_party_in_battle(not GameState.show_party_in_battle)
 			elif index == 2:
+				GameState.SetFullscreen(not GameState.IsFullscreen())
+			elif index == 3:
 				_show_controls()
 				return
 			else:
@@ -318,6 +320,7 @@ func _settings_items() -> Array[String]:
 	return [
 		"Sound: %s" % ("Off" if GameState.sound_volume == 0 else "%d%%" % GameState.sound_volume),
 		"Party in battle: %s" % ("On" if GameState.show_party_in_battle else "Off"),
+		"Fullscreen: %s" % ("On" if GameState.IsFullscreen() else "Off"),
 		"Controls",
 		"Back",
 	]

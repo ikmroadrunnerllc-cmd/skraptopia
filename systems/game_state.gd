@@ -201,7 +201,22 @@ func _ready() -> void:
 		show_party_in_battle = cfg.get_value("battle", "show_party", true)
 		controls = cfg.get_value("input", "controls", {})
 		Controls.apply(controls)
+		if cfg.get_value("display", "fullscreen", false):
+			SetFullscreen.call_deferred(true)
 	_apply_volume()
+
+
+func IsFullscreen() -> bool:
+	return DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+
+
+## Switch between fullscreen and a window, and remember the choice.
+func SetFullscreen(on: bool) -> void:
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
+	var cfg := ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("display", "fullscreen", on)
+	cfg.save(SETTINGS_PATH)
 
 
 func set_sound_volume(percent: int) -> void:
