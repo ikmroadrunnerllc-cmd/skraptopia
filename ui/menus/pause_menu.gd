@@ -301,7 +301,7 @@ func _on_chosen(index: int) -> void:
 		Cmd.BOSS_RUSH:
 			_sub_page("rush")
 			_menu_panel.modulate = Color.WHITE
-			_info.text = "Boss Rush: Iron Jaws, Kilnoxx, Captain CrackJack and Zephyrion, back to back, and every one of them overpowered.\n\nHP and MP refill after the second boss. Losing costs nothing.\n\nStart the Boss Rush?"
+			_info.text = "Boss Rush: the Giant Pipe Spider, Giant Magma Sludge, Giant Mecha Orc Knight and Zephyrion, back to back, and every one of them overpowered.\n\nHP and MP refill after the second boss. Losing costs nothing.\n\nStart the Boss Rush?"
 			_show_left(_info)
 			_list.set_choices(["Yes", "No"])
 			_list.focus_first()

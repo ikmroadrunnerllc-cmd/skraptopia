@@ -17,7 +17,7 @@ const MEET := [
 	["Casimir", "Wait... That's the guard who ran into the throne room shouting \"stolen\"! It was HIM!"],
 	["Zephyrion", "Ugh. Customers. I said a QUIET table."],
 	["Demari", "That voice... You're the shadow from the throne room!"],
-	["Zephyrion", "You beat the fish. The bird. Even the Captain. My whole crew!"],
+	["Zephyrion", "You beat the spider. The sludge. Even the Orc Knight. My whole crew!"],
 	["Zephyrion", "That's it. I'm paying off my partner and getting out of this kingdom."],
 	["Demari", "How many eyes does one guy need?"],
 	["Zephyrion", "All of them. I keep an eye on my money."],

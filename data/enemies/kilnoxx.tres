@@ -50,7 +50,7 @@ self_effect = &"shield"
 [resource]
 script = ExtResource("2_script")
 id = &"kilnoxx"
-display_name = "Kilnoxx"
+display_name = "Giant Magma Sludge"
 family = &"boss"
 frames = ExtResource("1_frames")
 hue_shift = -0.27
@@ -62,6 +62,6 @@ exp_reward = 100
 buttons_reward = 80
 can_run = false
 ai_rules = Array[ExtResource("1_4w5n1")]([SubResource("Resource_84j2b"), SubResource("Resource_manmc"), SubResource("Resource_myxo6"), SubResource("Resource_jdepg")])
-description = "The Kiln Blob. A huge sludge of molten clay that crawled out of the kiln."
+description = "A huge sludge of molten clay that crawled out of the kiln."
 steal_item = &"bandage_tape"
 steal_chance = 0.25

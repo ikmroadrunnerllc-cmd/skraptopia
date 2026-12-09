@@ -6,7 +6,7 @@ const CHARS_PER_SECOND := 45.0
 const INPUT_GRACE_MS := 150
 const VOICE_DIR := "res://assets/audio/game/sfx/voices/"
 const VOWELS := "aeiou"
-const DEEP_VOICES := ["Casimir", "Royal Guard", "Battalion Guard", "Zephyrion", "Clay Sludge", "Village Elder", "???", "Captain CrackJack", "Pip", "The Conductor", "Nutcracker Cadet"]
+const DEEP_VOICES := ["Casimir", "Royal Guard", "Battalion Guard", "Zephyrion", "Clay Sludge", "Village Elder", "???", "Giant Mecha Orc Knight", "Pip", "The Conductor", "Nutcracker Cadet"]
 const SILENT_SPEAKERS := ["", "Sign"]
 ## Painted portraits shown at the left of the talk box while that character speaks.
 const PORTRAITS := {
@@ -93,7 +93,7 @@ func is_active() -> bool:
 
 
 ## Bosses stand in their areas as a node called "Boss".
-const BOSS_SPEAKERS: Array[String] = ["Iron Jaws", "Kilnoxx", "Captain CrackJack", "Zephyrion"]
+const BOSS_SPEAKERS: Array[String] = ["Giant Pipe Spider", "Giant Magma Sludge", "Giant Mecha Orc Knight", "Zephyrion"]
 
 
 ## Demari turns toward whoever talks; Casimir turns toward them too (or toward Demari).

@@ -114,7 +114,7 @@ func _after_win() -> void:
 	(_level.get_node("FirePit/Flames") as CPUParticles2D).emitting = false
 	(_level.get_node("Embers") as CPUParticles2D).emitting = false
 	fade.tween_property(_level.get_node("FirePit/Coals"), "modulate", Color(0.4, 0.3, 0.3), 1.4)
-	await _say("", "Kilnoxx slumps and cracks as it cools. The kiln goes dark.")
+	await _say("", "The Giant Magma Sludge slumps and cracks as it cools. The kiln goes dark.")
 	var pip := Sprite2D.new()
 	pip.texture = PIP_LOOK
 	pip.hframes = 4
@@ -149,7 +149,7 @@ func _after_win() -> void:
 	arc.tween_method(func(k: float) -> void: block.position = start.lerp(land, k) + Vector2(0, -40 * sin(k * PI)), 0.0, 1.0, 0.7)
 	await arc.finished
 	_shake(0.15, 2.0)
-	await _say("", "Block B clatters out of Kilnoxx's cracked shell.")
+	await _say("", "Block B clatters out of the sludge's cracked crust.")
 	var gone := create_tween().set_parallel()
 	gone.tween_property(bird, "modulate:a", 0.0, 1.0)
 	gone.tween_property(block, "modulate:a", 0.0, 0.6)

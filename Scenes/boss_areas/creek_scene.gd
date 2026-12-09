@@ -2,8 +2,8 @@ extends Node
 
 const HOOK := [
 	["", "Click... clack... GRIND. A wind-up frog is stuck at the edge of the dock."],
-	["", "Across the clay water, a huge clockwork fin circles a tin-can island. Block A sits right on top."],
-	["Bobber", "Ribbit—krrrk!—that metal shark took the big A-block and chewed right through the bridge gears!"],
+	["", "Across the clay water, huge fuzzy pipe-cleaner legs poke out around a tin-can island. Block A sits right on top."],
+	["Bobber", "Ribbit—krrrk!—that giant pipe spider took the big A-block and tangled the bridge gears in its web!"],
 	["Bobber", "I could jump over and hit the manual lever, krrrk, if my spring wasn't rusted solid!"],
 	["Casimir", "A fellow wind-up in distress? Say no more, friend. Tell us what you need."],
 	["", "Demari quietly sketches Bobber's rusted spring in the notebook, then nods."],

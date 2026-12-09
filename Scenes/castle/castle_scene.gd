@@ -36,7 +36,7 @@ const REVEAL := [
 	["", "???", "Then get past my crew. I'm on a deadline."],
 	["iron_jaws", "", "A giant pipe-cleaner spider drops in on a thread! It snaps up a letter block."],
 	["kilnoxx", "", "A blob of molten clay oozes down, sizzling, and swallows another block!"],
-	["captain_crackjack", "Captain CrackJack", "Attention! The Captain takes this block into protective custody!"],
+	["captain_crackjack", "Giant Mecha Orc Knight", "Attention! This block is in my protective custody!"],
 	["", "???", "Subcontractors. Cheaper than wings."],
 	["", "", "The shadow and its crew blast out through the roof!"],
 	["", "Casimir", "Your Highness! They took the alphabet blocks!"],

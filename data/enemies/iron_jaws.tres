@@ -39,7 +39,7 @@ status = &"def_down"
 [resource]
 script = ExtResource("2_script")
 id = &"iron_jaws"
-display_name = "Iron Jaws"
+display_name = "Giant Pipe Spider"
 family = &"boss"
 frames = ExtResource("1_frames")
 max_hp = 150

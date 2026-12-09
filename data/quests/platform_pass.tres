@@ -13,7 +13,7 @@ lines = Array[String](["No whistle yet? Try past the Mecha Orcs, on the east sid
 
 [sub_resource type="Resource" id="Resource_8l2iw"]
 script = ExtResource("1_ytejl")
-lines = Array[String](["The Captain's up on the parade stage. Salute or duck, your choice."])
+lines = Array[String](["The big Orc Knight's up on the parade stage. Salute or duck, your choice."])
 
 [sub_resource type="Resource" id="Resource_gleav"]
 script = ExtResource("1_ytejl")
@@ -21,7 +21,7 @@ lines = Array[String](["The trains can wait. They're toys. They're very patient.
 
 [sub_resource type="Resource" id="Resource_3vuel"]
 script = ExtResource("1_ytejl")
-lines = Array[String](["All aboard... is what I'd say, if the Captain hadn't seized my platform!", "Worse, I lost my whistle in the yard. No whistle, no Platform Pass.", "Could you find it for me?"])
+lines = Array[String](["All aboard... is what I'd say, if that giant Orc Knight hadn't seized my platform!", "Worse, I lost my whistle in the yard. No whistle, no Platform Pass.", "Could you find it for me?"])
 choices = Array[String](["I'll do it.", "Not right now."])
 
 [sub_resource type="Resource" id="Resource_mmu1y"]

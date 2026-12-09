@@ -64,7 +64,7 @@ dialogue = SubResource("Resource_8wjen")
 
 [sub_resource type="Resource" id="Resource_pl2qc"]
 script = ExtResource("18_w710q")
-lines = Array[String](["Parade Line. Floats go red, then white, then blue. By order of the Captain!"])
+lines = Array[String](["Parade Line. Floats go red, then white, then blue. By order of the Orc Knight!"])
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_htg0w"]
 size = Vector2(112, 80)

@@ -8,8 +8,8 @@ const ROAR_SOUND := preload("res://assets/audio/game/sfx/battle/wind_up_charge.w
 const WATER_TINT := Color(0.55, 0.6, 0.6)
 const GEAR_COLORS := [Color(0.82, 0.62, 0.3), Color(0.72, 0.45, 0.28), Color(0.55, 0.45, 0.68)]
 const AFTER := [
-	["", "Iron Jaws' main spring pops right out of its back!"],
-	["", "It shudders... ticks... and winds down."],
+	["", "The Giant Pipe Spider's fuzzy legs curl up tight!"],
+	["", "It wobbles... twitches... and sinks under the clay water."],
 ]
 const THANKS := [
 	["Bobber", "Ribbit! You did it! Here, kids. For the trouble, krrrk."],
@@ -102,8 +102,8 @@ func _intro() -> void:
 		t.tween_property(boss, "position", home, 0.5).set_trans(Tween.TRANS_BACK)
 		t.tween_property(boss, "modulate:a", 1.0, 0.3)
 		await t.finished
-	await _say("", "Iron Jaws bursts out of the water, Block A clamped in its iron fangs!")
-	await _say("Iron Jaws", "KRRK-CHOMP! Shiny block! Shiny scraps! All mine!")
+	await _say("", "The Giant Pipe Spider bursts out of the water, Block A clutched in its fuzzy legs!")
+	await _say("Giant Pipe Spider", "SKITTER-SKITTER! Shiny block! Shiny scraps! All mine!")
 	await _pan_back()
 	GameState.set_flag(&"cove_intro")
 	GameState.unlock(&"cutscene")
@@ -217,7 +217,7 @@ func _after_win() -> void:
 	sink.parallel().tween_property(jaws, "modulate:a", 0.0, 1.2)
 	for i in 8:
 		get_tree().create_timer(i * 0.12).timeout.connect(_bubble.bind(_boss_spot + Vector2(randf_range(-14, 14), randf_range(-6, 6)), 4.0))
-	await _say("", "Iron Jaws spits Block A out onto the dock!")
+	await _say("", "The spider drops Block A onto the dock!")
 	var frog := Sprite2D.new()
 	frog.texture = FROG_LOOK
 	frog.hframes = 4

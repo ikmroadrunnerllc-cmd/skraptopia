@@ -41,7 +41,7 @@ const KEY_ITEMS := {
 	&"steel_fang": ["Steel Fang", "The party deals 15% more damage.", "res://assets/ui/kyrise/necklace_03e.png"],
 	&"phoenix_feather": ["Phoenix Feather", "Once per battle, revives the first knocked-out ally at half HP.", "res://assets/items/ninja_adventure/Resource/feather.png"],
 	&"star_medal": ["Star Medal", "The party takes 15% less damage.", "res://assets/ui/kyrise/necklace_02d.png"],
-	&"block_a": ["Block A", "A wooden letter block. Iron Jaws was guarding it.", "res://assets/items/toys/toyset_32.png"],
+	&"block_a": ["Block A", "A wooden letter block. The Giant Pipe Spider was guarding it.", "res://assets/items/toys/toyset_32.png"],
 	&"block_b": ["Block B", "A wooden letter block, still warm from the kiln.", "res://assets/items/toys/toyset_32.png"],
 	&"skrapbook": ["SkrapBook", "A Sacred Item. It keeps its owner's memories safe, and it opened for Demari.", "res://assets/items/ninja_adventure/Object/Book.png"],
 	&"needle_badge": ["Needle Badge", "Dropped by the thief. A badge shaped like a sewing needle: Yalboa's mark.", "res://assets/items/lair/needle_badge.png"],
@@ -56,7 +56,7 @@ const RUSH_HP := 1.5
 const RUSH_ATTACK := 1.25
 const RUSH_SPEED := 2
 ## Presentation run: the woods tutorial, the castle theft, then one puzzle and the boss in each area
-## (creek bridge > Iron Jaws, Kiln Yard vents > Kilnoxx, parade floats > CrackJack), then the Block Town alley puzzle, the tavern,
+## (creek bridge > Giant Pipe Spider, Kiln Yard vents > Giant Magma Sludge, parade floats > Giant Mecha Orc Knight), then the Block Town alley puzzle, the tavern,
 ## the lair (blocks in the wall, all three ice wings) and Zephyrion.
 const PRESENTATION_START := "res://Scenes/castle/throne_room.tscn"
 const PRESENTATION_START_SPAWN := "FromTown"

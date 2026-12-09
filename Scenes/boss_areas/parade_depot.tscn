@@ -206,7 +206,7 @@ dialogue = SubResource("Resource_lv3xs")
 
 [sub_resource type="Resource" id="Resource_1b04p"]
 script = ExtResource("11_nd0cv")
-lines = Array[String](["Between you and me, the Captain got those jets from a mail-order catalog."])
+lines = Array[String](["Between you and me, that Orc Knight's armor came from a mail-order catalog."])
 
 [sub_resource type="Resource" id="Resource_smuqo"]
 script = ExtResource("13_7al4e")
@@ -217,7 +217,7 @@ dialogue = SubResource("Resource_1b04p")
 
 [sub_resource type="Resource" id="Resource_g8ex1"]
 script = ExtResource("11_nd0cv")
-lines = Array[String](["Toy Train Depot. Parade today! Platform closed by order of the Captain."])
+lines = Array[String](["Toy Train Depot. Parade today! Platform closed by order of the Orc Knight."])
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h20l4"]
 size = Vector2(4, 48)

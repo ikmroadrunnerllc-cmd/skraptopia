@@ -6,7 +6,7 @@
 script = ExtResource("1_njci1")
 id = &"three_blocks"
 title = "The Three Blocks"
-description = "Iron Jaws, Kilnoxx and Captain CrackJack ran off with the letter blocks that lock the old back alley. Win all three back."
+description = "The Giant Pipe Spider, the Giant Magma Sludge and the Giant Mecha Orc Knight ran off with the letter blocks that lock the old back alley. Win all three back."
 required_count = 3
 required_flags = Array[StringName]([&"block_a", &"block_b", &"block_c"])
 auto_complete = true

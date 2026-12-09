@@ -202,7 +202,7 @@ func _couple(color: String, pts: PackedVector2Array, end: float) -> void:
 	await _say("", "Clunk! The %s float hooks on." % color)
 
 
-## The full train reaches the stage: drums, flags, confetti, then the Captain jets down.
+## The full train reaches the stage: drums, flags, confetti, then the Orc Knight jets down.
 func _parade() -> void:
 	GameState.set_flag(&"parade_started")
 	var steam := _engine.get_node("Steam") as CPUParticles2D
@@ -242,7 +242,7 @@ func _parade() -> void:
 		_smoke(land)
 		_sound(JET_SOUND, 0.0, 0.4)
 		_shake(0.5, 5.0)
-		await _say("Captain CrackJack", "WHO started MY parade without ME?!")
+		await _say("Giant Mecha Orc Knight", "WHO started MY parade without ME?!")
 		boss.process_mode = Node.PROCESS_MODE_INHERIT
 	(_level.get_node("Confetti") as CPUParticles2D).emitting = false
 

@@ -41,7 +41,7 @@ status_turns = 1
 [resource]
 script = ExtResource("2_script")
 id = &"captain_crackjack"
-display_name = "Captain CrackJack"
+display_name = "Giant Mecha Orc Knight"
 family = &"boss"
 frames = ExtResource("1_frames")
 max_hp = 220
@@ -52,6 +52,6 @@ exp_reward = 130
 buttons_reward = 100
 can_run = false
 ai_rules = Array[ExtResource("1_4n4i7")]([SubResource("Resource_b4uau"), SubResource("Resource_2767h"), SubResource("Resource_qw0bd"), SubResource("Resource_jbmdg")])
-description = "A purple toy knight in clay armor, with a saw sword and a big black shield."
+description = "A huge purple Mecha Orc Knight in clay armor, with a saw sword and a big black shield. It runs the parade."
 steal_item = &"bandage_tape"
 steal_chance = 0.25
